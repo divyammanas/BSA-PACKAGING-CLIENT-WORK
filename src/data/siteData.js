@@ -18,7 +18,8 @@ export const siteData = {
       area: "Greater Noida (West), Gautam Buddha Nagar",
       state: "U.P.-201306",
       full: "KHA-832, Khera Chauganpur, Greater Noida (West), Gautam Buddha Nagar, U.P.-201306",
-      mapQuery: "Kha-832, Khera Chauganpur, Greater Noida West, Gautam Buddha Nagar, Uttar Pradesh 201306",
+      mapQuery: "Gitanjali India Trevals, Khera Chauganpur, Greater Noida West, Uttar Pradesh 201306",
+      landmark: "Right beside Gitanjali India Trevals & Golden Dream Vista",
       country: "India",
       googleMapsUrl: "https://maps.app.goo.gl/JaiadmsL8spYnFdc6",
       coordinates: {
