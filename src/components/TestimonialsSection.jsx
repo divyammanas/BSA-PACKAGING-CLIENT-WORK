@@ -11,7 +11,7 @@ export default function TestimonialsSection() {
 
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-12 md:mb-16">
-          <span className="text-xs font-mono uppercase tracking-wider font-semibold text-[#1870B0] dark:text-sky-400 block mb-2">
+          <span className="text-xs uppercase tracking-wider font-semibold text-[#1870B0] dark:text-sky-400 block mb-2">
             {testimonials.badge}
           </span>
           <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#182850] dark:text-white tracking-tight">
@@ -25,7 +25,7 @@ export default function TestimonialsSection() {
         {/* Client Brand Strip */}
         <div className="mb-12 p-5 sm:p-6 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
           <div className="text-center mb-5">
-            <span className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <span className="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Trusted by Packaging Converters &amp; FMCG Brands
             </span>
           </div>

@@ -41,7 +41,7 @@ export default function FactoryVideoSection() {
 
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-12 md:mb-16">
-          <span className="text-xs font-mono uppercase tracking-wider font-semibold text-[#1870B0] dark:text-sky-400 block mb-2">
+          <span className="text-xs uppercase tracking-wider font-semibold text-[#1870B0] dark:text-sky-400 block mb-2">
             {siteData.factoryShowcase.badge}
           </span>
           <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#182850] dark:text-white tracking-tight">
@@ -195,7 +195,7 @@ export default function FactoryVideoSection() {
           {/* Right Column: 2-Step Precision Sealing Process */}
           <div className="lg:col-span-5">
             <div className="p-6 sm:p-7 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-              <div className="text-xs font-mono uppercase tracking-wider font-semibold text-[#1870B0] dark:text-sky-400 mb-1.5">
+              <div className="text-xs uppercase tracking-wider font-semibold text-[#1870B0] dark:text-sky-400 mb-1.5">
                 Sealing Methodology
               </div>
               <h3 className="font-display text-xl sm:text-2xl font-bold text-[#182850] dark:text-white">
@@ -210,14 +210,14 @@ export default function FactoryVideoSection() {
                 <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5">
-                      <span className="w-7 h-7 rounded-md bg-[#182850] text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">
+                      <span className="w-7 h-7 rounded-md bg-[#182850] text-white text-xs font-bold flex items-center justify-center shrink-0">
                         01
                       </span>
                       <div>
                         <h4 className="text-sm font-bold text-[#182850] dark:text-white">
                           {siteData.factoryShowcase.sealingSteps[0].title}
                         </h4>
-                        <span className="text-xs font-mono text-[#1870B0] dark:text-sky-400 font-medium">
+                        <span className="text-xs text-[#1870B0] dark:text-sky-400 font-medium">
                           {siteData.factoryShowcase.sealingSteps[0].time}
                         </span>
                       </div>
@@ -233,14 +233,14 @@ export default function FactoryVideoSection() {
                 <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5">
-                      <span className="w-7 h-7 rounded-md bg-[#1870B0] text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">
+                      <span className="w-7 h-7 rounded-md bg-[#1870B0] text-white text-xs font-bold flex items-center justify-center shrink-0">
                         02
                       </span>
                       <div>
                         <h4 className="text-sm font-bold text-[#182850] dark:text-white">
                           {siteData.factoryShowcase.sealingSteps[1].title}
                         </h4>
-                        <span className="text-xs font-mono text-[#1870B0] dark:text-sky-400 font-medium">
+                        <span className="text-xs text-[#1870B0] dark:text-sky-400 font-medium">
                           {siteData.factoryShowcase.sealingSteps[1].time}
                         </span>
                       </div>
@@ -260,7 +260,7 @@ export default function FactoryVideoSection() {
                       <h4 className="text-sm font-bold text-[#182850] dark:text-white">
                         {siteData.factoryShowcase.sealingSteps[2].title}
                       </h4>
-                      <span className="text-xs font-mono text-emerald-700 dark:text-emerald-400 font-medium">
+                      <span className="text-xs text-emerald-700 dark:text-emerald-400 font-medium">
                         {siteData.factoryShowcase.sealingSteps[2].time}
                       </span>
                     </div>

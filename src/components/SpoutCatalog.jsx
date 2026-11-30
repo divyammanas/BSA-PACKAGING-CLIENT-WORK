@@ -22,7 +22,7 @@ export default function SpoutCatalog({ onSelectSpout }) {
 
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-12 md:mb-16">
-          <span className="text-xs font-mono uppercase tracking-wider font-semibold text-[#1870B0] dark:text-sky-400 block mb-2">
+          <span className="text-xs uppercase tracking-wider font-semibold text-[#1870B0] dark:text-sky-400 block mb-2">
             {catalog.badge}
           </span>
           <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#182850] dark:text-white tracking-tight">
@@ -39,7 +39,7 @@ export default function SpoutCatalog({ onSelectSpout }) {
             <h3 className="font-display text-lg sm:text-xl font-bold text-[#182850] dark:text-white">
               Spout Product Range
             </h3>
-            <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
+            <span className="text-xs text-slate-500 dark:text-slate-400">
               Multiple mm Neck Diameters &amp; Custom Colors
             </span>
           </div>
@@ -56,17 +56,17 @@ export default function SpoutCatalog({ onSelectSpout }) {
                     loading="lazy"
                     className="w-full h-full object-cover"
                   />
-                  <span className="absolute top-3.5 left-3.5 px-2.5 py-1 rounded bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-700 text-[11px] font-mono font-medium text-[#182850] dark:text-slate-200 shadow-sm">
+                  <span className="absolute top-3.5 left-3.5 px-2.5 py-1 rounded bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-[#182850] dark:text-slate-200 shadow-sm">
                     8.5mm to 28mm Sizes
                   </span>
                 </div>
 
                 <div className="p-6 sm:p-7">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                    <span className="font-mono text-xs font-semibold text-[#1870B0] dark:text-sky-400">
+                    <span className=" text-xs font-semibold text-[#1870B0] dark:text-sky-400">
                       {catalog.types[0].tag}
                     </span>
-                    <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
+                    <span className="text-xs text-slate-500 dark:text-slate-400">
                       Food-Grade Virgin PP / PE
                     </span>
                   </div>
@@ -83,13 +83,13 @@ export default function SpoutCatalog({ onSelectSpout }) {
                     {catalog.types[0].specs.map((s, idx) => (
                       <div key={idx} className="py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                         <span className="text-slate-500 dark:text-slate-400 font-medium">{s.label}</span>
-                        <span className="text-[#182850] dark:text-slate-100 font-mono font-medium sm:text-right">{s.value}</span>
+                        <span className="text-[#182850] dark:text-slate-100 font-medium sm:text-right">{s.value}</span>
                       </div>
                     ))}
                   </div>
 
                   <div className="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800">
-                    <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+                    <div className="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
                       Common Applications
                     </div>
                     <div className="flex flex-wrap gap-1.5">
@@ -128,14 +128,14 @@ export default function SpoutCatalog({ onSelectSpout }) {
                     loading="lazy"
                     className="w-full h-full object-cover"
                   />
-                  <span className="absolute top-3.5 left-3.5 px-2.5 py-1 rounded bg-[#182850]/95 text-white text-[11px] font-mono font-medium shadow-sm">
+                  <span className="absolute top-3.5 left-3.5 px-2.5 py-1 rounded bg-[#182850]/95 text-white text-[11px] font-medium shadow-sm">
                     Tethered Living-Hinge Cap
                   </span>
                 </div>
 
                 <div className="p-6 sm:p-7">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                    <span className="font-mono text-xs font-semibold text-[#1870B0] dark:text-sky-400">
+                    <span className=" text-xs font-semibold text-[#1870B0] dark:text-sky-400">
                       {catalog.types[1].tag}
                     </span>
                     <span className="text-xs font-medium px-2 py-0.5 rounded bg-[#EBF4FA] dark:bg-slate-800 text-[#1870B0] dark:text-sky-300">
@@ -158,13 +158,13 @@ export default function SpoutCatalog({ onSelectSpout }) {
                     {catalog.types[1].specs.map((s, idx) => (
                       <div key={idx} className="py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                         <span className="text-slate-500 dark:text-slate-400 font-medium">{s.label}</span>
-                        <span className="text-[#182850] dark:text-slate-100 font-mono font-medium sm:text-right">{s.value}</span>
+                        <span className="text-[#182850] dark:text-slate-100 font-medium sm:text-right">{s.value}</span>
                       </div>
                     ))}
                   </div>
 
                   <div className="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800">
-                    <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+                    <div className="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
                       Ideal Applications
                     </div>
                     <div className="flex flex-wrap gap-1.5">
@@ -211,7 +211,7 @@ export default function SpoutCatalog({ onSelectSpout }) {
                   />
                 </div>
                 <div>
-                  <span className="font-mono text-[11px] font-semibold text-[#1870B0] dark:text-sky-400">
+                  <span className=" text-[11px] font-semibold text-[#1870B0] dark:text-sky-400">
                     {spec.tag}
                   </span>
                   <h4 className="font-display text-base font-bold text-[#182850] dark:text-white mt-0.5">
@@ -267,7 +267,7 @@ export default function SpoutCatalog({ onSelectSpout }) {
               <div className="p-6 sm:p-7 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between shadow-sm">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <span className="font-mono text-xs font-semibold text-[#1870B0] dark:text-sky-400">
+                    <span className=" text-xs font-semibold text-[#1870B0] dark:text-sky-400">
                       Option 01
                     </span>
                     <span className="text-xs font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2.5 py-0.5 rounded">
@@ -278,7 +278,7 @@ export default function SpoutCatalog({ onSelectSpout }) {
                   <h4 className="font-display text-xl font-bold text-[#182850] dark:text-white">
                     {catalog.configurations[0].name}
                   </h4>
-                  <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                     {catalog.configurations[0].subtext}
                   </p>
 
@@ -293,7 +293,7 @@ export default function SpoutCatalog({ onSelectSpout }) {
 
                   <div className="space-y-3.5 text-sm">
                     <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80">
-                      <span className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-0.5">
+                      <span className=" text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-0.5">
                         Recommended For
                       </span>
                       <p className="text-[#182850] dark:text-white font-semibold text-xs sm:text-sm">
@@ -333,7 +333,7 @@ export default function SpoutCatalog({ onSelectSpout }) {
               <div className="p-6 sm:p-7 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between shadow-sm">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <span className="font-mono text-xs font-semibold text-[#1870B0] dark:text-sky-400">
+                    <span className=" text-xs font-semibold text-[#1870B0] dark:text-sky-400">
                       Option 02
                     </span>
                     <span className="text-xs font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2.5 py-0.5 rounded">
@@ -344,7 +344,7 @@ export default function SpoutCatalog({ onSelectSpout }) {
                   <h4 className="font-display text-xl font-bold text-[#182850] dark:text-white">
                     {catalog.configurations[1].name}
                   </h4>
-                  <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                     {catalog.configurations[1].subtext}
                   </p>
 
@@ -359,7 +359,7 @@ export default function SpoutCatalog({ onSelectSpout }) {
 
                   <div className="space-y-3.5 text-sm">
                     <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80">
-                      <span className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-0.5">
+                      <span className=" text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-0.5">
                         Recommended For
                       </span>
                       <p className="text-[#182850] dark:text-white font-semibold text-xs sm:text-sm">

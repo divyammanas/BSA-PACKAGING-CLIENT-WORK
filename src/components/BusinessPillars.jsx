@@ -21,7 +21,7 @@ export default function BusinessPillars({ onSelectService }) {
 
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-12 md:mb-16">
-          <span className="text-xs font-mono uppercase tracking-wider font-semibold text-[#1870B0] dark:text-sky-400 block mb-2">
+          <span className="text-xs uppercase tracking-wider font-semibold text-[#1870B0] dark:text-sky-400 block mb-2">
             {siteData.businessPillars.badge}
           </span>
           <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#182850] dark:text-white tracking-tight">
@@ -39,7 +39,7 @@ export default function BusinessPillars({ onSelectService }) {
           <div className="flex flex-col justify-between rounded-xl bg-slate-50/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
-                <span className="font-mono text-xs font-semibold text-[#1870B0] dark:text-sky-400">
+                <span className=" text-xs font-semibold text-[#1870B0] dark:text-sky-400">
                   {pillars[0].tag}
                 </span>
                 <span className="text-xs font-medium text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-800 px-2.5 py-1 rounded border border-slate-200 dark:border-slate-700">
@@ -55,7 +55,7 @@ export default function BusinessPillars({ onSelectService }) {
                   <h3 className="font-display text-xl font-bold text-[#182850] dark:text-white leading-snug">
                     {pillars[0].title}
                   </h3>
-                  <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                     {pillars[0].subtitle}
                   </p>
                 </div>
@@ -67,14 +67,14 @@ export default function BusinessPillars({ onSelectService }) {
 
               {/* 4-Step Process */}
               <div className="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800">
-                <h4 className="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-3.5">
+                <h4 className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-3.5">
                   Process Flow
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {pillars[0].workflow.map((w) => (
                     <div key={w.step} className="p-3.5 rounded-lg bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80">
                       <div className="flex items-center gap-2 mb-1">
-                        <span className="w-5 h-5 rounded-full bg-[#1870B0] text-white text-[11px] font-mono font-semibold flex items-center justify-center shrink-0">
+                        <span className="w-5 h-5 rounded-full bg-[#1870B0] text-white text-[11px] font-semibold flex items-center justify-center shrink-0">
                           {w.step}
                         </span>
                         <span className="text-xs font-semibold text-[#182850] dark:text-white">{w.title}</span>
@@ -114,7 +114,7 @@ export default function BusinessPillars({ onSelectService }) {
           <div className="flex flex-col justify-between rounded-xl bg-slate-50/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
-                <span className="font-mono text-xs font-semibold text-[#1870B0] dark:text-sky-400">
+                <span className=" text-xs font-semibold text-[#1870B0] dark:text-sky-400">
                   {pillars[1].tag}
                 </span>
                 <span className="text-xs font-medium text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-800 px-2.5 py-1 rounded border border-slate-200 dark:border-slate-700">
@@ -130,7 +130,7 @@ export default function BusinessPillars({ onSelectService }) {
                   <h3 className="font-display text-xl font-bold text-[#182850] dark:text-white leading-snug">
                     {pillars[1].title}
                   </h3>
-                  <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                     {pillars[1].subtitle}
                   </p>
                 </div>
@@ -142,14 +142,14 @@ export default function BusinessPillars({ onSelectService }) {
 
               {/* 4-Step Process */}
               <div className="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800">
-                <h4 className="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-3.5">
+                <h4 className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-3.5">
                   Deployment Flow
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {pillars[1].workflow.map((w) => (
                     <div key={w.step} className="p-3.5 rounded-lg bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80">
                       <div className="flex items-center gap-2 mb-1">
-                        <span className="w-5 h-5 rounded-full bg-[#182850] text-white text-[11px] font-mono font-semibold flex items-center justify-center shrink-0">
+                        <span className="w-5 h-5 rounded-full bg-[#182850] text-white text-[11px] font-semibold flex items-center justify-center shrink-0">
                           {w.step}
                         </span>
                         <span className="text-xs font-semibold text-[#182850] dark:text-white">{w.title}</span>
@@ -197,7 +197,7 @@ export default function BusinessPillars({ onSelectService }) {
           </div>
           <a
             href={`tel:${siteData.company.contact.phoneRaw}`}
-            className="font-mono font-semibold text-[#1870B0] dark:text-sky-400 hover:underline shrink-0"
+            className=" font-semibold text-[#1870B0] dark:text-sky-400 hover:underline shrink-0"
           >
             Call Dispatch: {siteData.company.contact.phone}
           </a>

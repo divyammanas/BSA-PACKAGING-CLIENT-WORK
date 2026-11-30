@@ -27,7 +27,7 @@ export default function Footer() {
               B2B flexible packaging specialist offering precision spout fixing, custom imported spout supply, and pan-India on-site contract job work from Greater Noida (West), UP.
             </p>
 
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-white/10 border border-white/15 text-xs font-mono text-slate-200">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-white/10 border border-white/15 text-xs text-slate-200">
               <ShieldCheck className="w-4 h-4 text-emerald-400" />
               <span>GSTIN: {siteData.company.gstin}</span>
             </div>
@@ -116,7 +116,7 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-emerald-400 shrink-0" />
-                <a href={`tel:${siteData.company.contact.phoneRaw}`} className="hover:text-white font-mono font-medium">
+                <a href={`tel:${siteData.company.contact.phoneRaw}`} className="hover:text-white font-medium">
                   {siteData.company.contact.phone}
                 </a>
               </div>

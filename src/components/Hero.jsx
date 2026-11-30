@@ -118,7 +118,7 @@ export default function Hero() {
         <div className="mt-12 sm:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-slate-200 dark:border-slate-800 rounded-xl bg-slate-50/70 dark:bg-slate-900/60 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 dark:divide-slate-800 overflow-hidden">
           {siteData.hero.trustStrip.map((item, idx) => (
             <div key={idx} className="p-5 sm:p-6">
-              <div className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+              <div className="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
                 {item.highlight}
               </div>
               <div className="font-display text-lg font-bold text-[#182850] dark:text-white">

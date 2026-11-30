@@ -12,7 +12,7 @@ export default function PanIndiaReach() {
 
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-12 md:mb-16">
-          <span className="text-xs font-mono uppercase tracking-wider font-semibold text-[#1870B0] dark:text-sky-400 block mb-2">
+          <span className="text-xs uppercase tracking-wider font-semibold text-[#1870B0] dark:text-sky-400 block mb-2">
             {reach.badge}
           </span>
           <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#182850] dark:text-white tracking-tight">
@@ -36,7 +36,7 @@ export default function PanIndiaReach() {
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="font-mono text-xs font-semibold text-[#1870B0] dark:text-sky-400">
+                  <span className=" text-xs font-semibold text-[#1870B0] dark:text-sky-400">
                     HUB 0{idx + 1}
                   </span>
                   {idx === 0 && (
@@ -108,7 +108,7 @@ export default function PanIndiaReach() {
                 GST Compliant B2B Supply &amp; Job Work
               </h4>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">
-                GSTIN: <span className="font-mono font-semibold text-[#182850] dark:text-white">{siteData.company.gstin}</span> — Formal tax invoices, E-Way bills, and job-work challans issued on all orders.
+                GSTIN: <span className=" font-semibold text-[#182850] dark:text-white">{siteData.company.gstin}</span> — Formal tax invoices, E-Way bills, and job-work challans issued on all orders.
               </p>
             </div>
           </div>

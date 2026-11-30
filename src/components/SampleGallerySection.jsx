@@ -43,7 +43,7 @@ export default function SampleGallerySection() {
 
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-10 md:mb-12">
-          <span className="text-xs font-mono uppercase tracking-wider font-semibold text-[#1870B0] dark:text-sky-400 block mb-2">
+          <span className="text-xs uppercase tracking-wider font-semibold text-[#1870B0] dark:text-sky-400 block mb-2">
             {gallery.badge}
           </span>
           <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#182850] dark:text-white tracking-tight">
@@ -98,7 +98,7 @@ export default function SampleGallerySection() {
                 </div>
 
                 <div className="p-5">
-                  <div className="text-[11px] font-mono font-medium text-[#1870B0] dark:text-sky-400 mb-1">
+                  <div className="text-[11px] font-medium text-[#1870B0] dark:text-sky-400 mb-1">
                     {item.placement}
                   </div>
                   <h3 className="font-display text-base font-bold text-[#182850] dark:text-white leading-snug">
@@ -141,7 +141,7 @@ export default function SampleGallerySection() {
           >
             <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 dark:border-slate-800">
               <div>
-                <span className="text-[11px] font-mono text-[#1870B0] dark:text-sky-400 font-semibold block">
+                <span className="text-[11px] text-[#1870B0] dark:text-sky-400 font-semibold block">
                   {selectedItem.category} • {selectedItem.placement}
                 </span>
                 <h3 className="font-display text-sm sm:text-base font-bold text-[#182850] dark:text-white">
@@ -191,7 +191,7 @@ export default function SampleGallerySection() {
 
             <div className="px-5 py-3.5 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
               <span>{selectedItem.desc}</span>
-              <span className="font-mono text-slate-500 shrink-0">
+              <span className=" text-slate-500 shrink-0">
                 {selectedIndex + 1} / {filteredItems.length}
               </span>
             </div>

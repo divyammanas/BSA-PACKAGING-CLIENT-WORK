@@ -26,7 +26,7 @@ export default function IndustriesPouchGrid() {
 
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-12 md:mb-16">
-          <span className="text-xs font-mono uppercase tracking-wider font-semibold text-[#1870B0] dark:text-sky-400 block mb-2">
+          <span className="text-xs uppercase tracking-wider font-semibold text-[#1870B0] dark:text-sky-400 block mb-2">
             {industries.badge}
           </span>
           <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#182850] dark:text-white tracking-tight">
@@ -59,7 +59,7 @@ export default function IndustriesPouchGrid() {
                     />
                   </div>
                   <div className="p-4 sm:p-5">
-                    <span className="inline-block px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-[#EBF4FA] dark:bg-slate-800 text-[#1870B0] dark:text-sky-400 mb-2">
+                    <span className="inline-block px-2 py-0.5 rounded text-[11px] font-medium bg-[#EBF4FA] dark:bg-slate-800 text-[#1870B0] dark:text-sky-400 mb-2">
                       {pouch.badge}
                     </span>
                     <h4 className="font-display text-sm sm:text-base font-bold text-[#182850] dark:text-white">
@@ -113,7 +113,7 @@ export default function IndustriesPouchGrid() {
         {/* Pilot Trial Banner */}
         <div className="mt-12 p-6 sm:p-8 rounded-xl bg-[#182850] text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-1">
-            <span className="font-mono text-xs uppercase tracking-wider text-sky-300 block">
+            <span className=" text-xs uppercase tracking-wider text-sky-300 block">
               Complimentary Laminate Trial
             </span>
             <h4 className="font-display text-lg sm:text-xl font-bold text-white">

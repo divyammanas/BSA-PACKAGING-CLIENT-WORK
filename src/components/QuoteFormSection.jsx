@@ -125,7 +125,7 @@ ${formData.message || 'No additional notes'}`;
 
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-12 md:mb-16">
-          <span className="text-xs font-mono uppercase tracking-wider font-semibold text-[#1870B0] dark:text-sky-400 block mb-2">
+          <span className="text-xs uppercase tracking-wider font-semibold text-[#1870B0] dark:text-sky-400 block mb-2">
             {formConfig.badge}
           </span>
           <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#182850] dark:text-white tracking-tight">
@@ -142,7 +142,7 @@ ${formData.message || 'No additional notes'}`;
           {/* Left Column: Direct Factory Contact Card */}
           <div className="lg:col-span-5 flex flex-col gap-5">
             <div className="p-6 sm:p-8 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-              <div className="text-xs font-mono uppercase tracking-wider font-semibold text-[#1870B0] dark:text-sky-400 mb-2">
+              <div className="text-xs uppercase tracking-wider font-semibold text-[#1870B0] dark:text-sky-400 mb-2">
                 Direct Factory Desk
               </div>
 
@@ -529,7 +529,7 @@ ${formData.message || 'No additional notes'}`;
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-mono text-left max-w-md mx-auto space-y-1.5 text-slate-700 dark:text-slate-300">
+                  <div className="p-4 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-left max-w-md mx-auto space-y-1.5 text-slate-700 dark:text-slate-300">
                     <div><span className="text-slate-500">Service:</span> {formData.serviceRequired}</div>
                     <div><span className="text-slate-500">Spout:</span> {formData.spoutPreference}</div>
                     <div><span className="text-slate-500">Volume:</span> {formData.approximateQuantity}</div>
