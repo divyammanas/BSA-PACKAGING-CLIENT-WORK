@@ -7,11 +7,11 @@ export default function FacilityMap() {
   const { address, contact } = siteData.company;
   const { lat, lng } = address.coordinates;
 
-  const encodedAddress = encodeURIComponent(address.full);
+  const encodedAddress = encodeURIComponent(address.mapQuery || address.full);
   const googleStreetUrl = `https://maps.google.com/maps?q=${encodedAddress}&t=m&z=16&ie=UTF8&iwloc=&output=embed`;
   const googleSatelliteUrl = `https://maps.google.com/maps?q=${encodedAddress}&t=k&z=17&ie=UTF8&iwloc=&output=embed`;
 
-  // OpenStreetMap bounding box around Knowledge Park V / Khera Choganpur
+  // OpenStreetMap bounding box around Khera Chauganpur / Greater Noida West
   const deltaLng = 0.012;
   const deltaLat = 0.007;
   const osmUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${lng - deltaLng}%2C${lat - deltaLat}%2C${lng + deltaLng}%2C${lat + deltaLat}&layer=mapnik&marker=${lat}%2C${lng}`;
@@ -96,8 +96,8 @@ export default function FacilityMap() {
       {/* Map Footer Strip */}
       <div className="px-5 py-3.5 bg-slate-50/80 dark:bg-slate-900/90 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-400">
         <div>
-          <span className="font-semibold text-[#182850] dark:text-slate-200">Corridor Access:</span>{' '}
-          Greater Noida West Rd • Knowledge Park V • Bisrakh Jalalpur • Direct Freight &amp; Pickup Access
+          <span className="font-semibold text-[#182850] dark:text-slate-200">Location Access:</span>{' '}
+          KHA-832, Khera Chauganpur • Greater Noida (West) • Gautam Buddha Nagar • Direct Freight &amp; Pickup Access
         </div>
         <div className="flex items-center gap-1.5 shrink-0">
           <Clock className="w-3.5 h-3.5 text-[#1870B0] dark:text-sky-400" />

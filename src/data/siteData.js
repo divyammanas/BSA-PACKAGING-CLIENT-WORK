@@ -10,14 +10,15 @@ export const siteData = {
     name: "BSA Packaging",
     legalName: "BSA Packaging",
     badge: "GST Registered B2B Flexible Packaging Specialist",
-    gstin: "09AAACB1234D1Z5",
-    headquarters: "Greater Noida (West), Uttar Pradesh",
+    gstin: "09ANYPB9514B1ZU",
+    headquarters: "Greater Noida (West), Gautam Buddha Nagar, U.P.",
     serviceAreas: "Delhi NCR • Gujarat • Pan-India",
     address: {
-      facility: "Khasra no 832, Greater Noida W Rd",
-      area: "Khera Choganpur, Chauganpur, Knowledge Park V, Bisrakh Jalalpur",
-      state: "Greater Noida, Uttar Pradesh 201306",
-      full: "Khasra no 832, Greater Noida W Rd, Khera Choganpur, Chauganpur, Knowledge Park V, Bisrakh Jalalpur, Greater Noida, Uttar Pradesh 201306",
+      facility: "KHA-832, Khera Chauganpur",
+      area: "Greater Noida (West), Gautam Buddha Nagar",
+      state: "U.P.-201306",
+      full: "KHA-832, Khera Chauganpur, Greater Noida (West), Gautam Buddha Nagar, U.P.-201306",
+      mapQuery: "Kha-832, Khera Chauganpur, Greater Noida West, Gautam Buddha Nagar, Uttar Pradesh 201306",
       country: "India",
       googleMapsUrl: "https://maps.app.goo.gl/JaiadmsL8spYnFdc6",
       coordinates: {
@@ -125,7 +126,7 @@ export const siteData = {
         title: "In-House Spout Fixing & Spout Supply",
         subtitle: "Greater Noida (West) Facility",
         badge: "Zero Machine Capex",
-        desc: "Send your pre-printed, laminated pouches to our Knowledge Park V facility in Greater Noida (West). We supply imported spouts in your required neck diameter, seal them across our 12 semi-automatic machines, and dispatch finished pouches ready for filling.",
+        desc: "Send your pre-printed, laminated pouches to our Khera Chauganpur facility in Greater Noida (West). We supply imported spouts in your required neck diameter, seal them across our 12 semi-automatic machines, and dispatch finished pouches ready for filling.",
         workflow: [
           { step: "1", title: "Send Empty Pouches", desc: "Dispatch pre-made printed or plain pouches to our Greater Noida facility." },
           { step: "2", title: "Imported Spout Supply", desc: "We supply virgin food-grade spouts in your specified mm diameter." },
@@ -474,11 +475,11 @@ export const siteData = {
   reachAndTrust: {
     badge: "Operational Network",
     title: "Serving Greater Noida, Delhi NCR, Gujarat & Pan-India",
-    subtitle: "Combining our central manufacturing unit in Knowledge Park V, Greater Noida (West) with deployable technician teams for on-site contract work nationwide.",
+    subtitle: "Combining our central manufacturing unit at KHA-832, Khera Chauganpur, Greater Noida (West) with deployable technician teams for on-site contract work nationwide.",
     hubs: [
       {
         region: "Greater Noida (West) HQ",
-        state: "Knowledge Park V, Uttar Pradesh",
+        state: "Khera Chauganpur, Gautam Buddha Nagar, U.P.",
         role: "Central Spout Fixing & Trading Facility",
         features: [
           "12 semi-automatic pneumatic spout sealing machines",
