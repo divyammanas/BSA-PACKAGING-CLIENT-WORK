@@ -6,7 +6,7 @@ export default function TestimonialsSection() {
   const testimonials = siteData.testimonials;
 
   return (
-    <section id="reviews" className="py-16 md:py-24 bg-[#F8FAFC] dark:bg-[#11192E] border-b border-slate-200 dark:border-slate-800 transition-colors duration-200">
+    <section id="reviews" className="py-16 md:py-24 bg-white dark:bg-[#0F172A] border-b border-slate-200 dark:border-slate-800 transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Header */}

@@ -7,7 +7,7 @@ export default function PanIndiaReach() {
   const reach = siteData.reachAndTrust;
 
   return (
-    <section id="reach" className="py-16 md:py-24 bg-white dark:bg-[#0F172A] border-b border-slate-200 dark:border-slate-800 transition-colors duration-200">
+    <section id="reach" className="py-16 md:py-24 bg-[#F8FAFC] dark:bg-[#11192E] border-b border-slate-200 dark:border-slate-800 transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Header */}
@@ -30,8 +30,8 @@ export default function PanIndiaReach() {
               key={idx}
               className={`p-6 rounded-xl border flex flex-col justify-between ${
                 idx === 0
-                  ? 'bg-[#EBF4FA]/50 dark:bg-slate-900 border-[#1870B0]/40 dark:border-sky-500/40'
-                  : 'bg-slate-50/70 dark:bg-slate-900 border-slate-200 dark:border-slate-800'
+                  ? 'bg-[#EBF4FA]/70 dark:bg-slate-900 border-[#1870B0]/40 dark:border-sky-500/40'
+                  : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'
               }`}
             >
               <div>
@@ -98,7 +98,7 @@ export default function PanIndiaReach() {
         <FacilityMap />
 
         {/* GST Compliance Bar */}
-        <div className="mt-10 p-6 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div className="mt-10 p-6 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div className="flex items-start sm:items-center gap-3.5">
             <div className="w-10 h-10 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/60 flex items-center justify-center shrink-0">
               <ShieldCheck className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />

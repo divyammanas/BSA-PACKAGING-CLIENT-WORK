@@ -50,7 +50,12 @@ export const siteData = {
     ],
     ctaPrimary: "Request Bulk Quote",
     ctaSecondary: "Watch Factory Tour",
-    ctaWhatsApp: "WhatsApp Us"
+    ctaWhatsApp: "WhatsApp Us",
+    showcaseImage: {
+      src: "/assets/products/showroom-display.jpg",
+      alt: "BSA Packaging Greater Noida sample showroom displaying sealed spouted pouches across FMCG, food, and homecare brands",
+      caption: "Greater Noida (West) Sample Showroom • Real sealed pouch samples across Food, FMCG & Industrial categories"
+    }
   },
 
   factoryShowcase: {
@@ -91,6 +96,20 @@ export const siteData = {
         time: "Batch Inspected",
         desc: "Each batch is checked to withstand drop impacts, viscous pastes, acidic beverages, surfactants, and long-haul transit without seam failure.",
         badge: "Quality Checked"
+      }
+    ],
+    weldProof: [
+      {
+        src: "/assets/products/spout-red-weld-boat.jpg",
+        alt: "Macro view of multi-ribbed gridded spout weld boat base",
+        title: "1. Gridded Canoe Boat",
+        desc: "Multi-ribbed boat channels liquefy cleanly during the 0.8s hot press to form a uniform thermal bond."
+      },
+      {
+        src: "/assets/products/pouch-silver-corner-weld.jpg",
+        alt: "Close-up of white screw-cap spout welded cleanly onto the diagonal corner of a silver metallic barrier pouch",
+        title: "2. Clean Diagonal Corner Weld",
+        desc: "Immediate cold quench locks the boat seamlessly into metallic barrier and laminated films without wrinkling."
       }
     ]
   },
@@ -154,6 +173,8 @@ export const siteData = {
         id: "screw-cap",
         name: "Standard Screw-Cap Spouts",
         tag: "Standard Industrial",
+        image: "/assets/products/spout-screw-cap-assembled.jpg",
+        imageAlt: "White ribbed screw-cap spout with tamper-evident ring and translucent multi-ribbed canoe weld boat",
         highlight: "Tamper-Evident & High Seal Integrity",
         description: "Multi-thread screw closures fitted with a break-away tamper-evident ring and tight bore seal. Widely used for sauces, viscous pastes, fruit juices, detergents, and agro-chemical packs.",
         specs: [
@@ -169,6 +190,8 @@ export const siteData = {
         id: "flip-top",
         name: "Flip-Top Spouts",
         tag: "Anti-Loss Convenience",
+        image: "/assets/products/spout-flip-top-studio.jpg",
+        imageAlt: "White living-hinge flip-top spout shown open, highlighting tethered snap lid and sealing plug",
         highlight: "No Lost Caps • Chaayos-Style Design",
         featuredBadge: "Solves Loose Cap Loss",
         description: "Designed specifically to eliminate a common consumer complaint with liquid pouches: losing small loose screw caps. Similar to modern ready-to-drink beverage pouches (such as Chaayos), the tethered hinged cap stays attached to the nozzle and snaps shut securely.",
@@ -182,10 +205,30 @@ export const siteData = {
         applications: ["RTD Chai & Coffee", "Juices & Beverages", "Mayonnaise Pouches", "Handwash & Sanitizers", "Condiments"]
       }
     ],
+    specialtyCaps: [
+      {
+        id: "custom-boat",
+        name: "Custom-Color Spout Bodies & Gridded Boats",
+        tag: "Color-Matched Hardware",
+        image: "/assets/products/spout-red-weld-boat.jpg",
+        imageAlt: "Red spout nozzle with perforated gridded canoe weld boat for precision heat sealing",
+        desc: "Available in brand-matched colors (red, blue, green, yellow, white, natural) with multi-grid canoe boats engineered for strong melt-flow into laminate layers."
+      },
+      {
+        id: "anti-choke",
+        name: "Anti-Choke / Easy-Grip Flower Caps",
+        tag: "Child-Safe & Easy Twist",
+        image: "/assets/products/spout-anti-choke-cap.jpg",
+        imageAlt: "Top view of wide white butterfly anti-choke easy-grip spout cap",
+        desc: "Oversized winged flower cap profile prevents accidental swallowing for kids' fruit purees while offering effortless grip torque for wet-hand bathroom or kitchen use."
+      }
+    ],
     configurations: [
       {
         id: "assembled",
         name: "Assembled Spouts",
+        image: "/assets/products/spout-screw-cap-assembled.jpg",
+        imageAlt: "Assembled spout with ribbed screw cap pre-attached to the weld boat",
         subtext: "Cap or Flip-Top Pre-Attached to Nozzle",
         recommendedFor: "Bottom-Fill or Side-Gusset Filling Lines",
         desc: "Supplied with the screw cap or flip-top already fitted onto the spout body. Once welded to the pouch, your team fills from the open bottom or side seam and seals it shut.",
@@ -200,6 +243,8 @@ export const siteData = {
       {
         id: "unassembled",
         name: "Unassembled Spouts",
+        image: "/assets/products/spout-red-weld-boat.jpg",
+        imageAlt: "Unassembled red spout nozzle and weld boat ready for top-fill pouch sealing",
         subtext: "Nozzle Bodies & Caps Supplied Separately",
         recommendedFor: "Automated Top-Spout Filling & Capping Lines",
         desc: "The spout nozzle is heat-sealed into the pouch with the bore left open, while matching caps or flip-tops are delivered separately in bulk cartons for your capping machine.",
@@ -232,23 +277,136 @@ export const siteData = {
     pouchFormats: [
       {
         name: "Stand-Up Liquid Pouches (Doypack)",
-        desc: "Bottom-gusseted retail pouches designed for stable shelf display.",
-        badge: "Standard & Shaped"
+        image: "/assets/products/pouches-fmcg-homecare.jpg",
+        imageAlt: "Printed stand-up retail pouches with corner and top spouts including handwash, body wash, mayonnaise, and sauces",
+        desc: "Bottom-gusseted retail pouches with corner or top-center spouts for stable shelf display.",
+        badge: "Corner & Top Spout"
       },
       {
-        name: "Digital Laminated Pouches",
-        desc: "Short-run and multi-SKU digital printed barrier films.",
-        badge: "Short-Run Ready"
+        name: "Pre-Spouting & Digital Pouches",
+        image: "/assets/products/pouches-blank-standup.jpg",
+        imageAlt: "Unspouted blank white laminated stand-up pouches ready for custom spout sealing",
+        desc: "Pre-made customer pouches received in bulk before precision spout cutting and sealing.",
+        badge: "Pre-Made Films"
       },
       {
-        name: "Plain Silver & Metallic Pouches",
-        desc: "High-barrier aluminum foil laminates for industrial & institutional refills.",
-        badge: "High Barrier"
+        name: "Plain Silver Metallic Barrier Pouches",
+        image: "/assets/products/pouch-silver-corner-weld.jpg",
+        imageAlt: "Plain silver aluminum foil barrier pouch with diagonal corner white screw-cap spout seal",
+        desc: "High-barrier aluminum foil laminates engineered for chemicals, oils, and institutional supplies.",
+        badge: "High Barrier Foil"
       },
       {
-        name: "3-Side Seal & Bulk Refill Pouches",
-        desc: "Heavy-duty laminates suited for 500ml to 5L refill packs.",
-        badge: "Bulk Refill"
+        name: "Plain White & Bulk Refill Pouches",
+        image: "/assets/products/pouches-plain-industrial.jpg",
+        imageAlt: "Assortment of plain white, silver metallic, and large industrial corner-spouted refill pouches",
+        desc: "Unprinted and industrial bulk-capacity pouches from 100ml up to 5L refill formats.",
+        badge: "100ml to 5L Refills"
+      }
+    ]
+  },
+
+  sampleGallery: {
+    badge: "Production Portfolio",
+    title: "Real Spouted Pouches & Hardware From Our Showroom",
+    subtitle: "Inspect actual pouches sealed at our Greater Noida (West) unit across sauces, mayonnaise, handwash refills, dry seeds, industrial barrier foils, and custom closures. Click any photo to enlarge.",
+    categories: ["All", "Food & Sauces", "Homecare & Personal Care", "Plain & Industrial", "Spouts & Closures"],
+    items: [
+      {
+        id: "gal-sauces-chutney",
+        category: "Food & Sauces",
+        title: "Culinary Sauces, Chutneys & Mayonnaise",
+        placement: "Top-Center Spout (Red, Blue & White Caps)",
+        desc: "Soy sauce, chilli sauces, Kissan chutneys, Veeba mayonnaise, and high-gloss red stand-up refill pouches.",
+        src: "/assets/products/pouches-sauces-chutney.jpg"
+      },
+      {
+        id: "gal-fmcg-homecare",
+        category: "Homecare & Personal Care",
+        title: "Body Wash, Handwash & Thick Sauces",
+        placement: "Diagonal Corner & Top-Center Spouts",
+        desc: "Vivel body wash refill, Dettol skincare Mega Saver pack, FunFoods pasta sauce, and Veg Mayonnaise.",
+        src: "/assets/products/pouches-fmcg-homecare.jpg"
+      },
+      {
+        id: "gal-mayo-vim-grace",
+        category: "Homecare & Personal Care",
+        title: "Mayonnaise, Dishwash Gel & Liquid Soap",
+        placement: "Corner & Top-Left Spout Placement",
+        desc: "Veeba Veg Mayonnaise, HopHop tomato ketchup, Grace liquid handwash, and Vim concentrated dishwash pouches.",
+        src: "/assets/products/pouches-mayo-vim-grace.jpg"
+      },
+      {
+        id: "gal-ketchup-auto",
+        category: "Food & Sauces",
+        title: "Ketchups, Pastes, Skincare & Auto Sealants",
+        placement: "Top-Center & Diagonal Corner Welds",
+        desc: "Tomato ketchup, Schezwan & ginger-garlic pastes alongside Lifebuoy handwash and Seal-O-Tyre automotive pouch.",
+        src: "/assets/products/pouches-ketchup-paste-auto.jpg"
+      },
+      {
+        id: "gal-seeds-pastes",
+        category: "Food & Sauces",
+        title: "Flax Seeds, Healthy Seed Mix & Spice Pastes",
+        placement: "Corner Pouring Spouts",
+        desc: "Dry granular superfoods (flax seeds, seed mix) and organic ginger/turmeric culinary pastes with corner screw spouts.",
+        src: "/assets/products/pouches-seeds-pastes.jpg"
+      },
+      {
+        id: "gal-detergent-care",
+        category: "Homecare & Personal Care",
+        title: "Handwash, Liquid Detergent & Hair Conditioner",
+        placement: "Angled Corner & Top Spouts",
+        desc: "Nysa handwash, Dorron fabric detergent, matte conditioner refill, plain white, and Rec Pak beverage/meal pouches.",
+        src: "/assets/products/pouches-detergent-conditioner.jpg"
+      },
+      {
+        id: "gal-silver-foil",
+        category: "Plain & Industrial",
+        title: "Plain Silver Foil Barrier Pouch",
+        placement: "45° Diagonal Corner Heat-Seal",
+        desc: "Close-up demonstrating clean, wrinkle-free corner spout sealing on multi-layer aluminum barrier film.",
+        src: "/assets/products/pouch-silver-corner-weld.jpg"
+      },
+      {
+        id: "gal-plain-industrial",
+        category: "Plain & Industrial",
+        title: "Plain White, Matte & Heavy Industrial Pouches",
+        placement: "Small Retail to Large Bulk Refills",
+        desc: "Plain unprinted white, silver foil, and industrial toner/chemical pouches in multiple capacities.",
+        src: "/assets/products/pouches-plain-industrial.jpg"
+      },
+      {
+        id: "gal-flip-top-desk",
+        category: "Spouts & Closures",
+        title: "Flip-Top Spout (Open Snap-Seal Detail)",
+        placement: "Tethered Living-Hinge Closure",
+        desc: "Shows the integrated inner bore plug and hinged lid that eliminates consumer complaints about lost caps.",
+        src: "/assets/products/spout-flip-top-desk.jpg"
+      },
+      {
+        id: "gal-anti-choke",
+        category: "Spouts & Closures",
+        title: "Anti-Choke / Easy-Grip Flower Cap",
+        placement: "Safety-Ring Closure Profile",
+        desc: "Wide ergonomic wing-cap designed for easy gripping and child-safe food or puree pouch dispensing.",
+        src: "/assets/products/spout-anti-choke-cap.jpg"
+      },
+      {
+        id: "gal-screw-cap-boat",
+        category: "Spouts & Closures",
+        title: "Standard Ribbed Screw-Cap & Tamper Ring",
+        placement: "Assembled Spout + Canoe Weld Boat",
+        desc: "Food-grade virgin PP cap with break-away tamper-evident ring mounted on a multi-ribbed weld base.",
+        src: "/assets/products/spout-screw-cap-assembled.jpg"
+      },
+      {
+        id: "gal-showroom-full",
+        category: "Plain & Industrial",
+        title: "BSA Packaging Sample Showroom (Greater Noida)",
+        placement: "Over 50 Client & Test Configurations",
+        desc: "Dedicated client evaluation gallery displaying food, beverage, personal care, and chemical spouted pouches.",
+        src: "/assets/products/showroom-display.jpg"
       }
     ]
   },
@@ -431,7 +589,7 @@ export const siteData = {
     { label: "Factory", href: "#factory-tour" },
     { label: "Services", href: "#services" },
     { label: "Spouts", href: "#spout-catalog" },
-    { label: "Industries", href: "#industries" },
+    { label: "Samples", href: "#gallery" },
     { label: "Reviews", href: "#reviews" },
     { label: "Locations", href: "#reach" },
     { label: "FAQ", href: "#faq" }

@@ -120,7 +120,7 @@ ${formData.message || 'No additional notes'}`;
     'w-full px-3.5 py-2.5 rounded-lg text-base sm:text-sm bg-white dark:bg-slate-800 border text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1870B0]/30 focus:border-[#1870B0] transition-colors';
 
   return (
-    <section id="quote" className="py-16 md:py-24 bg-white dark:bg-[#0F172A] transition-colors duration-200">
+    <section id="quote" className="py-16 md:py-24 bg-[#F8FAFC] dark:bg-[#11192E] transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Header */}
@@ -141,7 +141,7 @@ ${formData.message || 'No additional notes'}`;
 
           {/* Left Column: Direct Factory Contact Card */}
           <div className="lg:col-span-5 flex flex-col gap-5">
-            <div className="p-6 sm:p-8 rounded-xl bg-slate-50/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div className="p-6 sm:p-8 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
               <div className="text-xs font-mono uppercase tracking-wider font-semibold text-[#1870B0] dark:text-sky-400 mb-2">
                 Direct Factory Desk
               </div>
@@ -245,7 +245,7 @@ ${formData.message || 'No additional notes'}`;
             </div>
 
             {/* Service Commitments */}
-            <div className="p-5 rounded-xl bg-slate-50/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs space-y-2">
+            <div className="p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs space-y-2 shadow-sm">
               <div className="flex items-center gap-2 font-semibold text-[#182850] dark:text-white">
                 <ShieldCheck className="w-4 h-4 text-[#1870B0] dark:text-sky-400 shrink-0" />
                 <span>B2B Service Commitments</span>
@@ -260,7 +260,7 @@ ${formData.message || 'No additional notes'}`;
 
           {/* Right Column: Structured B2B Quote Form */}
           <div className="lg:col-span-7">
-            <div className="p-6 sm:p-8 rounded-xl bg-slate-50/50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div className="p-6 sm:p-8 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
 
               {!isSubmitted ? (
                 <form onSubmit={handleSubmit} className="space-y-4" noValidate>

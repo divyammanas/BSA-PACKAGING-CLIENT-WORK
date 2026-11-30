@@ -52,10 +52,10 @@ export default function FactoryVideoSection() {
           </p>
         </div>
 
-        {/* Main Content Split: Video Left (7 cols), 2-Step Process Right (5 cols) */}
+        {/* Main Content Split */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-          {/* Left Column: Clean Video Container */}
+          {/* Left Column: Video Player + Visual Weld Anatomy */}
           <div className="lg:col-span-7 flex flex-col gap-5">
             <div className="rounded-xl overflow-hidden bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-sm">
               <div className="relative aspect-video w-full bg-slate-900 flex items-center justify-center">
@@ -74,8 +74,8 @@ export default function FactoryVideoSection() {
                 ) : (
                   <div className="relative w-full h-full bg-[#182850] p-6 flex flex-col items-center justify-center text-center">
                     <img
-                      src="/assets/bsa-factory-poster.svg"
-                      alt="BSA Packaging Greater Noida Spout Fixing Machinery"
+                      src="/assets/products/showroom-display.jpg"
+                      alt="BSA Packaging Greater Noida Facility & Showroom"
                       className="absolute inset-0 w-full h-full object-cover opacity-25"
                     />
                     <div className="relative z-10 max-w-md p-6 rounded-lg bg-[#0F172A]/90 border border-slate-700">
@@ -96,7 +96,6 @@ export default function FactoryVideoSection() {
                   </div>
                 )}
 
-                {/* Center Play Overlay */}
                 {!isPlaying && !videoError && (
                   <button
                     type="button"
@@ -111,7 +110,6 @@ export default function FactoryVideoSection() {
                 )}
               </div>
 
-              {/* Video Controls Bar */}
               <div className="px-4 py-2.5 bg-slate-900 border-t border-slate-800 flex items-center justify-between text-xs text-slate-300">
                 <div className="flex items-center gap-3">
                   <button
@@ -146,7 +144,34 @@ export default function FactoryVideoSection() {
               </div>
             </div>
 
-            {/* Clean 4-Metric Strip */}
+            {/* 2-Photo Visual Weld Proof (Boat + Sealed Pouch) */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {siteData.factoryShowcase.weldProof.map((item, idx) => (
+                <div
+                  key={idx}
+                  className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden flex items-center gap-3.5 p-3"
+                >
+                  <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-800 shrink-0 border border-slate-200 dark:border-slate-700">
+                    <img
+                      src={item.src}
+                      alt={item.alt}
+                      loading="lazy"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div>
+                    <h4 className="font-display text-xs sm:text-sm font-bold text-[#182850] dark:text-white">
+                      {item.title}
+                    </h4>
+                    <p className="mt-1 text-xs text-slate-600 dark:text-slate-400 leading-snug">
+                      {item.desc}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* 4-Metric Strip */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
               {siteData.factoryShowcase.metrics.map((m, idx) => (
                 <div
@@ -229,17 +254,15 @@ export default function FactoryVideoSection() {
 
                 {/* Outcome */}
                 <div className="p-4 rounded-lg bg-[#EBF4FA]/70 dark:bg-slate-800 border border-[#1870B0]/25 dark:border-slate-700">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2.5">
-                      <ShieldCheck className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                      <div>
-                        <h4 className="text-sm font-bold text-[#182850] dark:text-white">
-                          {siteData.factoryShowcase.sealingSteps[2].title}
-                        </h4>
-                        <span className="text-xs font-mono text-emerald-700 dark:text-emerald-400 font-medium">
-                          {siteData.factoryShowcase.sealingSteps[2].time}
-                        </span>
-                      </div>
+                  <div className="flex items-center gap-2.5">
+                    <ShieldCheck className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <div>
+                      <h4 className="text-sm font-bold text-[#182850] dark:text-white">
+                        {siteData.factoryShowcase.sealingSteps[2].title}
+                      </h4>
+                      <span className="text-xs font-mono text-emerald-700 dark:text-emerald-400 font-medium">
+                        {siteData.factoryShowcase.sealingSteps[2].time}
+                      </span>
                     </div>
                   </div>
                   <p className="mt-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -250,7 +273,7 @@ export default function FactoryVideoSection() {
 
               <div className="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
                 <span className="text-xs text-slate-600 dark:text-slate-400">
-                  Test sealing on your own pouch laminate:
+                  Test sealing on your own pouch film:
                 </span>
                 <a
                   href="#quote"

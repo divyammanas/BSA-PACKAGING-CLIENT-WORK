@@ -33,8 +33,8 @@ export default function SpoutCatalog({ onSelectSpout }) {
           </p>
         </div>
 
-        {/* Part A: Spout Types */}
-        <div className="mb-16">
+        {/* Part A: Spout Types with Real Product Photography */}
+        <div className="mb-14">
           <div className="flex flex-wrap items-baseline justify-between gap-2 mb-6 pb-3 border-b border-slate-200 dark:border-slate-800">
             <h3 className="font-display text-lg sm:text-xl font-bold text-[#182850] dark:text-white">
               Spout Product Range
@@ -49,13 +49,14 @@ export default function SpoutCatalog({ onSelectSpout }) {
             {/* 1. Standard Screw-Cap Spouts */}
             <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col justify-between shadow-sm">
               <div>
-                <div className="relative p-6 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-center border-b border-slate-200 dark:border-slate-800">
+                <div className="relative aspect-[4/3] w-full bg-slate-100 dark:bg-slate-800 overflow-hidden border-b border-slate-200 dark:border-slate-800">
                   <img
-                    src="/assets/spout-screw-cap.svg"
-                    alt="Standard Screw-Cap Spout Diagram"
-                    className="w-full max-w-[240px] h-auto object-contain"
+                    src={catalog.types[0].image}
+                    alt={catalog.types[0].imageAlt}
+                    loading="lazy"
+                    className="w-full h-full object-cover"
                   />
-                  <span className="absolute top-3.5 left-3.5 px-2.5 py-1 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-mono font-medium text-slate-600 dark:text-slate-300">
+                  <span className="absolute top-3.5 left-3.5 px-2.5 py-1 rounded bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-700 text-[11px] font-mono font-medium text-[#182850] dark:text-slate-200 shadow-sm">
                     8.5mm to 28mm Sizes
                   </span>
                 </div>
@@ -87,7 +88,6 @@ export default function SpoutCatalog({ onSelectSpout }) {
                     ))}
                   </div>
 
-                  {/* Applications */}
                   <div className="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800">
                     <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
                       Common Applications
@@ -121,13 +121,14 @@ export default function SpoutCatalog({ onSelectSpout }) {
             {/* 2. Flip-Top Spouts */}
             <div className="rounded-xl bg-white dark:bg-slate-900 border border-[#1870B0]/40 dark:border-sky-500/40 overflow-hidden flex flex-col justify-between shadow-sm">
               <div>
-                <div className="relative p-6 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-center border-b border-slate-200 dark:border-slate-800">
+                <div className="relative aspect-[4/3] w-full bg-slate-100 dark:bg-slate-800 overflow-hidden border-b border-slate-200 dark:border-slate-800">
                   <img
-                    src="/assets/spout-flip-top.svg"
-                    alt="Flip-Top Spout Diagram"
-                    className="w-full max-w-[240px] h-auto object-contain"
+                    src={catalog.types[1].image}
+                    alt={catalog.types[1].imageAlt}
+                    loading="lazy"
+                    className="w-full h-full object-cover"
                   />
-                  <span className="absolute top-3.5 left-3.5 px-2.5 py-1 rounded bg-[#EBF4FA] dark:bg-slate-800 border border-[#1870B0]/25 dark:border-slate-700 text-[11px] font-mono font-semibold text-[#182850] dark:text-sky-300">
+                  <span className="absolute top-3.5 left-3.5 px-2.5 py-1 rounded bg-[#182850]/95 text-white text-[11px] font-mono font-medium shadow-sm">
                     Tethered Living-Hinge Cap
                   </span>
                 </div>
@@ -153,7 +154,6 @@ export default function SpoutCatalog({ onSelectSpout }) {
                     {catalog.types[1].description}
                   </div>
 
-                  {/* Specifications Table */}
                   <div className="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 divide-y divide-slate-100 dark:divide-slate-800 text-xs">
                     {catalog.types[1].specs.map((s, idx) => (
                       <div key={idx} className="py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
@@ -163,7 +163,6 @@ export default function SpoutCatalog({ onSelectSpout }) {
                     ))}
                   </div>
 
-                  {/* Applications */}
                   <div className="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800">
                     <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
                       Ideal Applications
@@ -195,6 +194,36 @@ export default function SpoutCatalog({ onSelectSpout }) {
             </div>
 
           </div>
+
+          {/* Specialty Hardware Strip (Custom Colors & Anti-Choke Caps) */}
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+            {catalog.specialtyCaps.map((spec) => (
+              <div
+                key={spec.id}
+                className="p-4 sm:p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-start sm:items-center gap-4 shadow-sm"
+              >
+                <div className="w-full sm:w-32 aspect-[4/3] sm:aspect-square rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shrink-0">
+                  <img
+                    src={spec.image}
+                    alt={spec.imageAlt}
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div>
+                  <span className="font-mono text-[11px] font-semibold text-[#1870B0] dark:text-sky-400">
+                    {spec.tag}
+                  </span>
+                  <h4 className="font-display text-base font-bold text-[#182850] dark:text-white mt-0.5">
+                    {spec.name}
+                  </h4>
+                  <p className="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    {spec.desc}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Part B: Assembled vs Unassembled Configurations */}
@@ -209,7 +238,6 @@ export default function SpoutCatalog({ onSelectSpout }) {
               </p>
             </div>
 
-            {/* Clean Segmented Toggle */}
             <div className="inline-flex items-center p-1 rounded-lg bg-slate-200/70 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 self-stretch sm:self-start max-w-full overflow-x-auto">
               {[
                 { key: 'both', label: 'Compare Both' },
@@ -254,11 +282,12 @@ export default function SpoutCatalog({ onSelectSpout }) {
                     {catalog.configurations[0].subtext}
                   </p>
 
-                  <div className="my-5 p-4 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 flex justify-center">
+                  <div className="my-5 aspect-[16/10] w-full rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800">
                     <img
-                      src="/assets/spout-assembled.svg"
-                      alt="Assembled Spouts Diagram"
-                      className="w-full max-w-[230px] h-auto object-contain"
+                      src={catalog.configurations[0].image}
+                      alt={catalog.configurations[0].imageAlt}
+                      loading="lazy"
+                      className="w-full h-full object-cover"
                     />
                   </div>
 
@@ -319,11 +348,12 @@ export default function SpoutCatalog({ onSelectSpout }) {
                     {catalog.configurations[1].subtext}
                   </p>
 
-                  <div className="my-5 p-4 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 flex justify-center">
+                  <div className="my-5 aspect-[16/10] w-full rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800">
                     <img
-                      src="/assets/spout-unassembled.svg"
-                      alt="Unassembled Spouts Diagram"
-                      className="w-full max-w-[230px] h-auto object-contain"
+                      src={catalog.configurations[1].image}
+                      alt={catalog.configurations[1].imageAlt}
+                      loading="lazy"
+                      className="w-full h-full object-cover"
                     />
                   </div>
 
