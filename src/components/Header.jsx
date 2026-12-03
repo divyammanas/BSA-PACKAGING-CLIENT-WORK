@@ -32,7 +32,7 @@ export default function Header() {
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
         isScrolled
           ? 'bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm py-2.5'
-          : 'bg-white dark:bg-[#0F172A] border-b border-slate-200/80 dark:border-slate-800/80 py-3'
+          : 'bg-white/75 dark:bg-[#0F172A]/75 border-b border-slate-200/80 dark:border-slate-800/80 py-3'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -140,7 +140,7 @@ export default function Header() {
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white dark:bg-[#0F172A] border-b border-slate-200 dark:border-slate-800 px-4 pt-3 pb-6 shadow-lg">
+        <div className="lg:hidden bg-white/75 dark:bg-[#0F172A]/75 border-b border-slate-200 dark:border-slate-800 px-4 pt-3 pb-6 shadow-lg">
           <div className="flex flex-col space-y-1">
             {siteData.navigation.map((item) => (
               <a

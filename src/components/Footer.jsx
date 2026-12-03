@@ -24,7 +24,7 @@ export default function Footer() {
             </div>
 
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-sm">
-              B2B flexible packaging specialist offering precision spout fixing, custom imported spout supply, and pan-India on-site contract job work from Greater Noida (West), UP.
+              Own-mould spout trading, precision pouch sealing, and pan-India on-site contract job work from Greater Noida (West), U.P.
             </p>
 
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-white/10 border border-white/15 text-xs text-slate-200">
@@ -64,6 +64,11 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2 text-xs text-slate-300">
               <li>
+                <a href="#services" className="hover:text-white transition-colors block py-0.5">
+                  Own-Mould Spout Trading
+                </a>
+              </li>
+              <li>
                 <a href="#spout-catalog" className="hover:text-white transition-colors block py-0.5">
                   Standard Screw-Cap Spouts
                 </a>
@@ -71,11 +76,6 @@ export default function Footer() {
               <li>
                 <a href="#spout-catalog" className="hover:text-white transition-colors block py-0.5">
                   Flip-Top Spouts (Anti-Loss)
-                </a>
-              </li>
-              <li>
-                <a href="#spout-catalog" className="hover:text-white transition-colors block py-0.5">
-                  Assembled &amp; Unassembled Formats
                 </a>
               </li>
               <li>

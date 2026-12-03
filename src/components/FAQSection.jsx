@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, MessageSquare, ArrowRight } from 'lucide-react';
 import { siteData } from '../data/siteData';
 
@@ -10,42 +11,49 @@ export default function FAQSection() {
     setOpenIndex((prev) => (prev === idx ? -1 : idx));
   };
 
-  const whatsappUrl = `https://wa.me/${siteData.company.contact.whatsappNumber}?text=${encodeURIComponent('Hello BSA Packaging team, I have a question regarding spout fixing and job work services.')}`;
+  const whatsappUrl = `https://wa.me/${siteData.company.contact.whatsappNumber}?text=${encodeURIComponent('Hello BSA Packaging team, I have a question regarding own-mould spout trading, spout fixing, or job work services.')}`;
 
   return (
-    <section id="faq" className="py-16 md:py-24 bg-white dark:bg-[#0F172A] border-b border-slate-200 dark:border-slate-800 transition-colors duration-200">
+    <section
+      id="faq"
+      className="py-16 md:py-24 bg-white/75 dark:bg-[#0F172A]/75 border-b border-slate-200 dark:border-slate-800 transition-colors duration-200 overflow-hidden"
+    >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.45 }}
+          className="text-center max-w-2xl mx-auto mb-10"
+        >
           <span className="text-xs uppercase tracking-wider font-semibold text-[#1870B0] dark:text-sky-400 block mb-2">
             {faq.badge}
           </span>
           <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#182850] dark:text-white tracking-tight">
             {faq.title}
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300">
             {faq.subtitle}
           </p>
-        </div>
+        </motion.div>
 
-        {/* Accordion List */}
         <div className="space-y-3">
           {faq.items.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
               <div
                 key={idx}
-                className={`rounded-xl border transition-colors ${
+                className={`rounded-xl border transition-colors overflow-hidden ${
                   isOpen
-                    ? 'bg-white dark:bg-slate-900 border-[#1870B0]/40 dark:border-sky-500/40 shadow-sm'
+                    ? 'bg-slate-50/60 dark:bg-slate-900 border-[#1870B0]/40 dark:border-sky-500/40 shadow-sm'
                     : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
                 }`}
               >
                 <button
                   type="button"
                   onClick={() => toggleAccordion(idx)}
-                  className="w-full py-4 px-5 sm:px-6 flex items-center justify-between gap-4 text-left focus:outline-none focus:ring-2 focus:ring-[#1870B0]/40 rounded-xl"
+                  className="w-full py-4 px-5 sm:px-6 flex items-center justify-between gap-4 text-left focus:outline-none focus:ring-2 focus:ring-[#1870B0]/40"
                   aria-expanded={isOpen}
                 >
                   <span className="font-display text-sm sm:text-base font-semibold text-[#182850] dark:text-white leading-snug">
@@ -58,22 +66,31 @@ export default function FAQSection() {
                   />
                 </button>
 
-                {isOpen && (
-                  <div className="px-5 sm:px-6 pb-5 pt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-slate-800">
-                    <p>{item.answer}</p>
-                  </div>
-                )}
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.22, ease: 'easeInOut' }}
+                      className="overflow-hidden"
+                    >
+                      <div className="px-5 sm:px-6 pb-5 pt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-slate-800">
+                        <p>{item.answer}</p>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             );
           })}
         </div>
 
-        {/* Quiet WhatsApp Callout */}
-        <div className="mt-10 p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mt-8 p-5 rounded-xl bg-slate-50/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3 text-center sm:text-left">
             <MessageSquare className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 hidden sm:block" />
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-              Have a specific pouch laminate, spout neck diameter, or scheduling question?
+              Need custom spout dimensions or film testing?
             </p>
           </div>
           <a

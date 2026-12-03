@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import {
   CupSoda, Utensils, Flame, Sparkles, Droplets, Shirt, Smile,
   ShieldAlert, Sprout, CheckCircle2, PackageCheck, ArrowRight
@@ -21,23 +22,32 @@ export default function IndustriesPouchGrid() {
   const industries = siteData.industries;
 
   return (
-    <section id="industries" className="py-16 md:py-24 bg-white dark:bg-[#0F172A] border-b border-slate-200 dark:border-slate-800 transition-colors duration-200">
+    <section
+      id="industries"
+      className="py-16 md:py-24 bg-white/75 dark:bg-[#0F172A]/75 border-b border-slate-200 dark:border-slate-800 transition-colors duration-200 overflow-hidden"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* Section Header */}
-        <div className="max-w-3xl mx-auto text-center mb-12 md:mb-16">
+        {/* Concise Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.45 }}
+          className="max-w-2xl mx-auto text-center mb-12"
+        >
           <span className="text-xs uppercase tracking-wider font-semibold text-[#1870B0] dark:text-sky-400 block mb-2">
             {industries.badge}
           </span>
           <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#182850] dark:text-white tracking-tight">
             {industries.title}
           </h2>
-          <p className="mt-3.5 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300">
             {industries.subtitle}
           </p>
-        </div>
+        </motion.div>
 
-        {/* 1. Compatible Pouch Substrates with Real Photography */}
+        {/* 1. Compatible Pouch Formats */}
         <div className="mb-14">
           <h3 className="font-display text-lg sm:text-xl font-bold text-[#182850] dark:text-white mb-5 pb-3 border-b border-slate-200 dark:border-slate-800">
             Compatible Flexible Pouch Formats
@@ -45,13 +55,20 @@ export default function IndustriesPouchGrid() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {industries.pouchFormats.map((pouch, idx) => (
-              <div
+              <motion.div
                 key={idx}
-                className="rounded-xl bg-slate-50/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col justify-between"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.4, delay: idx * 0.08 }}
+                whileHover={{ y: -4 }}
+                className="rounded-xl bg-slate-50/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col justify-between shadow-sm"
               >
                 <div>
                   <div className="aspect-[4/3] w-full bg-slate-100 dark:bg-slate-800 overflow-hidden border-b border-slate-200 dark:border-slate-800">
-                    <img
+                    <motion.img
+                      whileHover={{ scale: 1.04 }}
+                      transition={{ duration: 0.35 }}
                       src={pouch.image}
                       alt={pouch.imageAlt}
                       loading="lazy"
@@ -65,7 +82,7 @@ export default function IndustriesPouchGrid() {
                     <h4 className="font-display text-sm sm:text-base font-bold text-[#182850] dark:text-white">
                       {pouch.name}
                     </h4>
-                    <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                    <p className="mt-1 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                       {pouch.desc}
                     </p>
                   </div>
@@ -74,7 +91,7 @@ export default function IndustriesPouchGrid() {
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                   <span>Thermal Weld Compatible</span>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -89,9 +106,14 @@ export default function IndustriesPouchGrid() {
             {industries.categories.map((cat, idx) => {
               const IconComponent = iconMap[cat.icon] || PackageCheck;
               return (
-                <div
+                <motion.div
                   key={idx}
-                  className="p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start gap-3.5 hover:border-[#1870B0]/50 dark:hover:border-slate-700 transition-colors"
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.35, delay: idx * 0.04 }}
+                  whileHover={{ y: -2 }}
+                  className="p-4 sm:p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-3.5 hover:border-[#1870B0]/50 dark:hover:border-slate-700 transition-colors"
                 >
                   <div className="w-10 h-10 rounded-lg bg-[#EBF4FA] dark:bg-slate-800 text-[#1870B0] dark:text-sky-400 flex items-center justify-center shrink-0">
                     <IconComponent className="w-5 h-5" />
@@ -100,28 +122,31 @@ export default function IndustriesPouchGrid() {
                     <h4 className="font-display text-sm sm:text-base font-bold text-[#182850] dark:text-white">
                       {cat.name}
                     </h4>
-                    <p className="mt-1 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                    <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
                       {cat.desc}
                     </p>
                   </div>
-                </div>
+                </motion.div>
               );
             })}
           </div>
         </div>
 
-        {/* Pilot Trial Banner */}
-        <div className="mt-12 p-6 sm:p-8 rounded-xl bg-[#182850] text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        {/* Concise Pilot Trial Banner */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.45 }}
+          className="mt-10 p-6 sm:p-7 rounded-xl bg-[#182850] text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
+        >
           <div className="space-y-1">
-            <span className=" text-xs uppercase tracking-wider text-sky-300 block">
-              Complimentary Laminate Trial
+            <span className="text-xs uppercase tracking-wider text-sky-300 block">
+              Free Pilot Trial
             </span>
-            <h4 className="font-display text-lg sm:text-xl font-bold text-white">
-              Testing a Custom Barrier Film or High-Viscosity Product?
+            <h4 className="font-display text-lg font-bold text-white">
+              Send 10–20 Empty Pouches for Free Sample Welding
             </h4>
-            <p className="text-xs sm:text-sm text-slate-300 max-w-2xl">
-              Send 10–20 unsealed pouch samples to our Greater Noida (West) unit. We will run test welds and share burst-test validation before bulk production.
-            </p>
           </div>
           <a
             href="#quote"
@@ -130,7 +155,7 @@ export default function IndustriesPouchGrid() {
             <span>Request Sample Weld</span>
             <ArrowRight className="w-4 h-4" />
           </a>
-        </div>
+        </motion.div>
 
       </div>
     </section>

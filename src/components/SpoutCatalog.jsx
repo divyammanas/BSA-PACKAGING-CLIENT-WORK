@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle2, ArrowRight } from 'lucide-react';
 import { siteData } from '../data/siteData';
 
 export default function SpoutCatalog({ onSelectSpout }) {
-  const [activeConfigTab, setActiveConfigTab] = useState('both'); // 'both', 'assembled', 'unassembled'
+  const [activeConfigTab, setActiveConfigTab] = useState('both');
   const catalog = siteData.spoutCatalog;
 
   const handleRequestSample = (spoutType) => {
@@ -17,83 +18,102 @@ export default function SpoutCatalog({ onSelectSpout }) {
   };
 
   return (
-    <section id="spout-catalog" className="py-16 md:py-24 bg-[#F8FAFC] dark:bg-[#11192E] border-b border-slate-200 dark:border-slate-800 transition-colors duration-200">
+    <section
+      id="spout-catalog"
+      className="py-16 md:py-24 bg-[#F8FAFC]/75 dark:bg-[#11192E]/75 border-b border-slate-200 dark:border-slate-800 transition-colors duration-200 overflow-hidden"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* Section Header */}
-        <div className="max-w-3xl mx-auto text-center mb-12 md:mb-16">
+        {/* Concise Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.45 }}
+          className="max-w-2xl mx-auto text-center mb-12"
+        >
           <span className="text-xs uppercase tracking-wider font-semibold text-[#1870B0] dark:text-sky-400 block mb-2">
             {catalog.badge}
           </span>
           <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#182850] dark:text-white tracking-tight">
             {catalog.title}
           </h2>
-          <p className="mt-3.5 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300">
             {catalog.subtitle}
           </p>
-        </div>
+        </motion.div>
 
-        {/* Part A: Spout Types with Real Product Photography */}
+        {/* Part A: Spout Types */}
         <div className="mb-14">
           <div className="flex flex-wrap items-baseline justify-between gap-2 mb-6 pb-3 border-b border-slate-200 dark:border-slate-800">
             <h3 className="font-display text-lg sm:text-xl font-bold text-[#182850] dark:text-white">
               Spout Product Range
             </h3>
             <span className="text-xs text-slate-500 dark:text-slate-400">
-              Multiple mm Neck Diameters &amp; Custom Colors
+              Own-Mould &amp; Custom Colors (8.5mm – 28mm)
             </span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-
-            {/* 1. Standard Screw-Cap Spouts */}
-            <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col justify-between shadow-sm">
-              <div>
-                <div className="relative aspect-[4/3] w-full bg-slate-100 dark:bg-slate-800 overflow-hidden border-b border-slate-200 dark:border-slate-800">
-                  <img
-                    src={catalog.types[0].image}
-                    alt={catalog.types[0].imageAlt}
-                    loading="lazy"
-                    className="w-full h-full object-cover"
-                  />
-                  <span className="absolute top-3.5 left-3.5 px-2.5 py-1 rounded bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-[#182850] dark:text-slate-200 shadow-sm">
-                    8.5mm to 28mm Sizes
-                  </span>
-                </div>
-
-                <div className="p-6 sm:p-7">
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                    <span className=" text-xs font-semibold text-[#1870B0] dark:text-sky-400">
-                      {catalog.types[0].tag}
-                    </span>
-                    <span className="text-xs text-slate-500 dark:text-slate-400">
-                      Food-Grade Virgin PP / PE
+            {catalog.types.map((type, idx) => (
+              <motion.div
+                key={type.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.45, delay: idx * 0.1 }}
+                whileHover={{ y: -4 }}
+                className={`rounded-xl bg-white dark:bg-slate-900 border overflow-hidden flex flex-col justify-between shadow-sm transition-shadow hover:shadow-md ${
+                  idx === 1
+                    ? 'border-[#1870B0]/40 dark:border-sky-500/40'
+                    : 'border-slate-200 dark:border-slate-800'
+                }`}
+              >
+                <div>
+                  <div className="relative aspect-[4/3] w-full bg-slate-100 dark:bg-slate-800 overflow-hidden border-b border-slate-200 dark:border-slate-800">
+                    <motion.img
+                      whileHover={{ scale: 1.04 }}
+                      transition={{ duration: 0.35 }}
+                      src={type.image}
+                      alt={type.imageAlt}
+                      loading="lazy"
+                      className="w-full h-full object-cover"
+                    />
+                    <span className="absolute top-3.5 left-3.5 px-2.5 py-1 rounded bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-[#182850] dark:text-slate-200 shadow-sm">
+                      {type.highlight}
                     </span>
                   </div>
 
-                  <h4 className="font-display text-xl font-bold text-[#182850] dark:text-white">
-                    {catalog.types[0].name}
-                  </h4>
-                  <p className="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                    {catalog.types[0].description}
-                  </p>
-
-                  {/* Specifications Table */}
-                  <div className="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 divide-y divide-slate-100 dark:divide-slate-800 text-xs">
-                    {catalog.types[0].specs.map((s, idx) => (
-                      <div key={idx} className="py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                        <span className="text-slate-500 dark:text-slate-400 font-medium">{s.label}</span>
-                        <span className="text-[#182850] dark:text-slate-100 font-medium sm:text-right">{s.value}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800">
-                    <div className="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
-                      Common Applications
+                  <div className="p-6">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                      <span className="text-xs font-semibold text-[#1870B0] dark:text-sky-400">
+                        {type.tag}
+                      </span>
+                      {type.featuredBadge && (
+                        <span className="text-xs font-medium px-2 py-0.5 rounded bg-[#EBF4FA] dark:bg-slate-800 text-[#1870B0] dark:text-sky-300">
+                          {type.featuredBadge}
+                        </span>
+                      )}
                     </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {catalog.types[0].applications.map((app, i) => (
+
+                    <h4 className="font-display text-xl font-bold text-[#182850] dark:text-white">
+                      {type.name}
+                    </h4>
+                    <p className="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                      {type.description}
+                    </p>
+
+                    <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+                      {type.specs.map((s, sIdx) => (
+                        <div key={sIdx} className="py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                          <span className="text-slate-500 dark:text-slate-400 font-medium">{s.label}</span>
+                          <span className="text-[#182850] dark:text-slate-100 font-medium sm:text-right">{s.value}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-1.5">
+                      {type.applications.map((app, i) => (
                         <span
                           key={i}
                           className="px-2.5 py-1 rounded text-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
@@ -104,105 +124,44 @@ export default function SpoutCatalog({ onSelectSpout }) {
                     </div>
                   </div>
                 </div>
-              </div>
 
-              <div className="p-6 sm:p-7 pt-0">
-                <button
-                  type="button"
-                  onClick={() => handleRequestSample('Standard Screw-Cap Spouts (Multiple mm sizes)')}
-                  className="w-full py-3 px-4 rounded-lg font-semibold text-sm bg-[#182850] hover:bg-[#101C3A] dark:bg-slate-800 dark:hover:bg-slate-700 text-white transition-colors flex items-center justify-center gap-2"
-                >
-                  <span>Request Screw-Cap Samples</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-
-            {/* 2. Flip-Top Spouts */}
-            <div className="rounded-xl bg-white dark:bg-slate-900 border border-[#1870B0]/40 dark:border-sky-500/40 overflow-hidden flex flex-col justify-between shadow-sm">
-              <div>
-                <div className="relative aspect-[4/3] w-full bg-slate-100 dark:bg-slate-800 overflow-hidden border-b border-slate-200 dark:border-slate-800">
-                  <img
-                    src={catalog.types[1].image}
-                    alt={catalog.types[1].imageAlt}
-                    loading="lazy"
-                    className="w-full h-full object-cover"
-                  />
-                  <span className="absolute top-3.5 left-3.5 px-2.5 py-1 rounded bg-[#182850]/95 text-white text-[11px] font-medium shadow-sm">
-                    Tethered Living-Hinge Cap
-                  </span>
+                <div className="p-6 pt-0">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleRequestSample(
+                        idx === 0
+                          ? 'Standard Screw-Cap Spouts (Multiple mm sizes)'
+                          : 'Flip-Top Spouts (Anti-Loss / Chaayos-Style)'
+                      )
+                    }
+                    className={`w-full py-3 px-4 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 transition-colors ${
+                      idx === 1
+                        ? 'btn-primary'
+                        : 'bg-[#182850] hover:bg-[#101C3A] dark:bg-slate-800 dark:hover:bg-slate-700 text-white'
+                    }`}
+                  >
+                    <span>Request {idx === 0 ? 'Screw-Cap' : 'Flip-Top'} Samples</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
                 </div>
-
-                <div className="p-6 sm:p-7">
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                    <span className=" text-xs font-semibold text-[#1870B0] dark:text-sky-400">
-                      {catalog.types[1].tag}
-                    </span>
-                    <span className="text-xs font-medium px-2 py-0.5 rounded bg-[#EBF4FA] dark:bg-slate-800 text-[#1870B0] dark:text-sky-300">
-                      {catalog.types[1].featuredBadge}
-                    </span>
-                  </div>
-
-                  <h4 className="font-display text-xl font-bold text-[#182850] dark:text-white">
-                    {catalog.types[1].name}
-                  </h4>
-
-                  <div className="mt-3 p-3.5 rounded-lg bg-[#EBF4FA]/60 dark:bg-slate-800/70 border border-[#1870B0]/20 dark:border-slate-700 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                    <span className="font-semibold text-[#182850] dark:text-white block mb-1">
-                      Solves Loose Cap Loss (Chaayos-Style Convenience):
-                    </span>
-                    {catalog.types[1].description}
-                  </div>
-
-                  <div className="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 divide-y divide-slate-100 dark:divide-slate-800 text-xs">
-                    {catalog.types[1].specs.map((s, idx) => (
-                      <div key={idx} className="py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                        <span className="text-slate-500 dark:text-slate-400 font-medium">{s.label}</span>
-                        <span className="text-[#182850] dark:text-slate-100 font-medium sm:text-right">{s.value}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800">
-                    <div className="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
-                      Ideal Applications
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {catalog.types[1].applications.map((app, i) => (
-                        <span
-                          key={i}
-                          className="px-2.5 py-1 rounded text-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
-                        >
-                          {app}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="p-6 sm:p-7 pt-0">
-                <button
-                  type="button"
-                  onClick={() => handleRequestSample('Flip-Top Spouts (Anti-Loss / Chaayos-Style)')}
-                  className="btn-primary w-full py-3 px-4 rounded-lg font-semibold text-sm flex items-center justify-center gap-2"
-                >
-                  <span>Request Flip-Top Samples</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-
+              </motion.div>
+            ))}
           </div>
 
-          {/* Specialty Hardware Strip (Custom Colors & Anti-Choke Caps) */}
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-            {catalog.specialtyCaps.map((spec) => (
-              <div
+          {/* Specialty Hardware Strip */}
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+            {catalog.specialtyCaps.map((spec, idx) => (
+              <motion.div
                 key={spec.id}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, delay: idx * 0.1 }}
+                whileHover={{ y: -3 }}
                 className="p-4 sm:p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-start sm:items-center gap-4 shadow-sm"
               >
-                <div className="w-full sm:w-32 aspect-[4/3] sm:aspect-square rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shrink-0">
+                <div className="w-full sm:w-28 aspect-[4/3] sm:aspect-square rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shrink-0">
                   <img
                     src={spec.image}
                     alt={spec.imageAlt}
@@ -211,30 +170,30 @@ export default function SpoutCatalog({ onSelectSpout }) {
                   />
                 </div>
                 <div>
-                  <span className=" text-[11px] font-semibold text-[#1870B0] dark:text-sky-400">
+                  <span className="text-[11px] font-semibold text-[#1870B0] dark:text-sky-400">
                     {spec.tag}
                   </span>
                   <h4 className="font-display text-base font-bold text-[#182850] dark:text-white mt-0.5">
                     {spec.name}
                   </h4>
-                  <p className="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                     {spec.desc}
                   </p>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
 
-        {/* Part B: Assembled vs Unassembled Configurations */}
-        <div className="pt-12 border-t border-slate-200 dark:border-slate-800">
+        {/* Part B: Animated Assembled vs Unassembled Switcher */}
+        <div className="pt-10 border-t border-slate-200 dark:border-slate-800">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div>
               <h3 className="font-display text-lg sm:text-xl font-bold text-[#182850] dark:text-white">
-                Supply Configurations — Assembled vs. Unassembled
+                Assembled vs. Unassembled Supply
               </h3>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-2xl">
-                Select the supply configuration aligned with your liquid filling equipment.
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
+                Pick the format that matches your filling machine.
               </p>
             </div>
 
@@ -260,141 +219,93 @@ export default function SpoutCatalog({ onSelectSpout }) {
             </div>
           </div>
 
-          <div className={`grid grid-cols-1 ${activeConfigTab === 'both' ? 'md:grid-cols-2' : 'max-w-2xl'} gap-8 items-stretch`}>
+          <motion.div
+            layout
+            className={`grid grid-cols-1 ${activeConfigTab === 'both' ? 'md:grid-cols-2' : 'max-w-2xl'} gap-6 items-stretch`}
+          >
+            <AnimatePresence mode="popLayout">
+              {catalog.configurations
+                .filter((cfg) => activeConfigTab === 'both' || activeConfigTab === cfg.id)
+                .map((cfg, idx) => (
+                  <motion.div
+                    key={cfg.id}
+                    layout
+                    initial={{ opacity: 0, scale: 0.97 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.97 }}
+                    transition={{ duration: 0.25 }}
+                    className="p-6 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between shadow-sm"
+                  >
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <span className="text-xs font-semibold text-[#1870B0] dark:text-sky-400">
+                          {cfg.id === 'assembled' ? 'Option 01' : 'Option 02'}
+                        </span>
+                        <span className="text-xs font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2.5 py-0.5 rounded">
+                          {cfg.badge}
+                        </span>
+                      </div>
 
-            {/* Assembled */}
-            {(activeConfigTab === 'both' || activeConfigTab === 'assembled') && (
-              <div className="p-6 sm:p-7 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between shadow-sm">
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <span className=" text-xs font-semibold text-[#1870B0] dark:text-sky-400">
-                      Option 01
-                    </span>
-                    <span className="text-xs font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2.5 py-0.5 rounded">
-                      {catalog.configurations[0].badge}
-                    </span>
-                  </div>
-
-                  <h4 className="font-display text-xl font-bold text-[#182850] dark:text-white">
-                    {catalog.configurations[0].name}
-                  </h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                    {catalog.configurations[0].subtext}
-                  </p>
-
-                  <div className="my-5 aspect-[16/10] w-full rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800">
-                    <img
-                      src={catalog.configurations[0].image}
-                      alt={catalog.configurations[0].imageAlt}
-                      loading="lazy"
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-
-                  <div className="space-y-3.5 text-sm">
-                    <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80">
-                      <span className=" text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-0.5">
-                        Recommended For
-                      </span>
-                      <p className="text-[#182850] dark:text-white font-semibold text-xs sm:text-sm">
-                        {catalog.configurations[0].recommendedFor}
+                      <h4 className="font-display text-xl font-bold text-[#182850] dark:text-white">
+                        {cfg.name}
+                      </h4>
+                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                        {cfg.subtext}
                       </p>
+
+                      <div className="my-4 aspect-[16/10] w-full rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800">
+                        <img
+                          src={cfg.image}
+                          alt={cfg.imageAlt}
+                          loading="lazy"
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+
+                      <div className="space-y-3 text-sm">
+                        <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80">
+                          <span className="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-0.5">
+                            Best For
+                          </span>
+                          <p className="text-[#182850] dark:text-white font-semibold text-xs sm:text-sm">
+                            {cfg.recommendedFor}
+                          </p>
+                        </div>
+
+                        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                          {cfg.desc}
+                        </p>
+
+                        <ul className="space-y-1.5 pt-1">
+                          {cfg.advantages.map((adv, i) => (
+                            <li key={i} className="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-300">
+                              <CheckCircle2 className="w-4 h-4 text-[#1870B0] dark:text-sky-400 shrink-0 mt-0.5" />
+                              <span>{adv}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     </div>
 
-                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                      {catalog.configurations[0].desc}
-                    </p>
-
-                    <ul className="space-y-2 pt-1">
-                      {catalog.configurations[0].advantages.map((adv, i) => (
-                        <li key={i} className="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-300">
-                          <CheckCircle2 className="w-4 h-4 text-[#1870B0] dark:text-sky-400 shrink-0 mt-0.5" />
-                          <span>{adv}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                <div className="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800">
-                  <button
-                    type="button"
-                    onClick={() => handleRequestSample('Assembled Spouts (Cap Pre-Attached)')}
-                    className="w-full py-2.5 rounded-lg text-xs sm:text-sm font-semibold bg-[#182850] hover:bg-[#101C3A] dark:bg-slate-800 dark:hover:bg-slate-700 text-white transition-colors"
-                  >
-                    Select Assembled Spouts for Quote
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {/* Unassembled */}
-            {(activeConfigTab === 'both' || activeConfigTab === 'unassembled') && (
-              <div className="p-6 sm:p-7 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between shadow-sm">
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <span className=" text-xs font-semibold text-[#1870B0] dark:text-sky-400">
-                      Option 02
-                    </span>
-                    <span className="text-xs font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2.5 py-0.5 rounded">
-                      {catalog.configurations[1].badge}
-                    </span>
-                  </div>
-
-                  <h4 className="font-display text-xl font-bold text-[#182850] dark:text-white">
-                    {catalog.configurations[1].name}
-                  </h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                    {catalog.configurations[1].subtext}
-                  </p>
-
-                  <div className="my-5 aspect-[16/10] w-full rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800">
-                    <img
-                      src={catalog.configurations[1].image}
-                      alt={catalog.configurations[1].imageAlt}
-                      loading="lazy"
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-
-                  <div className="space-y-3.5 text-sm">
-                    <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80">
-                      <span className=" text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-0.5">
-                        Recommended For
-                      </span>
-                      <p className="text-[#182850] dark:text-white font-semibold text-xs sm:text-sm">
-                        {catalog.configurations[1].recommendedFor}
-                      </p>
+                    <div className="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleRequestSample(
+                            cfg.id === 'assembled'
+                              ? 'Assembled Spouts (Cap Pre-Attached)'
+                              : 'Unassembled Spouts (Loose Caps for Top Filling)'
+                          )
+                        }
+                        className="w-full py-2.5 rounded-lg text-xs sm:text-sm font-semibold bg-[#182850] hover:bg-[#101C3A] dark:bg-slate-800 dark:hover:bg-slate-700 text-white transition-colors"
+                      >
+                        Select {cfg.name}
+                      </button>
                     </div>
-
-                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                      {catalog.configurations[1].desc}
-                    </p>
-
-                    <ul className="space-y-2 pt-1">
-                      {catalog.configurations[1].advantages.map((adv, i) => (
-                        <li key={i} className="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-300">
-                          <CheckCircle2 className="w-4 h-4 text-[#1870B0] dark:text-sky-400 shrink-0 mt-0.5" />
-                          <span>{adv}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                <div className="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800">
-                  <button
-                    type="button"
-                    onClick={() => handleRequestSample('Unassembled Spouts (Loose Caps for Top Filling)')}
-                    className="w-full py-2.5 rounded-lg text-xs sm:text-sm font-semibold bg-[#182850] hover:bg-[#101C3A] dark:bg-slate-800 dark:hover:bg-slate-700 text-white transition-colors"
-                  >
-                    Select Unassembled Spouts for Quote
-                  </button>
-                </div>
-              </div>
-            )}
-
-          </div>
+                  </motion.div>
+                ))}
+            </AnimatePresence>
+          </motion.div>
         </div>
 
       </div>

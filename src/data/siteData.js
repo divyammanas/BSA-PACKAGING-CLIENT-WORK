@@ -9,7 +9,7 @@ export const siteData = {
   company: {
     name: "BSA Packaging",
     legalName: "BSA Packaging",
-    badge: "GST Registered B2B Flexible Packaging Specialist",
+    badge: "GST Registered Flexible Packaging Specialist",
     gstin: "09ANYPB9514B1ZU",
     headquarters: "Greater Noida (West), Gautam Buddha Nagar, U.P.",
     serviceAreas: "Delhi NCR • Gujarat • Pan-India",
@@ -32,7 +32,7 @@ export const siteData = {
       phoneRaw: "+919868226908",
       whatsappNumber: "919868226908",
       whatsappFormatted: "+91 98682 26908",
-      whatsappDefaultText: "Hello BSA Packaging, I am inquiring about spout fixing services and spout supplies for flexible pouches. Please share quotation and sample details.",
+      whatsappDefaultText: "Hello BSA Packaging, I am inquiring about spout trading (own mould), spout fixing, or job work services. Please share quotation and sample details.",
       email: "inquiry@bsapackaging.com",
       salesEmail: "sales@bsapackaging.com",
       workingHours: "Mon – Sat: 9:00 AM – 7:00 PM IST"
@@ -41,62 +41,62 @@ export const siteData = {
   },
 
   hero: {
-    preBadge: "Flexible Packaging & Spout Fixing Specialist",
-    title: "Precision Spout Fixing, Custom Spout Supply & Pan-India Job Work",
-    subtitle: "We heat-seal imported food-grade spouts onto your pre-made laminated pouches using 12 semi-automatic machines in Greater Noida (West) — or deploy trained fixing crews directly to your factories across Delhi NCR, Gujarat, and Pan-India.",
+    preBadge: "Own-Mould Spout Trading & Pouch Sealing",
+    title: "Own-Mould Spout Trading, Precision Fixing & Pan-India Job Work",
+    subtitle: "Bulk spout supply from our own proprietary moulds, leak-proof hot & cold pouch sealing in Greater Noida (West), and on-site job work across Delhi NCR, Gujarat & Pan-India.",
     trustStrip: [
-      { label: "GST Registered", subtext: "Compliant B2B Enterprise", highlight: "Verified" },
-      { label: "12 Semi-Auto Machines", subtext: "Greater Noida (W) Facility", highlight: "In-House Fleet" },
-      { label: "0.8s Precision Sealing", subtext: "Hot Press & Cold Lock", highlight: "Leak-Proof" },
-      { label: "Delhi NCR • Gujarat • Pan-India", subtext: "In-House + On-Site Crews", highlight: "Pan-India Reach" }
+      { label: "Own-Mould Spouts", subtext: "In-house mould spout trading", highlight: "Direct Supply" },
+      { label: "Hot + Cold Seal", subtext: "Zero-leak dual-press weld", highlight: "Precision" },
+      { label: "GST Registered", subtext: "GSTIN: 09ANYPB9514B1ZU", highlight: "Verified B2B" },
+      { label: "Pan-India Reach", subtext: "Delhi NCR • Gujarat • Nationwide", highlight: "On-Site Crew" }
     ],
     ctaPrimary: "Request Bulk Quote",
-    ctaSecondary: "Watch Factory Tour",
+    ctaSecondary: "View Sample Pouches",
     ctaWhatsApp: "WhatsApp Us",
     showcaseImage: {
       src: "/assets/products/showroom-display.jpg",
       alt: "BSA Packaging Greater Noida sample showroom displaying sealed spouted pouches across FMCG, food, and homecare brands",
-      caption: "Greater Noida (West) Sample Showroom • Real sealed pouch samples across Food, FMCG & Industrial categories"
+      caption: "Greater Noida (West) Showroom • 50+ Sealed Pouch Formats"
     }
   },
 
   factoryShowcase: {
-    badge: "Manufacturing Facility",
-    title: "Inside Our Greater Noida (West) Spout Fixing Unit",
-    description: "View our 12 semi-automatic spout fixing machines in operation. Our calibrated 0.8-second hot press paired with an instant cold press lock produces consistent, leak-proof welds on flexible pouches for FMCG and industrial brands.",
+    badge: "How Sealing Works",
+    title: "Visualizing Our 2-Step Leak-Proof Welding",
+    description: "Watch how our automated hot press and instant cold lock bond spout boats to laminated pouches without pinholes or leaks.",
     video: {
       videoUrl: "/assets/bsa-factory-tour.mp4",
       posterUrl: "/assets/bsa-factory-poster.jpg",
       badgeText: "Factory Floor Tour",
       duration: "0:45 Showcase",
-      caption: "Footage of our 12 semi-automatic pneumatic spout sealing machines handling production batches."
+      caption: "Automated pneumatic spout sealing lines running production batches in Greater Noida (West)."
     },
     metrics: [
-      { value: "12", label: "Semi-Auto Machines", desc: "Operational in Greater Noida (W)" },
-      { value: "0.8s", label: "Hot Press Cycle", desc: "Calibrated thermal fusion" },
-      { value: "100%", label: "Leak-Tested Seams", desc: "Hydrostatic pressure checked" },
-      { value: "500K+", label: "Monthly Capacity", desc: "Scalable contract throughput" }
+      { value: "Own Mould", label: "Spout Trading", desc: "Consistent virgin PP/PE supply" },
+      { value: "Hot Press", label: "Thermal Fusion", desc: "Calibrated high-temp weld" },
+      { value: "100%", label: "Cold Lock", desc: "Leak-tested polymer seam" },
+      { value: "500K+", label: "Monthly Volume", desc: "Scalable contract capacity" }
     ],
     sealingSteps: [
       {
         step: "01",
         title: "High-Temp Hot Press",
-        time: "0.8 Seconds",
-        desc: "Calibrated heated jaws press the pouch sealant layer and imported spout boat together under uniform pressure for 0.8 seconds, achieving full thermal fusion.",
+        time: "Stage 01 • Heating",
+        desc: "Heated jaws fuse the spout boat ribs into the pouch film.",
         badge: "Thermal Fusion"
       },
       {
         step: "02",
         title: "Instant Cold Press Lock",
         time: "Immediate Quench",
-        desc: "The welded joint is immediately gripped by chilled pneumatic jaws to set and stabilize the polymer seam, preventing pinholes, edge wrinkles, and warping.",
+        desc: "Chilled clamp sets the polymer joint flat with zero pinholes.",
         badge: "Polymer Lock"
       },
       {
         step: "03",
-        title: "Leak-Proof Structural Finish",
-        time: "Batch Inspected",
-        desc: "Each batch is checked to withstand drop impacts, viscous pastes, acidic beverages, surfactants, and long-haul transit without seam failure.",
+        title: "Leak-Proof Finish",
+        time: "Drop & Burst Checked",
+        desc: "Ready for viscous sauces, juices, detergents, and transit.",
         badge: "Quality Checked"
       }
     ],
@@ -104,117 +104,139 @@ export const siteData = {
       {
         src: "/assets/products/spout-red-weld-boat.jpg",
         alt: "Macro view of multi-ribbed gridded spout weld boat base",
-        title: "1. Gridded Canoe Boat",
-        desc: "Multi-ribbed boat channels liquefy cleanly during the 0.8s hot press to form a uniform thermal bond."
+        title: "1. Gridded Weld Boat",
+        desc: "Multi-ribbed boat channels melt cleanly under hot press."
       },
       {
         src: "/assets/products/pouch-silver-corner-weld.jpg",
         alt: "Close-up of white screw-cap spout welded cleanly onto the diagonal corner of a silver metallic barrier pouch",
-        title: "2. Clean Diagonal Corner Weld",
-        desc: "Immediate cold quench locks the boat seamlessly into metallic barrier and laminated films without wrinkling."
+        title: "2. Clean Corner Seal",
+        desc: "Wrinkle-free weld on foil & laminated pouches."
       }
     ]
   },
 
   businessPillars: {
-    badge: "Service Models",
-    title: "Two Flexible Ways We Work With Your Plant",
-    subtitle: "Send your pouches to our Greater Noida (West) unit for end-to-end spout supply and sealing, or bring our trained technicians directly onto your factory floor.",
+    badge: "3 Core Services",
+    title: "Complete Spout Solutions for Every Plant",
+    subtitle: "Buy spouts from our own moulds, outsource pouch sealing to our unit, or bring our team to your factory.",
     pillars: [
       {
-        id: "in-house",
-        tag: "Service 01",
-        title: "In-House Spout Fixing & Spout Supply",
-        subtitle: "Greater Noida (West) Facility",
-        badge: "Zero Machine Capex",
-        desc: "Send your pre-printed, laminated pouches to our Khera Chauganpur facility in Greater Noida (West). We supply imported spouts in your required neck diameter, seal them across our 12 semi-automatic machines, and dispatch finished pouches ready for filling.",
+        id: "spout-trading",
+        tag: "01 • Spout Trading",
+        title: "Own-Mould Spout Trading",
+        subtitle: "Proprietary Moulds • Bulk Supply",
+        badge: "Direct From Our Moulds",
+        image: "/assets/products/spout-screw-cap-assembled.jpg",
+        imageAlt: "Own-mould manufactured food-grade spout with ribbed screw cap",
+        desc: "Now trading high-grade spouts produced with our own proprietary moulds in virgin PP/PE.",
         workflow: [
-          { step: "1", title: "Send Empty Pouches", desc: "Dispatch pre-made printed or plain pouches to our Greater Noida facility." },
-          { step: "2", title: "Imported Spout Supply", desc: "We supply virgin food-grade spouts in your specified mm diameter." },
-          { step: "3", title: "0.8s Hot & Cold Press", desc: "Sealed on our 12 semi-automatic machines using a 2-step thermal weld." },
-          { step: "4", title: "Dispatch for Filling", desc: "Quality-inspected pouches packed neatly in cartons and returned for filling." }
+          { step: "1", title: "Pick Neck Size", desc: "8.5mm to 28mm diameters." },
+          { step: "2", title: "Choose Closure", desc: "Screw-cap, flip-top, or anti-choke." },
+          { step: "3", title: "Custom Colors", desc: "Natural, white, red, blue & custom." },
+          { step: "4", title: "Pan-India Dispatch", desc: "Assembled or loose bulk cartons." }
         ],
         highlights: [
-          "Avoid machinery capital expenditure and maintenance overhead",
-          "Consistent weld strength across 12 dedicated sealing lines",
-          "Clean, organized batch handling for food and homecare products",
-          "Dependable turnaround times across Delhi NCR and North India"
+          "Consistent boat dimensions from our own moulds",
+          "100% virgin food-grade PP / HDPE",
+          "Ready bulk stock for fast dispatch"
         ],
-        ctaText: "Inquire for In-House Fixing"
+        ctaText: "Order Bulk Spouts"
+      },
+      {
+        id: "in-house",
+        tag: "02 • In-House Fixing",
+        title: "In-House Pouch Spout Fixing",
+        subtitle: "Greater Noida (West) Unit",
+        badge: "Zero Machine Capex",
+        image: "/assets/products/pouch-silver-corner-weld.jpg",
+        imageAlt: "In-house heat-sealed spouted silver foil pouch",
+        desc: "Send your empty pouches to us—we supply spouts, seal them with dual-press precision, and ship back.",
+        workflow: [
+          { step: "1", title: "Send Pouches", desc: "Ship printed or plain pouches." },
+          { step: "2", title: "Add Our Spouts", desc: "Matched mm neck & color." },
+          { step: "3", title: "Hot + Cold Seal", desc: "Automated leak-proof weld." },
+          { step: "4", title: "Ready to Fill", desc: "Boxed & dispatched back." }
+        ],
+        highlights: [
+          "No sealing machine investment needed",
+          "Clean food-grade batch handling",
+          "Fast NCR & North India turnaround"
+        ],
+        ctaText: "Book In-House Fixing"
       },
       {
         id: "on-site",
-        tag: "Service 02",
-        title: "Pan-India On-Site Contract Job Work",
-        subtitle: "Trained Technicians at Your Premises",
+        tag: "03 • On-Site Job Work",
+        title: "Pan-India On-Site Job Work",
+        subtitle: "Our Crew at Your Factory",
         badge: "Zero Transit Damage",
-        desc: "For high-volume runs or tight production schedules, BSA Packaging dispatches experienced spout-fixing technicians and supervisors directly to your plant across Delhi NCR, Gujarat, and other Indian industrial hubs.",
+        image: "/assets/products/pouches-fmcg-homecare.jpg",
+        imageAlt: "High-volume FMCG spouted pouches sealed via contract job work",
+        desc: "For high-volume runs, our trained technicians operate directly inside your plant anywhere in India.",
         workflow: [
-          { step: "1", title: "Volume & Schedule", desc: "Confirm pouch volume, spout specification, and factory location." },
-          { step: "2", title: "Team Mobilization", desc: "We dispatch trained operators and sealing tooling directly to your plant." },
-          { step: "3", title: "On-Premise Fixing", desc: "Our team works inside your facility alongside your converting or filling lines." },
-          { step: "4", title: "Direct Inline Filling", desc: "Sealed pouches move straight to filling without interstate back-and-forth freight." }
+          { step: "1", title: "Share Schedule", desc: "Confirm volume & location." },
+          { step: "2", title: "Crew Mobilizes", desc: "Operators & tooling arrive." },
+          { step: "3", title: "On-Floor Sealing", desc: "Beside your filling line." },
+          { step: "4", title: "Direct Filling", desc: "Zero two-way freight cost." }
         ],
         highlights: [
-          "Eliminates two-way interstate freight costs and transit scuffing",
-          "Scalable technician teams sized to match your daily production targets",
-          "Regular on-site operations across Gujarat (Sanand, Ahmedabad, Surat, Rajkot) & NCR",
-          "Dedicated floor supervision with periodic leak-test checks"
+          "Active across Gujarat & Delhi NCR",
+          "Eliminates interstate freight & scuffing",
+          "Dedicated floor supervisor & QC"
         ],
-        ctaText: "Request On-Site Job Work"
+        ctaText: "Book On-Site Crew"
       }
     ]
   },
 
   spoutCatalog: {
-    badge: "Product Range",
-    title: "Spout Formats & Supply Configurations",
-    subtitle: "Imported virgin polypropylene and polyethylene spouts engineered for reliable thermal welding, chemical resistance, and clean consumer dispensing.",
+    badge: "Spout Inventory",
+    title: "Spouts & Supply Configurations",
+    subtitle: "Available via our own-mould spout trading and ready for in-house or on-site sealing.",
     types: [
       {
         id: "screw-cap",
         name: "Standard Screw-Cap Spouts",
-        tag: "Standard Industrial",
+        tag: "Own-Mould & Imported",
         image: "/assets/products/spout-screw-cap-assembled.jpg",
         imageAlt: "White ribbed screw-cap spout with tamper-evident ring and translucent multi-ribbed canoe weld boat",
-        highlight: "Tamper-Evident & High Seal Integrity",
-        description: "Multi-thread screw closures fitted with a break-away tamper-evident ring and tight bore seal. Widely used for sauces, viscous pastes, fruit juices, detergents, and agro-chemical packs.",
+        highlight: "Tamper-Evident Ring",
+        description: "Multi-thread screw cap with break-away tamper ring for sauces, pastes, detergents, and oils.",
         specs: [
-          { label: "Neck Diameters", value: "8.5mm, 10mm, 15mm, 16mm, 20mm, 22mm, 28mm" },
-          { label: "Material Grade", value: "Virgin Food-Grade HDPE / PP" },
-          { label: "Cap Design", value: "Ribbed Screw Cap with Tamper-Evident Ring" },
-          { label: "Color Options", value: "Natural, White, Red, Blue, Yellow, Custom Colors" },
-          { label: "Film Compatibility", value: "PET/PE, PET/AL/PE, Kraft/PE, BOPP Laminates" }
+          { label: "Neck Sizes", value: "8.5mm, 10mm, 15mm, 16mm, 20mm, 22mm, 28mm" },
+          { label: "Material", value: "Virgin Food-Grade HDPE / PP (Own Mould)" },
+          { label: "Colors", value: "White, Natural, Red, Blue, Yellow, Custom" },
+          { label: "Films", value: "PET/PE, Foil, Kraft/PE, BOPP" }
         ],
-        applications: ["Ketchups & Sauces", "Dishwash & Detergents", "Juices & Pulps", "Edible Oil", "Seeds & Agro Packs"]
+        applications: ["Ketchups & Sauces", "Detergents", "Juices", "Edible Oil", "Agro Packs"]
       },
       {
         id: "flip-top",
-        name: "Flip-Top Spouts",
-        tag: "Anti-Loss Convenience",
+        name: "Flip-Top Spouts (Anti-Loss)",
+        tag: "Chaayos-Style Convenience",
         image: "/assets/products/spout-flip-top-studio.jpg",
         imageAlt: "White living-hinge flip-top spout shown open, highlighting tethered snap lid and sealing plug",
-        highlight: "No Lost Caps • Chaayos-Style Design",
-        featuredBadge: "Solves Loose Cap Loss",
-        description: "Designed specifically to eliminate a common consumer complaint with liquid pouches: losing small loose screw caps. Similar to modern ready-to-drink beverage pouches (such as Chaayos), the tethered hinged cap stays attached to the nozzle and snaps shut securely.",
+        highlight: "No Lost Caps",
+        featuredBadge: "Zero Loose Caps",
+        description: "One-piece tethered hinged lid stays attached to the spout and snaps shut cleanly—eliminating lost loose caps.",
         specs: [
-          { label: "Neck Diameters", value: "10mm, 15mm, 18mm" },
-          { label: "Material Grade", value: "Flexible Living-Hinge Polypropylene (PP)" },
-          { label: "Cap Design", value: "One-Piece Tethered Flip-Top with Snap Seal" },
-          { label: "Key Advantage", value: "Cap stays attached — zero misplaced caps" },
-          { label: "Best Suited For", value: "On-the-go beverages, condiments, travel packs" }
+          { label: "Neck Sizes", value: "10mm, 15mm, 18mm" },
+          { label: "Material", value: "Living-Hinge Polypropylene (PP)" },
+          { label: "Closure", value: "Tethered Flip-Top with Snap Seal" },
+          { label: "Advantage", value: "One-hand pour, cap never gets lost" }
         ],
-        applications: ["RTD Chai & Coffee", "Juices & Beverages", "Mayonnaise Pouches", "Handwash & Sanitizers", "Condiments"]
+        applications: ["Chai & Coffee", "Juices", "Mayonnaise", "Handwash", "Travel Packs"]
       }
     ],
     specialtyCaps: [
       {
         id: "custom-boat",
-        name: "Custom-Color Spout Bodies & Gridded Boats",
-        tag: "Color-Matched Hardware",
+        name: "Custom-Color Spouts & Gridded Boats",
+        tag: "Own-Mould Color Matching",
         image: "/assets/products/spout-red-weld-boat.jpg",
         imageAlt: "Red spout nozzle with perforated gridded canoe weld boat for precision heat sealing",
-        desc: "Available in brand-matched colors (red, blue, green, yellow, white, natural) with multi-grid canoe boats engineered for strong melt-flow into laminate layers."
+        desc: "Custom-colored nozzles with multi-grid canoe boats for fast, uniform melt-flow."
       },
       {
         id: "anti-choke",
@@ -222,7 +244,7 @@ export const siteData = {
         tag: "Child-Safe & Easy Twist",
         image: "/assets/products/spout-anti-choke-cap.jpg",
         imageAlt: "Top view of wide white butterfly anti-choke easy-grip spout cap",
-        desc: "Oversized winged flower cap profile prevents accidental swallowing for kids' fruit purees while offering effortless grip torque for wet-hand bathroom or kitchen use."
+        desc: "Wide winged cap prevents accidental swallowing and twists open effortlessly with wet hands."
       }
     ],
     configurations: [
@@ -231,315 +253,305 @@ export const siteData = {
         name: "Assembled Spouts",
         image: "/assets/products/spout-screw-cap-assembled.jpg",
         imageAlt: "Assembled spout with ribbed screw cap pre-attached to the weld boat",
-        subtext: "Cap or Flip-Top Pre-Attached to Nozzle",
-        recommendedFor: "Bottom-Fill or Side-Gusset Filling Lines",
-        desc: "Supplied with the screw cap or flip-top already fitted onto the spout body. Once welded to the pouch, your team fills from the open bottom or side seam and seals it shut.",
-        howItWorks: "Your filling line fills through the unsealed bottom edge, then completes a standard straight heat seal.",
+        subtext: "Cap Pre-Attached to Nozzle",
+        recommendedFor: "Bottom-Fill or Side-Gusset Lines",
+        desc: "Supplied capped. Fill through the open bottom seam, then heat-seal the bottom closed.",
         advantages: [
-          "No separate rotary capping machine required on your floor",
-          "Pouch interior stays protected from dust during transit",
-          "Straightforward workflow for semi-automatic and manual bottom filling"
+          "No capping machine needed",
+          "Dust-free interior during transit",
+          "Fast manual or semi-auto filling"
         ],
-        badge: "For Bottom-Fill Workflows"
+        badge: "Bottom-Fill Ready"
       },
       {
         id: "unassembled",
         name: "Unassembled Spouts",
         image: "/assets/products/spout-red-weld-boat.jpg",
         imageAlt: "Unassembled red spout nozzle and weld boat ready for top-fill pouch sealing",
-        subtext: "Nozzle Bodies & Caps Supplied Separately",
-        recommendedFor: "Automated Top-Spout Filling & Capping Lines",
-        desc: "The spout nozzle is heat-sealed into the pouch with the bore left open, while matching caps or flip-tops are delivered separately in bulk cartons for your capping machine.",
-        howItWorks: "Liquid is dosed directly through the open spout neck at speed before your automatic capper applies and torques the cap.",
+        subtext: "Nozzle & Caps Supplied Separately",
+        recommendedFor: "Automated Top-Spout Filling Lines",
+        desc: "Nozzle welded open; loose caps supplied separately for your rotary capping head.",
         advantages: [
-          "Supports high-speed automated top-fill liquid dosing",
-          "Ideal for thick pastes, sauces, and high-throughput lines",
-          "Clean integration with rotary capping heads"
+          "High-speed top-spout liquid dosing",
+          "Built for viscous sauces & pastes",
+          "Fits automated rotary cappers"
         ],
-        badge: "For Top-Spout Filling Lines"
+        badge: "Top-Fill Ready"
       }
     ]
   },
 
   industries: {
-    badge: "Applications",
-    title: "Compatible Pouches & Industries We Serve",
-    subtitle: "Our 2-step thermal and cold press tooling accommodates standard laminated structures, digital short runs, and metallic barrier films across food, homecare, and industrial segments.",
+    badge: "What We Pack",
+    title: "Pouch Formats & Industries",
+    subtitle: "Visual overview of compatible pouch films and product categories we seal daily.",
     categories: [
-      { name: "Juices & Beverages", icon: "CupSoda", desc: "Fruit pulps, RTD tea/coffee, energy drinks, coconut water" },
-      { name: "Mayonnaise & Sauces", icon: "Utensils", desc: "Mayonnaise, culinary dressings, marinades, dips" },
-      { name: "Ketchups & Pastes", icon: "Flame", desc: "Tomato ketchup, ginger-garlic paste, culinary purees" },
-      { name: "Handwash & Soaps", icon: "Sparkles", desc: "Liquid handwash, soap refills, sanitizers" },
-      { name: "Dishwash & Cleaners", icon: "Droplets", desc: "Dishwash gels, surface cleaners, glass cleaners" },
-      { name: "Liquid Detergents", icon: "Shirt", desc: "Laundry detergents, fabric conditioners, liquid wash" },
-      { name: "Personal Care", icon: "Smile", desc: "Shampoos, lotions, hair oils, body wash refills" },
-      { name: "Household Chemicals", icon: "ShieldAlert", desc: "Automotive coolants, distilled water, adhesives" },
-      { name: "Agro Chemicals & Seeds", icon: "Sprout", desc: "Liquid bio-fertilizers, agri-concentrates, hybrid seeds" }
+      { name: "Juices & Beverages", icon: "CupSoda", desc: "Pulps, RTD tea, energy drinks" },
+      { name: "Mayonnaise & Sauces", icon: "Utensils", desc: "Mayo, dressings, dips" },
+      { name: "Ketchups & Pastes", icon: "Flame", desc: "Ketchup, ginger-garlic paste" },
+      { name: "Handwash & Soaps", icon: "Sparkles", desc: "Handwash refills, sanitizers" },
+      { name: "Dishwash & Cleaners", icon: "Droplets", desc: "Dishwash gels, floor cleaners" },
+      { name: "Liquid Detergents", icon: "Shirt", desc: "Laundry wash, conditioners" },
+      { name: "Personal Care", icon: "Smile", desc: "Shampoos, lotions, scrubs" },
+      { name: "Auto & Chemicals", icon: "ShieldAlert", desc: "Coolants, sealants, adhesives" },
+      { name: "Seeds & Agro", icon: "Sprout", desc: "Flax seeds, bio-fertilizers" }
     ],
     pouchFormats: [
       {
-        name: "Stand-Up Liquid Pouches (Doypack)",
+        name: "Stand-Up Pouches (Doypack)",
         image: "/assets/products/pouches-fmcg-homecare.jpg",
-        imageAlt: "Printed stand-up retail pouches with corner and top spouts including handwash, body wash, mayonnaise, and sauces",
-        desc: "Bottom-gusseted retail pouches with corner or top-center spouts for stable shelf display.",
-        badge: "Corner & Top Spout"
+        imageAlt: "Printed stand-up retail pouches with corner and top spouts",
+        desc: "Corner or top-center spouts on retail stand-up pouches.",
+        badge: "Corner & Top"
       },
       {
-        name: "Pre-Spouting & Digital Pouches",
+        name: "Pre-Spouting Blank Films",
         image: "/assets/products/pouches-blank-standup.jpg",
-        imageAlt: "Unspouted blank white laminated stand-up pouches ready for custom spout sealing",
-        desc: "Pre-made customer pouches received in bulk before precision spout cutting and sealing.",
+        imageAlt: "Unspouted blank white laminated stand-up pouches",
+        desc: "Empty customer pouches before precision cutting & welding.",
         badge: "Pre-Made Films"
       },
       {
-        name: "Plain Silver Metallic Barrier Pouches",
+        name: "Silver Foil Barrier Pouches",
         image: "/assets/products/pouch-silver-corner-weld.jpg",
-        imageAlt: "Plain silver aluminum foil barrier pouch with diagonal corner white screw-cap spout seal",
-        desc: "High-barrier aluminum foil laminates engineered for chemicals, oils, and institutional supplies.",
-        badge: "High Barrier Foil"
+        imageAlt: "Plain silver aluminum foil barrier pouch with corner spout",
+        desc: "High-barrier metallic foil pouches with diagonal welds.",
+        badge: "High Barrier"
       },
       {
-        name: "Plain White & Bulk Refill Pouches",
+        name: "Plain & Bulk Refills",
         image: "/assets/products/pouches-plain-industrial.jpg",
-        imageAlt: "Assortment of plain white, silver metallic, and large industrial corner-spouted refill pouches",
-        desc: "Unprinted and industrial bulk-capacity pouches from 100ml up to 5L refill formats.",
-        badge: "100ml to 5L Refills"
+        imageAlt: "Assortment of plain white, silver, and industrial refill pouches",
+        desc: "100ml to 5L plain white & industrial bulk pouches.",
+        badge: "100ml – 5L"
       }
     ]
   },
 
   sampleGallery: {
-    badge: "Production Portfolio",
-    title: "Real Spouted Pouches & Hardware From Our Showroom",
-    subtitle: "Inspect actual pouches sealed at our Greater Noida (West) unit across sauces, mayonnaise, handwash refills, dry seeds, industrial barrier foils, and custom closures. Click any photo to enlarge.",
+    badge: "Sample Showcase",
+    title: "Real Spouted Pouches From Our Showroom",
+    subtitle: "Click any photo to inspect corner vs. top spout placement, cap styles, and pouch finishes.",
     categories: ["All", "Food & Sauces", "Homecare & Personal Care", "Plain & Industrial", "Spouts & Closures"],
     items: [
       {
         id: "gal-sauces-chutney",
         category: "Food & Sauces",
-        title: "Culinary Sauces, Chutneys & Mayonnaise",
-        placement: "Top-Center Spout (Red, Blue & White Caps)",
-        desc: "Soy sauce, chilli sauces, Kissan chutneys, Veeba mayonnaise, and high-gloss red stand-up refill pouches.",
+        title: "Sauces, Chutneys & Mayonnaise",
+        placement: "Top-Center Spout",
+        desc: "Soy & chilli sauces, Kissan chutneys, Veeba mayo, and glossy refill pouches.",
         src: "/assets/products/pouches-sauces-chutney.jpg"
       },
       {
         id: "gal-fmcg-homecare",
         category: "Homecare & Personal Care",
-        title: "Body Wash, Handwash & Thick Sauces",
-        placement: "Diagonal Corner & Top-Center Spouts",
-        desc: "Vivel body wash refill, Dettol skincare Mega Saver pack, FunFoods pasta sauce, and Veg Mayonnaise.",
+        title: "Body Wash, Handwash & Mayo",
+        placement: "Corner & Top Spouts",
+        desc: "Vivel body wash, Dettol Mega Saver, FunFoods sauce & mayo pouches.",
         src: "/assets/products/pouches-fmcg-homecare.jpg"
       },
       {
         id: "gal-mayo-vim-grace",
         category: "Homecare & Personal Care",
-        title: "Mayonnaise, Dishwash Gel & Liquid Soap",
-        placement: "Corner & Top-Left Spout Placement",
-        desc: "Veeba Veg Mayonnaise, HopHop tomato ketchup, Grace liquid handwash, and Vim concentrated dishwash pouches.",
+        title: "Mayo, Dishwash & Handwash",
+        placement: "Corner & Top-Left Spouts",
+        desc: "Veeba mayonnaise, HopHop ketchup, Grace handwash, and Vim dishwash gel.",
         src: "/assets/products/pouches-mayo-vim-grace.jpg"
       },
       {
         id: "gal-ketchup-auto",
         category: "Food & Sauces",
-        title: "Ketchups, Pastes, Skincare & Auto Sealants",
-        placement: "Top-Center & Diagonal Corner Welds",
-        desc: "Tomato ketchup, Schezwan & ginger-garlic pastes alongside Lifebuoy handwash and Seal-O-Tyre automotive pouch.",
+        title: "Ketchups, Pastes & Auto Liquids",
+        placement: "Top & Corner Welds",
+        desc: "Tomato ketchup, ginger-garlic paste, Lifebuoy refill, and Seal-O-Tyre.",
         src: "/assets/products/pouches-ketchup-paste-auto.jpg"
       },
       {
         id: "gal-seeds-pastes",
         category: "Food & Sauces",
-        title: "Flax Seeds, Healthy Seed Mix & Spice Pastes",
+        title: "Flax Seeds & Spice Pastes",
         placement: "Corner Pouring Spouts",
-        desc: "Dry granular superfoods (flax seeds, seed mix) and organic ginger/turmeric culinary pastes with corner screw spouts.",
+        desc: "Dry seed mixes, flax seeds, and ginger/turmeric culinary pastes.",
         src: "/assets/products/pouches-seeds-pastes.jpg"
       },
       {
         id: "gal-detergent-care",
         category: "Homecare & Personal Care",
-        title: "Handwash, Liquid Detergent & Hair Conditioner",
+        title: "Detergent, Conditioner & Coffee",
         placement: "Angled Corner & Top Spouts",
-        desc: "Nysa handwash, Dorron fabric detergent, matte conditioner refill, plain white, and Rec Pak beverage/meal pouches.",
+        desc: "Nysa handwash, Dorron detergent, matte conditioner, and Rec Pak coffee.",
         src: "/assets/products/pouches-detergent-conditioner.jpg"
       },
       {
         id: "gal-silver-foil",
         category: "Plain & Industrial",
         title: "Plain Silver Foil Barrier Pouch",
-        placement: "45° Diagonal Corner Heat-Seal",
-        desc: "Close-up demonstrating clean, wrinkle-free corner spout sealing on multi-layer aluminum barrier film.",
+        placement: "45° Diagonal Corner Weld",
+        desc: "Wrinkle-free corner weld on multi-layer aluminum barrier laminate.",
         src: "/assets/products/pouch-silver-corner-weld.jpg"
       },
       {
         id: "gal-plain-industrial",
         category: "Plain & Industrial",
-        title: "Plain White, Matte & Heavy Industrial Pouches",
-        placement: "Small Retail to Large Bulk Refills",
-        desc: "Plain unprinted white, silver foil, and industrial toner/chemical pouches in multiple capacities.",
+        title: "Plain White & Industrial Pouches",
+        placement: "Retail to Bulk Refills",
+        desc: "Plain unprinted white, silver foil, and heavy industrial refill pouches.",
         src: "/assets/products/pouches-plain-industrial.jpg"
       },
       {
         id: "gal-flip-top-desk",
         category: "Spouts & Closures",
-        title: "Flip-Top Spout (Open Snap-Seal Detail)",
-        placement: "Tethered Living-Hinge Closure",
-        desc: "Shows the integrated inner bore plug and hinged lid that eliminates consumer complaints about lost caps.",
+        title: "Flip-Top Spout (Open Detail)",
+        placement: "Tethered Living-Hinge",
+        desc: "Attached snap lid and inner plug—eliminates lost loose caps.",
         src: "/assets/products/spout-flip-top-desk.jpg"
       },
       {
         id: "gal-anti-choke",
         category: "Spouts & Closures",
-        title: "Anti-Choke / Easy-Grip Flower Cap",
-        placement: "Safety-Ring Closure Profile",
-        desc: "Wide ergonomic wing-cap designed for easy gripping and child-safe food or puree pouch dispensing.",
+        title: "Anti-Choke Flower Cap",
+        placement: "Easy-Grip Safety Cap",
+        desc: "Wide ergonomic wing-cap for child-safe food and easy wet-hand opening.",
         src: "/assets/products/spout-anti-choke-cap.jpg"
       },
       {
         id: "gal-screw-cap-boat",
         category: "Spouts & Closures",
-        title: "Standard Ribbed Screw-Cap & Tamper Ring",
-        placement: "Assembled Spout + Canoe Weld Boat",
-        desc: "Food-grade virgin PP cap with break-away tamper-evident ring mounted on a multi-ribbed weld base.",
+        title: "Own-Mould Screw-Cap & Boat",
+        placement: "Assembled + Tamper Ring",
+        desc: "Food-grade ribbed screw cap with tamper ring on multi-ribbed weld boat.",
         src: "/assets/products/spout-screw-cap-assembled.jpg"
       },
       {
         id: "gal-showroom-full",
         category: "Plain & Industrial",
-        title: "BSA Packaging Sample Showroom (Greater Noida)",
-        placement: "Over 50 Client & Test Configurations",
-        desc: "Dedicated client evaluation gallery displaying food, beverage, personal care, and chemical spouted pouches.",
+        title: "Greater Noida Sample Showroom",
+        placement: "50+ Production Formats",
+        desc: "Client evaluation display wall across food, FMCG, and chemical packs.",
         src: "/assets/products/showroom-display.jpg"
       }
     ]
   },
 
   testimonials: {
-    badge: "Client Feedback",
-    title: "Trusted by Packaging Converters & FMCG Brands",
-    subtitle: "Feedback from production managers, packaging converters, and brand teams working with BSA Packaging across Delhi NCR, Gujarat, and Pan-India.",
-    note: "Representative Client Testimonials (Editable in siteData.js)",
+    badge: "Client Reviews",
+    title: "Trusted by Packaging Converters & Brands",
+    subtitle: "What production teams say about our spout supply, sealing finish, and on-site execution.",
+    note: "Representative B2B Reviews (Editable in siteData.js)",
     clientLogos: [
-      { name: "PurePulse Beverages", sector: "Ready Beverages", city: "Delhi NCR" },
-      { name: "Gusto Gourmet Sauces", sector: "Condiments", city: "Ahmedabad, Gujarat" },
-      { name: "CleanMax Care Labs", sector: "Homecare", city: "Surat, Gujarat" },
-      { name: "Apex Flexible Laminations", sector: "Pouch Converter", city: "Greater Noida, UP" },
-      { name: "KisanAgro Bio-Solutions", sector: "Agri-Inputs", city: "Rajkot, Gujarat" }
+      { name: "PurePulse Beverages", sector: "Beverages", city: "Delhi NCR" },
+      { name: "Gusto Gourmet Sauces", sector: "Condiments", city: "Ahmedabad" },
+      { name: "CleanMax Care Labs", sector: "Homecare", city: "Surat" },
+      { name: "Apex Laminations", sector: "Converter", city: "Greater Noida" },
+      { name: "KisanAgro Solutions", sector: "Agri-Inputs", city: "Rajkot" }
     ],
     reviews: [
       {
         id: "rev-1",
-        quote: "Moving our beverage pouches to BSA's Flip-Top Spouts solved the loose cap issue our customers kept mentioning. Across 250,000 pouches, their 0.8s weld has held up cleanly without leaks.",
+        quote: "Moving to BSA's Flip-Top Spouts ended loose cap complaints on our beverage line. Across 250,000 pouches, their thermal weld held cleanly with zero leaks.",
         author: "Rajesh Varma",
-        role: "Head of Packaging Operations",
+        role: "Packaging Operations",
         company: "PurePulse Beverages",
         location: "Delhi NCR",
-        serviceUsed: "Flip-Top Spouts & In-House Sealing",
-        rating: 5,
-        metric: "250K+ Pouches Sealed"
+        serviceUsed: "Flip-Top Spouts & Sealing",
+        rating: 5
       },
       {
         id: "rev-2",
-        quote: "Shipping bulk empty pouches from Gujarat to UP wasn't practical for our mayonnaise line. BSA sent 4 trained technicians to our Sanand plant, completing 180,000 spouts in 10 days right alongside our production.",
+        quote: "BSA sent 4 trained technicians straight to our Sanand plant in Gujarat, completing 180,000 spouts in 10 days with zero two-way freight cost.",
         author: "Manish Patel",
-        role: "Director of Supply Chain",
+        role: "Supply Chain Director",
         company: "Gusto Gourmet Sauces",
         location: "Ahmedabad, Gujarat",
-        serviceUsed: "On-Site Contract Job Work",
-        rating: 5,
-        metric: "On-Site in Gujarat"
+        serviceUsed: "On-Site Job Work",
+        rating: 5
       },
       {
         id: "rev-3",
-        quote: "As a digital pouch converter, we handle fast-turnaround orders for D2C brands. BSA Packaging manages our spout fixing in Greater Noida. Their 12 machines turn around 30,000 pouches within 48 hours reliably.",
+        quote: "As a digital converter, we need fast turnarounds. BSA handles our Greater Noida spout fixing and turns around 30,000 pouches in 48 hours reliably.",
         author: "Amitabh Singhal",
         role: "Managing Director",
-        company: "Apex Flexible Laminations",
-        location: "Greater Noida (West), UP",
+        company: "Apex Laminations",
+        location: "Greater Noida (W)",
         serviceUsed: "In-House Spout Fixing",
-        rating: 5,
-        metric: "48-Hour Turnaround"
+        rating: 5
       },
       {
         id: "rev-4",
-        quote: "Detergents and surfactants easily exploit weak pouch seams if sealing temperature drifts. BSA's hot press followed by instant cold press gives a clean, uniform weld that passed our 1.5m drop tests.",
+        quote: "Detergents expose weak seams fast. BSA's hot press + instant cold lock delivers a uniform weld that passed our 1.5m drop tests.",
         author: "Dr. Sunita Rao",
-        role: "Technical Quality Lead",
+        role: "Quality Lead",
         company: "CleanMax Care Labs",
         location: "Surat, Gujarat",
-        serviceUsed: "Screw-Cap Spouts (20mm)",
-        rating: 5,
-        metric: "Passed 1.5m Drop Test"
+        serviceUsed: "Own-Mould Spouts (20mm)",
+        rating: 5
       }
     ]
   },
 
   reachAndTrust: {
-    badge: "Operational Network",
-    title: "Serving Greater Noida, Delhi NCR, Gujarat & Pan-India",
-    subtitle: "Combining our central manufacturing unit at KHA-832, Khera Chauganpur, Greater Noida (West) with deployable technician teams for on-site contract work nationwide.",
+    badge: "Locations & Network",
+    title: "Greater Noida HQ, Delhi NCR, Gujarat & Pan-India",
+    subtitle: "Central unit at KHA-832, Khera Chauganpur, Greater Noida (West) plus deployable on-site teams nationwide.",
     hubs: [
       {
         region: "Greater Noida (West) HQ",
         state: "Khera Chauganpur, Gautam Buddha Nagar, U.P.",
-        role: "Central Spout Fixing & Trading Facility",
+        role: "Sealing Unit & Own-Mould Spout Hub",
         features: [
-          "12 semi-automatic pneumatic spout sealing machines",
-          "Organized batch staging and carton packing floor",
-          "Ready stock of imported spouts (8.5mm to 28mm)",
-          "In-house hydrostatic pressure and drop-test verification"
+          "Automated hot & cold press sealing lines",
+          "Own-mould spout inventory (8.5mm – 28mm)",
+          "Hydrostatic leak & drop testing"
         ]
       },
       {
-        region: "Delhi NCR Industrial Belt",
-        state: "Delhi, Noida, Ghaziabad, Faridabad, Gurugram",
-        role: "Express Regional Logistics Corridor",
+        region: "Delhi NCR Belt",
+        state: "Delhi, Noida, Ghaziabad, Gurugram",
+        role: "Express Regional Corridor",
         features: [
-          "Fast pickup and delivery for NCR FMCG & beverage brands",
-          "Quick trial welds for pouch converters and laminate printers",
-          "Prompt on-site technical support across NCR plants",
-          "Dedicated coordination for recurring monthly runs"
+          "Fast pickup & delivery for NCR brands",
+          "Quick trial welds for pouch converters",
+          "Recurring monthly contract runs"
         ]
       },
       {
-        region: "Gujarat Packaging Corridor",
-        state: "Ahmedabad, Sanand, Rajkot, Surat, Vadodara",
-        role: "On-Site Factory Job Work Network",
+        region: "Gujarat Corridor",
+        state: "Ahmedabad, Sanand, Rajkot, Surat",
+        role: "On-Site Job Work Hub",
         features: [
-          "Trained fixing crews dispatched directly to your factory floor",
-          "Saves two-way interstate freight and prevents pouch scuffing",
-          "Experienced across edible oil, sauce, and chemical plants",
-          "Supervisor oversight with shift-wise QC logs"
+          "Trained crews deployed inside your plant",
+          "Zero interstate pouch transit damage",
+          "Shift-wise floor supervision & QC"
         ]
       },
       {
-        region: "Pan-India Supply & Execution",
-        state: "Maharashtra, Punjab, MP, South India & Nationwide",
-        role: "Bulk Spout Trading & Contract Teams",
+        region: "Pan-India Supply",
+        state: "Maharashtra, Punjab, MP & South India",
+        role: "Bulk Spout Trading & Job Work",
         features: [
-          "Scheduled on-site job work deployment across major states",
-          "Bulk dispatch of imported screw-cap & flip-top spouts",
-          "Technical guidance on pouch boat alignment and film specs",
-          "Formal GST billing and B2B job-work documentation"
+          "Bulk dispatch of own-mould spouts",
+          "Scheduled nationwide crew deployment",
+          "Formal GST & E-Way documentation"
         ]
       }
     ]
   },
 
   quoteForm: {
-    badge: "B2B Inquiry & Sampling",
+    badge: "Get Pricing & Samples",
     title: "Request a Bulk Quote or Sample Kit",
-    subtitle: "Share your pouch volume, spout diameter, or on-site job work location. Our commercial team responds within 2–4 business hours.",
+    subtitle: "Share your spout size, volume, or job work city. Our team responds within 2–4 hours.",
     services: [
-      "In-House Spout Fixing (Greater Noida Facility)",
-      "Spout Supply / Trading Only (Imported Bulk)",
+      "Own-Mould Spout Trading (Bulk Supply)",
+      "In-House Spout Fixing (Greater Noida Unit)",
       "Pan-India On-Site Factory Job Work",
       "Complete Solution (Spout Supply + Fixing)"
     ],
     spoutPreferences: [
       "Standard Screw-Cap Spouts (Multiple mm sizes)",
       "Flip-Top Spouts (Anti-Loss / Chaayos-Style)",
-      "Both / Require Technical Recommendation",
-      "Custom Color / Size Requirement"
+      "Anti-Choke / Custom Color Spout",
+      "Require Technical Recommendation"
     ],
     supplyFormats: [
       "Assembled Spouts (Cap Pre-Attached)",
@@ -551,49 +563,45 @@ export const siteData = {
       "10,000 to 50,000 units",
       "50,000 to 200,000 units",
       "200,000 to 500,000 units",
-      "500,000+ units (Monthly Enterprise Contract)"
+      "500,000+ units (Monthly Contract)"
     ]
   },
 
   faq: {
-    badge: "Frequently Asked Questions",
-    title: "Procurement & Technical FAQs",
-    subtitle: "Straightforward answers on minimum batch quantities, sealing quality, on-site deployment, and sample testing.",
+    badge: "FAQs",
+    title: "Quick Procurement Answers",
+    subtitle: "Key details on MOQ, own-mould spout supply, sealing process, and sample testing.",
     items: [
       {
-        question: "What is the Minimum Order Quantity (MOQ) for spout fixing at BSA Packaging?",
-        answer: "For in-house batch spout fixing at our Greater Noida (West) unit, pilot batches start at 10,000 pouches, scaling up to monthly recurring contracts of 500,000+ pouches. For on-site contract job work in Gujarat, Delhi NCR, or other states, batch volumes typically start at 50,000 pouches to justify crew mobilization."
+        question: "Do you supply spouts directly from your own moulds?",
+        answer: "Yes. Alongside spout fixing, BSA Packaging trades bulk food-grade PP/PE spouts manufactured with our own proprietary moulds in multiple neck diameters and custom colors."
       },
       {
-        question: "How does your 2-step 0.8s hot press and cold press prevent leakage?",
-        answer: "Single-step sealing often leaves stress points or microscopic pinholes when pouches cool slowly. Our 12 machines execute an automated 2-step cycle: Step 1 (0.8s High-Temp Hot Press) fuses the inner PE sealant film with the spout boat; Step 2 (Instant Cold Press Lock) immediately quenches the seam under pressure to set the polymer cleanly with zero warping."
+        question: "What is the Minimum Order Quantity (MOQ)?",
+        answer: "In-house spout fixing starts at 10,000 pouches (scaling to 500,000+ monthly). On-site factory job work in Gujarat, NCR, or other states typically starts at 50,000 pouches."
       },
       {
-        question: "How does Pan-India On-Site Contract Job Work operate in Gujarat and other states?",
-        answer: "BSA Packaging sends trained operators and supervisors directly to your manufacturing premises across Gujarat (Sanand, Ahmedabad, Surat, Rajkot), Delhi NCR, or other states. Our team works alongside your printing or filling lines, eliminating two-way interstate transport costs and transit scuffing on bulk pouches."
+        question: "How does hot press + cold press prevent leaks?",
+        answer: "Step 1 fuses the spout boat ribs into the pouch film under calibrated heat; Step 2 immediately clamps with a cold press to lock the polymer seam flat without micro-pinholes."
       },
       {
-        question: "What is the difference between assembled and unassembled spouts?",
-        answer: "Assembled Spouts arrive with the screw cap or flip-top already attached to the spout body — ideal if you fill pouches from the open bottom or side seam before sealing. Unassembled Spouts provide the spout body and loose caps separately, built for automated top-spout filling machines followed by mechanical rotary capping."
+        question: "Assembled vs. Unassembled spouts — which should I choose?",
+        answer: "Choose Assembled (cap pre-attached) if you fill from the bottom/side seam. Choose Unassembled (loose caps) for automated top-spout filling and rotary capping lines."
       },
       {
-        question: "Which pouch films and liquid products can be sealed with your spouts?",
-        answer: "Our tooling works reliably on stand-up Doypack pouches, digital short-run laminates, silver metallic foil barrier pouches, and 3-side seal refill pouches. Supported products include fruit juices, mayonnaise, tomato ketchup, cooking pastes, handwash, dishwash gels, liquid detergents, personal care lotions, coolants, and agro-chemicals."
-      },
-      {
-        question: "How can I test my own laminated pouches before placing a bulk order?",
-        answer: "We courier physical sample kits (containing welded pouch samples, screw-cap spouts, and flip-top spouts) across India within 24 hours. You can also send 10–20 of your unsealed pouches to our Greater Noida facility for complimentary trial welding and burst pressure verification."
+        question: "Can I test my pouch film before placing a bulk order?",
+        answer: "Yes. We dispatch physical sample kits across India within 24 hours, and run complimentary trial welds on 10–20 of your unsealed pouches at our Greater Noida unit."
       }
     ]
   },
 
   navigation: [
-    { label: "Factory", href: "#factory-tour" },
+    { label: "Process", href: "#factory-tour" },
     { label: "Services", href: "#services" },
     { label: "Spouts", href: "#spout-catalog" },
     { label: "Samples", href: "#gallery" },
     { label: "Reviews", href: "#reviews" },
-    { label: "Locations", href: "#reach" },
+    { label: "Map", href: "#reach" },
     { label: "FAQ", href: "#faq" }
   ]
 };
