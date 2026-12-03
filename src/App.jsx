@@ -7,7 +7,6 @@ import BusinessPillars from './components/BusinessPillars';
 import SpoutCatalog from './components/SpoutCatalog';
 import IndustriesPouchGrid from './components/IndustriesPouchGrid';
 import SampleGallerySection from './components/SampleGallerySection';
-import TestimonialsSection from './components/TestimonialsSection';
 import PanIndiaReach from './components/PanIndiaReach';
 import FAQSection from './components/FAQSection';
 import QuoteFormSection from './components/QuoteFormSection';
@@ -40,7 +39,6 @@ export default function App() {
           <SpoutCatalog onSelectSpout={handleSelectSpout} />
           <IndustriesPouchGrid />
           <SampleGallerySection />
-          <TestimonialsSection />
           <PanIndiaReach />
           <FAQSection />
           <QuoteFormSection

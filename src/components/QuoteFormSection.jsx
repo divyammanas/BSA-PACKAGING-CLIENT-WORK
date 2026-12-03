@@ -121,7 +121,7 @@ ${formData.message || 'No additional notes'}`;
     'w-full px-3.5 py-2.5 rounded-lg text-base sm:text-sm bg-white dark:bg-slate-800 border text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1870B0]/30 focus:border-[#1870B0] transition-colors';
 
   return (
-    <section id="quote" className="py-16 md:py-24 bg-[#F8FAFC]/75 dark:bg-[#11192E]/75 transition-colors duration-200">
+    <section id="quote" className="py-16 md:py-24 bg-white/75 dark:bg-[#0F172A]/75 transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Header */}

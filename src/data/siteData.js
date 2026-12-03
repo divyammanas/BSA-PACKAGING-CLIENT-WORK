@@ -75,7 +75,7 @@ export const siteData = {
       { value: "Own Mould", label: "Spout Trading", desc: "Consistent virgin PP/PE supply" },
       { value: "Hot Press", label: "Thermal Fusion", desc: "Calibrated high-temp weld" },
       { value: "100%", label: "Cold Lock", desc: "Leak-tested polymer seam" },
-      { value: "500K+", label: "Monthly Volume", desc: "Scalable contract capacity" }
+      { value: "30 Lakhs+", label: "Monthly Spout Fixing", desc: "Scalable contract capacity" }
     ],
     sealingSteps: [
       {
@@ -560,10 +560,10 @@ export const siteData = {
     ],
     quantityRanges: [
       "Sample Kit / Pilot Trial (< 10,000 units)",
-      "10,000 to 50,000 units",
-      "50,000 to 200,000 units",
-      "200,000 to 500,000 units",
-      "500,000+ units (Monthly Contract)"
+      "10,000 to 1 Lakh units",
+      "1 Lakh to 5 Lakhs units",
+      "5 Lakhs to 15 Lakhs units",
+      "15 Lakhs to 30 Lakhs+ units (Monthly Contract)"
     ]
   },
 
@@ -578,7 +578,7 @@ export const siteData = {
       },
       {
         question: "What is the Minimum Order Quantity (MOQ)?",
-        answer: "In-house spout fixing starts at 10,000 pouches (scaling to 500,000+ monthly). On-site factory job work in Gujarat, NCR, or other states typically starts at 50,000 pouches."
+        answer: "In-house spout fixing starts at 10,000 pouches, scaling up to 30 Lakhs+ monthly contract capacity. On-site factory job work in Gujarat, NCR, or other states typically starts at 50,000 pouches."
       },
       {
         question: "How does hot press + cold press prevent leaks?",
@@ -600,7 +600,6 @@ export const siteData = {
     { label: "Services", href: "#services" },
     { label: "Spouts", href: "#spout-catalog" },
     { label: "Samples", href: "#gallery" },
-    { label: "Reviews", href: "#reviews" },
     { label: "Map", href: "#reach" },
     { label: "FAQ", href: "#faq" }
   ]

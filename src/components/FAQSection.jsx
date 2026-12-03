@@ -16,7 +16,7 @@ export default function FAQSection() {
   return (
     <section
       id="faq"
-      className="py-16 md:py-24 bg-white/75 dark:bg-[#0F172A]/75 border-b border-slate-200 dark:border-slate-800 transition-colors duration-200 overflow-hidden"
+      className="py-16 md:py-24 bg-[#F8FAFC]/75 dark:bg-[#11192E]/75 border-b border-slate-200 dark:border-slate-800 transition-colors duration-200 overflow-hidden"
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
