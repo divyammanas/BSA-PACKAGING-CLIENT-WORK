@@ -1,9 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Send, MessageSquare, Phone, Mail, MapPin, CheckCircle2, ShieldCheck, Clock, ExternalLink } from 'lucide-react';
+import { Send, MessageSquare, Phone, Mail, MapPin, CheckCircle2, ShieldCheck, Clock, ExternalLink, SlidersHorizontal, X } from 'lucide-react';
 import { siteData } from '../data/siteData';
 
-export default function QuoteFormSection({ preselectedService, preselectedSpout }) {
+export default function QuoteFormSection({
+  preselectedService,
+  preselectedSpout,
+  customSpoutSpec,
+  onEditCustomSpec,
+  onClearCustomSpec
+}) {
   const formConfig = siteData.quoteForm;
 
   const [formData, setFormData] = useState({
@@ -35,6 +41,34 @@ export default function QuoteFormSection({ preselectedService, preselectedSpout 
       setFormData((prev) => ({ ...prev, spoutPreference: preselectedSpout }));
     }
   }, [preselectedSpout]);
+
+  // Auto-load customized spout configuration directly into quote form
+  useEffect(() => {
+    if (!customSpoutSpec) return;
+
+    const matchedSpoutPref =
+      customSpoutSpec.capType === 'Flip Cap'
+        ? formConfig.spoutPreferences[1]
+        : customSpoutSpec.capType === 'Flower Cap' || customSpoutSpec.capColorId !== 'white' || customSpoutSpec.nozzleColorId !== 'white'
+        ? formConfig.spoutPreferences[2]
+        : formConfig.spoutPreferences[0];
+
+    const matchedSupply =
+      customSpoutSpec.supplyFormatId === 'unassembled'
+        ? formConfig.supplyFormats[1]
+        : formConfig.supplyFormats[0];
+
+    const unitLine = customSpoutSpec.unitOption ? ` (${customSpoutSpec.unitOption})` : '';
+    const autoNotes = `Custom Spout Spec: ${customSpoutSpec.sizeLabel} • ${customSpoutSpec.channel} • ${customSpoutSpec.capType}${unitLine} • ${customSpoutSpec.supplyFormatLabel} • Cap Color: ${customSpoutSpec.capColorName} • Nozzle Color: ${customSpoutSpec.nozzleColorName}`;
+
+    setFormData((prev) => ({
+      ...prev,
+      serviceRequired: 'Direct Spout Supply (Bulk Trading)',
+      spoutPreference: matchedSpoutPref,
+      supplyFormat: matchedSupply,
+      message: autoNotes
+    }));
+  }, [customSpoutSpec, formConfig.spoutPreferences, formConfig.supplyFormats]);
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -279,6 +313,51 @@ ${formData.message || 'No additional notes'}`;
                       Provide your pouch specifications below. Fields marked with * are required.
                     </p>
                   </div>
+
+                  {/* Auto-Loaded Custom Spout Specification Card */}
+                  {customSpoutSpec && (
+                    <div className="p-3.5 rounded-xl bg-[#EAF3FA] dark:bg-slate-800 border border-[#1870B0]/35 dark:border-sky-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="flex items-start gap-3">
+                        <div className="w-12 h-12 rounded-lg overflow-hidden bg-white border border-[#D5E3F0] dark:border-slate-600 shrink-0">
+                          <img
+                            src={customSpoutSpec.previewImage}
+                            alt="Customized spout preview"
+                            className="w-full h-full object-cover object-center"
+                          />
+                        </div>
+                        <div className="text-xs">
+                          <span className="font-bold text-[#1870B0] dark:text-sky-400 flex items-center gap-1">
+                            <SlidersHorizontal className="w-3.5 h-3.5" />
+                            Custom Spout Loaded
+                          </span>
+                          <p className="font-semibold text-[#182850] dark:text-white mt-0.5">
+                            {customSpoutSpec.sizeLabel} • {customSpoutSpec.capType} • {customSpoutSpec.supplyFormatLabel}
+                          </p>
+                          <p className="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">
+                            {customSpoutSpec.channel}
+                            {customSpoutSpec.unitOption ? ` • ${customSpoutSpec.unitOption}` : ''} • Cap: {customSpoutSpec.capColorName}, Nozzle: {customSpoutSpec.nozzleColorName}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => onEditCustomSpec && onEditCustomSpec()}
+                          className="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-900 border border-[#1870B0]/30 text-[#1870B0] dark:text-sky-400 hover:bg-slate-50"
+                        >
+                          Edit
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onClearCustomSpec && onClearCustomSpec()}
+                          className="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white hover:bg-white/70"
+                          aria-label="Remove custom spout"
+                        >
+                          <X className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+                  )}
 
                   {/* Row 1 */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -539,6 +618,14 @@ ${formData.message || 'No additional notes'}`;
                   <div className="p-4 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-left max-w-md mx-auto space-y-1.5 text-slate-700 dark:text-slate-300">
                     <div><span className="text-slate-500">Service:</span> {formData.serviceRequired}</div>
                     <div><span className="text-slate-500">Spout:</span> {formData.spoutPreference}</div>
+                    <div><span className="text-slate-500">Format:</span> {formData.supplyFormat}</div>
+                    {customSpoutSpec && (
+                      <div>
+                        <span className="text-slate-500">Custom Spec:</span>{' '}
+                        {customSpoutSpec.sizeLabel} • {customSpoutSpec.capType}
+                        {customSpoutSpec.unitOption ? ` (${customSpoutSpec.unitOption})` : ''} • Cap: {customSpoutSpec.capColorName}, Nozzle: {customSpoutSpec.nozzleColorName}
+                      </div>
+                    )}
                     <div><span className="text-slate-500">Volume:</span> {formData.approximateQuantity}</div>
                     <div><span className="text-slate-500">Location:</span> {formData.location}</div>
                   </div>

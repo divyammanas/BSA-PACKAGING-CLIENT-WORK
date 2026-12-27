@@ -11,7 +11,7 @@
   }
 
   body {
-    @apply bg-white text-slate-700 transition-colors duration-200;
+    @apply bg-[#F2F7FC] text-slate-700 transition-colors duration-200;
     overflow-x: hidden;
   }
 
@@ -22,21 +22,21 @@
 
 /* Primary Corporate CTA Button */
 .btn-primary {
-  @apply bg-[#1870B0] hover:bg-[#135B91] text-white transition-colors duration-150 shadow-sm;
+  @apply bg-[#1870B0] hover:bg-[#125A8F] text-white transition-colors duration-150 shadow-sm;
 }
 
 .btn-primary:active {
-  @apply bg-[#104C7A];
+  @apply bg-[#0E4A76];
 }
 
-/* Sober Custom Scrollbar */
+/* Light-Shade Corporate Scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #F8FAFC;
+  background: #EAF3FA;
 }
 
 .dark ::-webkit-scrollbar-track {
@@ -44,7 +44,7 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+  background: #9CC0DC;
   border-radius: 4px;
 }
 

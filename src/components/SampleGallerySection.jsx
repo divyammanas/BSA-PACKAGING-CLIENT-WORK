@@ -38,7 +38,7 @@ export default function SampleGallerySection() {
   return (
     <section
       id="gallery"
-      className="py-16 md:py-24 bg-[#F8FAFC]/75 dark:bg-[#11192E]/75 border-b border-slate-200 dark:border-slate-800 transition-colors duration-200 overflow-hidden"
+      className="py-16 md:py-24 bg-[#EAF3FA]/75 dark:bg-[#11192E]/75 border-b border-slate-200 dark:border-slate-800 transition-colors duration-200 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -96,12 +96,12 @@ export default function SampleGallerySection() {
                 className="group text-left rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:border-[#1870B0]/50 dark:hover:border-slate-700 transition-colors flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-[#1870B0]"
               >
                 <div>
-                  <div className="relative aspect-[4/3] w-full bg-slate-100 dark:bg-slate-800 overflow-hidden border-b border-slate-200 dark:border-slate-800">
+                  <div className="relative aspect-[4/4] w-full bg-[#EDF4FA] dark:bg-slate-800/80 overflow-hidden border-b border-[#D5E3F0] dark:border-slate-800 flex items-center justify-center p-1.5">
                     <img
                       src={item.src}
                       alt={`${item.title} — ${item.placement}`}
                       loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-300"
+                      className="w-full h-full object-contain object-center group-hover:scale-[1.03] transition-transform duration-300"
                     />
                     <span className="absolute top-3 left-3 px-2.5 py-1 rounded bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-[#182850] dark:text-slate-200">
                       {item.category}

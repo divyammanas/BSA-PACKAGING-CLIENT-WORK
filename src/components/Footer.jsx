@@ -1,5 +1,5 @@
 import React from 'react';
-import { Phone, Mail, MapPin, ArrowUp, ShieldCheck, ExternalLink } from 'lucide-react';
+import { Phone, Mail, MapPin, ArrowUp, ShieldCheck, ExternalLink, Linkedin, Facebook, Instagram, Youtube } from 'lucide-react';
 import { siteData } from '../data/siteData';
 
 export default function Footer() {
@@ -7,134 +7,200 @@ export default function Footer() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const { socialLinks, contact, address, gstin } = siteData.company;
+
   return (
-    <footer className="bg-[#182850] text-slate-200 border-t border-slate-800 pt-14 pb-10">
+    <footer className="bg-[#0B1228] text-slate-200 border-t border-white/10 pt-14 pb-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10 mb-10">
+        {/* Top 4-Column Corporate Footer Layout */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 pb-10 border-b border-white/10">
 
-          {/* Col 1 & 2: Company Overview with Official Logo */}
-          <div className="lg:col-span-2 space-y-4">
-            <div className="inline-block bg-white px-3 py-2 rounded-lg">
+          {/* Col 1: Bigger Official Logo + Summary + Social Buttons */}
+          <div className="space-y-4">
+            <div className="inline-block bg-white px-4 py-2.5 rounded-xl shadow-sm">
               <img
                 src="/assets/bsa-logo.png"
                 alt="BSA Packaging"
-                className="h-10 w-auto object-contain"
+                className="h-14 w-auto object-contain"
               />
             </div>
 
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-sm">
-              Own-mould spout trading, precision pouch sealing, and pan-India on-site contract job work from Greater Noida (West), U.P.
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-xs">
+              BSA Packaging delivers direct spout supply, precision pouch sealing, NRV valves &amp; handles, and Pan-India on-site contract job work.
             </p>
 
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-white/10 border border-white/15 text-xs text-slate-200">
-              <ShieldCheck className="w-4 h-4 text-emerald-400" />
-              <span>GSTIN: {siteData.company.gstin}</span>
+            {/* Social Icons */}
+            <div className="flex items-center gap-2.5 pt-1">
+              {[
+                { label: 'LinkedIn', href: socialLinks.linkedin, Icon: Linkedin },
+                { label: 'Facebook', href: socialLinks.facebook, Icon: Facebook },
+                { label: 'Instagram', href: socialLinks.instagram, Icon: Instagram },
+                { label: 'YouTube', href: socialLinks.youtube, Icon: Youtube }
+              ].map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  aria-label={label}
+                  target={href !== '#' ? '_blank' : undefined}
+                  rel={href !== '#' ? 'noopener noreferrer' : undefined}
+                  className="w-9 h-9 rounded-full bg-[#1870B0] hover:bg-[#38BDF8] text-white hover:text-[#0B1228] flex items-center justify-center transition-colors"
+                >
+                  <Icon className="w-4 h-4" />
+                </a>
+              ))}
             </div>
           </div>
 
-          {/* Col 3: Navigation */}
+          {/* Col 2: Navigation */}
           <div>
-            <h4 className="font-display text-xs font-semibold text-white uppercase tracking-wider mb-3.5 pb-2 border-b border-white/10">
-              Quick Links
+            <h4 className="font-display text-xs font-bold text-[#38BDF8] uppercase tracking-wider mb-4">
+              Navigation
             </h4>
-            <ul className="space-y-2 text-xs text-slate-300">
+            <ul className="space-y-2.5 text-sm text-slate-300">
+              <li>
+                <a href="#" className="hover:text-white transition-colors">
+                  Home
+                </a>
+              </li>
               {siteData.navigation.map((item) => (
                 <li key={item.label}>
-                  <a
-                    href={item.href}
-                    className="hover:text-white transition-colors block py-0.5"
-                  >
+                  <a href={item.href} className="hover:text-white transition-colors">
                     {item.label}
                   </a>
                 </li>
               ))}
-              <li>
-                <a href="#quote" className="hover:text-white transition-colors block py-0.5">
-                  Request Quote
-                </a>
-              </li>
             </ul>
           </div>
 
-          {/* Col 4: Products & Services */}
+          {/* Col 3: Products & Services */}
           <div>
-            <h4 className="font-display text-xs font-semibold text-white uppercase tracking-wider mb-3.5 pb-2 border-b border-white/10">
+            <h4 className="font-display text-xs font-bold text-[#38BDF8] uppercase tracking-wider mb-4">
               Products &amp; Services
             </h4>
-            <ul className="space-y-2 text-xs text-slate-300">
+            <ul className="space-y-2.5 text-sm text-slate-300">
               <li>
-                <a href="#services" className="hover:text-white transition-colors block py-0.5">
-                  Own-Mould Spout Trading
+                <a href="#services" className="hover:text-white transition-colors">
+                  Direct Spout Supply
                 </a>
               </li>
               <li>
-                <a href="#spout-catalog" className="hover:text-white transition-colors block py-0.5">
-                  Standard Screw-Cap Spouts
+                <a href="#spout-catalog" className="hover:text-white transition-colors">
+                  Screw-Cap &amp; Flip-Top Spouts
                 </a>
               </li>
               <li>
-                <a href="#spout-catalog" className="hover:text-white transition-colors block py-0.5">
-                  Flip-Top Spouts (Anti-Loss)
+                <a href="#services" className="hover:text-white transition-colors">
+                  NRV Valves &amp; Handles
                 </a>
               </li>
               <li>
-                <a href="#services" className="hover:text-white transition-colors block py-0.5">
+                <a href="#services" className="hover:text-white transition-colors">
                   In-House Spout Fixing
                 </a>
               </li>
               <li>
-                <a href="#services" className="hover:text-white transition-colors block py-0.5">
-                  On-Site Job Work (Gujarat &amp; NCR)
+                <a href="#services" className="hover:text-white transition-colors">
+                  On-Site Job Work (Pan-India)
                 </a>
               </li>
             </ul>
           </div>
 
-          {/* Col 5: Factory Address & Contact */}
+          {/* Col 4: Quick Links */}
           <div>
-            <h4 className="font-display text-xs font-semibold text-white uppercase tracking-wider mb-3.5 pb-2 border-b border-white/10">
-              Factory Location
+            <h4 className="font-display text-xs font-bold text-[#38BDF8] uppercase tracking-wider mb-4">
+              Quick Links
             </h4>
-            <div className="space-y-3 text-xs text-slate-300">
-              <div className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
-                <div>
-                  <span className="leading-relaxed block">
-                    {siteData.company.address.full}
-                  </span>
-                  <a
-                    href={siteData.company.address.googleMapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-sky-300 hover:text-white mt-1.5 font-medium"
-                  >
-                    <span>Google Maps</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                </div>
-              </div>
-              <div className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-emerald-400 shrink-0" />
-                <a href={`tel:${siteData.company.contact.phoneRaw}`} className="hover:text-white font-medium">
-                  {siteData.company.contact.phone}
+            <ul className="space-y-2.5 text-sm text-slate-300">
+              <li>
+                <a href="#quote" className="hover:text-white transition-colors font-medium text-white">
+                  Request Bulk Quote
                 </a>
-              </div>
-              <div className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-sky-400 shrink-0" />
-                <a href={`mailto:${siteData.company.contact.email}`} className="hover:text-white">
-                  {siteData.company.contact.email}
+              </li>
+              <li>
+                <a href="#gallery" className="hover:text-white transition-colors">
+                  Sample Showroom
                 </a>
-              </div>
-            </div>
+              </li>
+              <li>
+                <a href="#facility-map" className="hover:text-white transition-colors">
+                  Interactive Street Map
+                </a>
+              </li>
+              <li>
+                <a
+                  href={address.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors inline-flex items-center gap-1"
+                >
+                  <span>Google Maps Directions</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              </li>
+              <li className="pt-1">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-white/10 border border-white/15 text-xs text-slate-200">
+                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                  <span>GSTIN: {gstin}</span>
+                </span>
+              </li>
+            </ul>
           </div>
 
         </div>
 
-        {/* Sub-Footer */}
-        <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        {/* Contact Info Strip with Circular Icon Badges (Matching Reference) */}
+        <div className="py-8 border-b border-white/10 grid grid-cols-1 md:grid-cols-3 gap-6">
+          {/* Phone */}
+          <a
+            href={`tel:${contact.phoneRaw}`}
+            className="flex items-center gap-3.5 group"
+          >
+            <div className="w-10 h-10 rounded-full bg-[#1870B0] text-white flex items-center justify-center shrink-0 group-hover:bg-[#38BDF8] group-hover:text-[#0B1228] transition-colors">
+              <Phone className="w-4 h-4" />
+            </div>
+            <div>
+              <div className="text-[11px] uppercase tracking-wider text-slate-400">Call / WhatsApp</div>
+              <div className="text-sm font-semibold text-white">{contact.phone}</div>
+            </div>
+          </a>
+
+          {/* Email */}
+          <a
+            href={`mailto:${contact.salesEmail}`}
+            className="flex items-center gap-3.5 group"
+          >
+            <div className="w-10 h-10 rounded-full bg-[#1870B0] text-white flex items-center justify-center shrink-0 group-hover:bg-[#38BDF8] group-hover:text-[#0B1228] transition-colors">
+              <Mail className="w-4 h-4" />
+            </div>
+            <div>
+              <div className="text-[11px] uppercase tracking-wider text-slate-400">Email Inquiry</div>
+              <div className="text-sm font-semibold text-white break-all">{contact.salesEmail}</div>
+            </div>
+          </a>
+
+          {/* Address */}
+          <a
+            href={address.googleMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-start gap-3.5 group"
+          >
+            <div className="w-10 h-10 rounded-full bg-[#1870B0] text-white flex items-center justify-center shrink-0 group-hover:bg-[#38BDF8] group-hover:text-[#0B1228] transition-colors">
+              <MapPin className="w-4 h-4" />
+            </div>
+            <div>
+              <div className="text-[11px] uppercase tracking-wider text-slate-400">Factory Address</div>
+              <div className="text-xs sm:text-sm text-slate-200 leading-snug">{address.full}</div>
+            </div>
+          </a>
+        </div>
+
+        {/* Bottom Copyright Bar */}
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <div>
-            &copy; {new Date().getFullYear()} BSA Packaging. All Rights Reserved. Greater Noida (West), UP.
+            &copy; {new Date().getFullYear()} BSA Packaging — All rights reserved. Greater Noida (West), U.P.
           </div>
 
           <div className="flex items-center gap-4">

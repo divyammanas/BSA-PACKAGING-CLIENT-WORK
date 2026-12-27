@@ -1,9 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Check, ArrowRight, MapPin } from 'lucide-react';
+import { Check, ArrowRight, MapPin, SlidersHorizontal } from 'lucide-react';
 import { siteData } from '../data/siteData';
 
-export default function BusinessPillars({ onSelectService }) {
+export default function BusinessPillars({ onSelectService, onOpenCustomizer }) {
   const pillars = siteData.businessPillars.pillars;
 
   const handleInquire = (serviceName) => {
@@ -42,8 +42,8 @@ export default function BusinessPillars({ onSelectService }) {
           </p>
         </motion.div>
 
-        {/* 3 Visual Core Service Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+        {/* 4 Visual Core Service Cards (Balanced 2x2 Grid) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
           {pillars.map((pillar, idx) => (
             <motion.div
               key={pillar.id}
@@ -59,13 +59,13 @@ export default function BusinessPillars({ onSelectService }) {
               }`}
             >
               <div>
-                {/* Visual Photo Banner */}
-                <div className="relative aspect-[16/10] w-full bg-slate-100 dark:bg-slate-800 overflow-hidden border-b border-slate-200 dark:border-slate-800">
+                {/* Visual Photo Banner (Zero Cropping, Perfectly Centered) */}
+                <div className="relative aspect-[4/3] w-full bg-[#EDF4FA] dark:bg-slate-800/80 overflow-hidden border-b border-[#D5E3F0] dark:border-slate-800 flex items-center justify-center">
                   <img
                     src={pillar.image}
                     alt={pillar.imageAlt}
                     loading="lazy"
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-contain object-center"
                   />
                   <span className="absolute top-3 left-3 px-2.5 py-1 rounded bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold text-[#182850] dark:text-white">
                     {pillar.tag}
@@ -121,19 +121,31 @@ export default function BusinessPillars({ onSelectService }) {
                 </div>
               </div>
 
-              <div className="p-5 sm:p-6 pt-0">
+              <div className="p-5 sm:p-6 pt-0 flex flex-col sm:flex-row gap-2.5">
+                {idx === 0 && (
+                  <button
+                    type="button"
+                    onClick={() => onOpenCustomizer && onOpenCustomizer()}
+                    className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg font-semibold text-xs sm:text-sm bg-[#EAF3FA] hover:bg-[#D8E9F6] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#182850] dark:text-sky-300 border border-[#1870B0]/35 dark:border-sky-500/40 transition-colors"
+                  >
+                    <SlidersHorizontal className="w-4 h-4 text-[#1870B0] dark:text-sky-400" />
+                    <span>Customize Spout</span>
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() =>
                     handleInquire(
                       idx === 0
-                        ? 'Own-Mould Spout Trading (Bulk Supply)'
+                        ? 'Direct Spout Supply (Bulk Trading)'
                         : idx === 1
                         ? 'In-House Spout Fixing (Greater Noida Unit)'
-                        : 'Pan-India On-Site Factory Job Work'
+                        : idx === 2
+                        ? 'Pan-India On-Site Factory Job Work'
+                        : 'NRV Valves & Handles Supply / Fixing'
                     )
                   }
-                  className={`w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg font-semibold text-xs sm:text-sm transition-colors ${
+                  className={`${idx === 0 ? 'flex-1' : 'w-full'} inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg font-semibold text-xs sm:text-sm transition-colors ${
                     idx === 0
                       ? 'btn-primary'
                       : 'bg-[#182850] hover:bg-[#101C3A] dark:bg-slate-800 dark:hover:bg-slate-700 text-white'

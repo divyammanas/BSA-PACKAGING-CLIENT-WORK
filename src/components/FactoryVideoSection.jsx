@@ -7,11 +7,10 @@ export default function FactoryVideoSection() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [videoError, setVideoError] = useState(false);
-  const [activeStep, setActiveStep] = useState(0); // 0: Hot Press (0.8s), 1: Cold Lock, 2: Leak-Proof Finish
+  const [activeStep, setActiveStep] = useState(0);
   const [isAutoPlayingDiagram, setIsAutoPlayingDiagram] = useState(true);
   const videoRef = useRef(null);
 
-  // Continuously loop visual 2-step weld diagram so visitors grasp it effortlessly
   useEffect(() => {
     if (!isAutoPlayingDiagram) return;
     const durations = [2000, 2000, 2400];
@@ -47,32 +46,13 @@ export default function FactoryVideoSection() {
   return (
     <section
       id="factory-tour"
-      className="py-16 md:py-24 bg-[#F8FAFC]/75 dark:bg-[#11192E]/75 border-b border-slate-200 dark:border-slate-800 transition-colors duration-200 overflow-hidden"
+      className="py-12 md:py-20 bg-[#EAF3FA]/75 dark:bg-[#11192E]/75 border-b border-slate-200 dark:border-slate-800 transition-colors duration-200 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* Concise Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.45 }}
-          className="max-w-2xl mx-auto text-center mb-12"
-        >
-          <span className="text-xs uppercase tracking-wider font-semibold text-[#1870B0] dark:text-sky-400 block mb-2">
-            {siteData.factoryShowcase.badge}
-          </span>
-          <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#182850] dark:text-white tracking-tight">
-            {siteData.factoryShowcase.title}
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300">
-            {siteData.factoryShowcase.description}
-          </p>
-        </motion.div>
-
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-          {/* Left Column: Video + Macro Weld Proof (7 cols) */}
+          {/* Left Column: Factory Video + Metrics (7 cols) */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -171,35 +151,6 @@ export default function FactoryVideoSection() {
               </div>
             </div>
 
-            {/* 2-Photo Visual Weld Proof */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {siteData.factoryShowcase.weldProof.map((item, idx) => (
-                <motion.div
-                  key={idx}
-                  whileHover={{ y: -3 }}
-                  transition={{ duration: 0.2 }}
-                  className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden flex items-center gap-3.5 p-3 shadow-sm"
-                >
-                  <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-800 shrink-0 border border-slate-200 dark:border-slate-700">
-                    <img
-                      src={item.src}
-                      alt={item.alt}
-                      loading="lazy"
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <div>
-                    <h4 className="font-display text-xs sm:text-sm font-bold text-[#182850] dark:text-white">
-                      {item.title}
-                    </h4>
-                    <p className="mt-1 text-xs text-slate-600 dark:text-slate-400 leading-snug">
-                      {item.desc}
-                    </p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-
             {/* 4-Metric Strip */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
               {siteData.factoryShowcase.metrics.map((m, idx) => (
@@ -208,7 +159,7 @@ export default function FactoryVideoSection() {
                   whileHover={{ y: -2 }}
                   className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"
                 >
-                  <div className="font-display text-xl sm:text-2xl font-bold text-[#1870B0] dark:text-sky-400">
+                  <div className="font-display text-lg sm:text-xl font-bold text-[#1870B0] dark:text-sky-400">
                     {m.value}
                   </div>
                   <div className="text-xs font-semibold text-[#182850] dark:text-white mt-1">
@@ -222,7 +173,7 @@ export default function FactoryVideoSection() {
             </div>
           </motion.div>
 
-          {/* Right Column: Live Animated 2-Step Sealing Visualizer (5 cols) */}
+          {/* Right Column: Live Animated 2-Step Sealing & Job Work Visualizer (5 cols) */}
           <motion.div
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -233,7 +184,7 @@ export default function FactoryVideoSection() {
             <div className="p-6 sm:p-7 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
               <div className="flex items-center justify-between gap-2 mb-1">
                 <span className="text-xs uppercase tracking-wider font-semibold text-[#1870B0] dark:text-sky-400">
-                  Visual Process
+                  {siteData.factoryShowcase.badge}
                 </span>
                 <button
                   type="button"
@@ -244,14 +195,12 @@ export default function FactoryVideoSection() {
                 </button>
               </div>
               <h3 className="font-display text-xl font-bold text-[#182850] dark:text-white">
-                2-Step Hot &amp; Cold Press
+                {siteData.factoryShowcase.title}
               </h3>
 
               {/* Animated Visual Cross-Section Diagram */}
               <div className="mt-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 relative overflow-hidden">
                 <div className="h-36 flex flex-col items-center justify-center relative">
-
-                  {/* Top Press Jaw (Animates Down during Step 0 & Step 1) */}
                   <motion.div
                     animate={{
                       y: activeStep === 0 ? 18 : activeStep === 1 ? 18 : 0,
@@ -264,13 +213,9 @@ export default function FactoryVideoSection() {
                     {activeStep === 0 ? '185°C HOT JAW' : activeStep === 1 ? '18°C COLD JAW' : 'PRESS OPEN'}
                   </motion.div>
 
-                  {/* Spout + Weld Boat + Pouch Film Layer */}
                   <div className="relative flex flex-col items-center my-2">
-                    {/* Spout Neck */}
                     <div className="w-6 h-5 bg-[#1870B0] rounded-t-sm border border-[#182850]/30" />
-                    {/* Boat Base */}
                     <div className="w-24 h-3.5 bg-[#182850] dark:bg-sky-600 rounded-sm relative flex items-center justify-center">
-                      {/* Thermal / Cold Glow Pulse at Seam */}
                       <AnimatePresence>
                         {activeStep === 0 && (
                           <motion.div
@@ -302,15 +247,12 @@ export default function FactoryVideoSection() {
                         )}
                       </AnimatePresence>
                     </div>
-                    {/* Pouch Laminate Film */}
                     <div className="w-40 h-2 bg-slate-300 dark:bg-slate-600 rounded-full mt-0.5" />
                   </div>
 
-                  {/* Bottom Anvil Support */}
                   <div className="w-44 h-3 bg-slate-700 dark:bg-slate-600 rounded-b-md" />
                 </div>
 
-                {/* Live Stage Label */}
                 <div className="mt-2 text-center text-xs font-semibold text-[#182850] dark:text-white">
                   {activeStep === 0 && 'Step 1: High-Temp Hot Press melts boat ribs into film'}
                   {activeStep === 1 && 'Step 2: Instant Cold Lock sets & seals the joint'}

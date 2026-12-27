@@ -21,7 +21,7 @@ export default function Hero() {
   };
 
   return (
-    <section className="pt-28 sm:pt-36 pb-16 md:pb-24 bg-white/75 dark:bg-[#0F172A]/75 border-b border-slate-200 dark:border-slate-800 transition-colors duration-200 overflow-hidden">
+    <section className="pt-32 sm:pt-40 pb-16 md:pb-24 bg-white/75 dark:bg-[#0F172A]/75 border-b border-slate-200 dark:border-slate-800 transition-colors duration-200 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Executive 2-Column Split */}
@@ -117,7 +117,7 @@ export default function Hero() {
             >
               <div className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-[#1870B0] dark:text-sky-400 shrink-0" />
-                <span>Own-Mould Spouts</span>
+                <span>Direct Spout Supply</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-[#1870B0] dark:text-sky-400 shrink-0" />

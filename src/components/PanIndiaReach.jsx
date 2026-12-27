@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { MapPin, ShieldCheck, CheckCircle2, ArrowRight, ExternalLink } from 'lucide-react';
 import { siteData } from '../data/siteData';
 import FacilityMap from './FacilityMap';
+import PanIndiaNetworkMap from './PanIndiaNetworkMap';
 
 export default function PanIndiaReach() {
   const reach = siteData.reachAndTrust;
@@ -32,6 +33,9 @@ export default function PanIndiaReach() {
             {reach.subtitle}
           </p>
         </motion.div>
+
+        {/* Animated Pan-India Network Arc Map */}
+        <PanIndiaNetworkMap />
 
         {/* 4 Regional Hubs */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">

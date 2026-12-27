@@ -2,7 +2,7 @@
  * BSA Packaging — Centralized Business Data & Configuration
  *
  * Edit this single file to update copy, contact numbers, technical specs,
- * media paths, client reviews, and form options without modifying components.
+ * media paths, leadership portraits, social links, and form options.
  */
 
 export const siteData = {
@@ -32,20 +32,26 @@ export const siteData = {
       phoneRaw: "+919868226908",
       whatsappNumber: "919868226908",
       whatsappFormatted: "+91 98682 26908",
-      whatsappDefaultText: "Hello BSA Packaging, I am inquiring about spout trading (own mould), spout fixing, or job work services. Please share quotation and sample details.",
-      email: "inquiry@bsapackaging.com",
-      salesEmail: "sales@bsapackaging.com",
+      whatsappDefaultText: "Hello BSA Packaging, I am inquiring about direct spout supply, spout fixing, NRV valves & handles, or job work services. Please share quotation and sample details.",
+      email: "Bsapackaging@gmail.com",
+      salesEmail: "Bsapackaging@gmail.com",
       workingHours: "Mon – Sat: 9:00 AM – 7:00 PM IST"
+    },
+    socialLinks: {
+      linkedin: "#",
+      facebook: "#",
+      instagram: "#",
+      youtube: "#"
     },
     web3FormsKey: "YOUR_WEB3FORMS_ACCESS_KEY_HERE"
   },
 
   hero: {
-    preBadge: "Own-Mould Spout Trading & Pouch Sealing",
-    title: "Own-Mould Spout Trading, Precision Fixing & Pan-India Job Work",
-    subtitle: "Bulk spout supply from our own proprietary moulds, leak-proof hot & cold pouch sealing in Greater Noida (West), and on-site job work across Delhi NCR, Gujarat & Pan-India.",
+    preBadge: "Direct Spout Supply & Pouch Sealing",
+    title: "Direct Spout Supply, Precision Fixing & Pan-India Job Work",
+    subtitle: "Bulk food-grade spout supply, leak-proof hot & cold pouch sealing in Greater Noida (West), NRV valves & handles, and on-site job work across Delhi NCR, Gujarat & Pan-India.",
     trustStrip: [
-      { label: "Own-Mould Spouts", subtext: "In-house mould spout trading", highlight: "Direct Supply" },
+      { label: "Direct Spout Supply", subtext: "Consistent virgin PP/PE supply", highlight: "Direct Supply" },
       { label: "Hot + Cold Seal", subtext: "Zero-leak dual-press weld", highlight: "Precision" },
       { label: "GST Registered", subtext: "GSTIN: 09ANYPB9514B1ZU", highlight: "Verified B2B" },
       { label: "Pan-India Reach", subtext: "Delhi NCR • Gujarat • Nationwide", highlight: "On-Site Crew" }
@@ -61,9 +67,8 @@ export const siteData = {
   },
 
   factoryShowcase: {
-    badge: "How Sealing Works",
-    title: "Visualizing Our 2-Step Leak-Proof Welding",
-    description: "Watch how our automated hot press and instant cold lock bond spout boats to laminated pouches without pinholes or leaks.",
+    badge: "Welding & Job Work",
+    title: "2-Step Hot & Cold Press Welding & Job Work",
     video: {
       videoUrl: "/assets/bsa-factory-tour.mp4",
       posterUrl: "/assets/bsa-factory-poster.jpg",
@@ -72,7 +77,7 @@ export const siteData = {
       caption: "Automated pneumatic spout sealing lines running production batches in Greater Noida (West)."
     },
     metrics: [
-      { value: "Own Mould", label: "Spout Trading", desc: "Consistent virgin PP/PE supply" },
+      { value: "Direct Supply", label: "Spout Trading", desc: "Consistent virgin PP/PE supply" },
       { value: "Hot Press", label: "Thermal Fusion", desc: "Calibrated high-temp weld" },
       { value: "100%", label: "Cold Lock", desc: "Leak-tested polymer seam" },
       { value: "30 Lakhs+", label: "Monthly Spout Fixing", desc: "Scalable contract capacity" }
@@ -99,37 +104,23 @@ export const siteData = {
         desc: "Ready for viscous sauces, juices, detergents, and transit.",
         badge: "Quality Checked"
       }
-    ],
-    weldProof: [
-      {
-        src: "/assets/products/spout-red-weld-boat.jpg",
-        alt: "Macro view of multi-ribbed gridded spout weld boat base",
-        title: "1. Gridded Weld Boat",
-        desc: "Multi-ribbed boat channels melt cleanly under hot press."
-      },
-      {
-        src: "/assets/products/pouch-silver-corner-weld.jpg",
-        alt: "Close-up of white screw-cap spout welded cleanly onto the diagonal corner of a silver metallic barrier pouch",
-        title: "2. Clean Corner Seal",
-        desc: "Wrinkle-free weld on foil & laminated pouches."
-      }
     ]
   },
 
   businessPillars: {
-    badge: "3 Core Services",
+    badge: "4 Core Services",
     title: "Complete Spout Solutions for Every Plant",
-    subtitle: "Buy spouts from our own moulds, outsource pouch sealing to our unit, or bring our team to your factory.",
+    subtitle: "Direct spout supply, in-house pouch sealing, on-site factory job work, and NRV valves & carry handles.",
     pillars: [
       {
         id: "spout-trading",
         tag: "01 • Spout Trading",
-        title: "Own-Mould Spout Trading",
-        subtitle: "Proprietary Moulds • Bulk Supply",
-        badge: "Direct From Our Moulds",
-        image: "/assets/products/spout-screw-cap-assembled.jpg",
-        imageAlt: "Own-mould manufactured food-grade spout with ribbed screw cap",
-        desc: "Now trading high-grade spouts produced with our own proprietary moulds in virgin PP/PE.",
+        title: "Direct Spout Supply",
+        subtitle: "Bulk Supply • Consistent Quality",
+        badge: "Direct Bulk Supply",
+        image: "/assets/products/cap-screw-centered.jpg",
+        imageAlt: "Direct supply food-grade spout with ribbed screw cap",
+        desc: "Direct bulk trading of virgin food-grade PP/PE spouts across multiple neck diameters and custom colors.",
         workflow: [
           { step: "1", title: "Pick Neck Size", desc: "8.5mm to 28mm diameters." },
           { step: "2", title: "Choose Closure", desc: "Screw-cap, flip-top, or anti-choke." },
@@ -137,7 +128,7 @@ export const siteData = {
           { step: "4", title: "Pan-India Dispatch", desc: "Assembled or loose bulk cartons." }
         ],
         highlights: [
-          "Consistent boat dimensions from our own moulds",
+          "Consistent boat dimensions for smooth welding",
           "100% virgin food-grade PP / HDPE",
           "Ready bulk stock for fast dispatch"
         ],
@@ -149,8 +140,8 @@ export const siteData = {
         title: "In-House Pouch Spout Fixing",
         subtitle: "Greater Noida (West) Unit",
         badge: "Zero Machine Capex",
-        image: "/assets/products/pouch-silver-corner-weld.jpg",
-        imageAlt: "In-house heat-sealed spouted silver foil pouch",
+        image: "/assets/products/new-plain-silver-white.jpg",
+        imageAlt: "Plain silver foil and matte white pouches sealed with precision corner and top spouts",
         desc: "Send your empty pouches to us—we supply spouts, seal them with dual-press precision, and ship back.",
         workflow: [
           { step: "1", title: "Send Pouches", desc: "Ship printed or plain pouches." },
@@ -171,8 +162,8 @@ export const siteData = {
         title: "Pan-India On-Site Job Work",
         subtitle: "Our Crew at Your Factory",
         badge: "Zero Transit Damage",
-        image: "/assets/products/pouches-fmcg-homecare.jpg",
-        imageAlt: "High-volume FMCG spouted pouches sealed via contract job work",
+        image: "/assets/products/new-funfoods-veeba-mayo.jpg",
+        imageAlt: "High-volume FunFoods and Veeba mayonnaise spouted pouches sealed via contract job work",
         desc: "For high-volume runs, our trained technicians operate directly inside your plant anywhere in India.",
         workflow: [
           { step: "1", title: "Share Schedule", desc: "Confirm volume & location." },
@@ -186,28 +177,151 @@ export const siteData = {
           "Dedicated floor supervisor & QC"
         ],
         ctaText: "Book On-Site Crew"
+      },
+      {
+        id: "nrv-handles",
+        tag: "04 • Valves & Handles",
+        title: "NRV Valves & Handles",
+        subtitle: "Liquid Valves & Bag Carry Handles",
+        badge: "Supply & Fitting",
+        image: "/assets/products/new-presto-5l-handle.jpg",
+        imageAlt: "5L Mega Saver Presto hand wash pouch with die-cut carry handle and corner spout",
+        desc: "NRV valves for liquid leakage protection and heavy-duty handles for rice bags, powder bags, and bulk refills.",
+        workflow: [
+          { step: "1", title: "NRV Valves", desc: "Liquid leakage protection." },
+          { step: "2", title: "Carry Handles", desc: "Rice bags, powder & refill bags." },
+          { step: "3", title: "Precision Fit", desc: "Aligned & welded cleanly on film." },
+          { step: "4", title: "Bulk Dispatch", desc: "Supplied loose or pre-fitted." }
+        ],
+        highlights: [
+          "One-way NRV valves prevent liquid leakage",
+          "Strong carry handles for rice, powder & 1L–5L bags",
+          "Ready bulk trading & factory fitting"
+        ],
+        ctaText: "Inquire Valves & Handles"
       }
+    ]
+  },
+
+  spoutCustomizer: {
+    title: "Customize Your Spout",
+    subtitle: "Select size, nozzle/cap style, supply format & colors — loads directly into your quote.",
+    sizes: [
+      {
+        id: "5.5",
+        label: "5.5 mm",
+        channel: "Precision Mini Nozzle",
+        caps: ["With Lock", "Without Lock", "Flip Cap"],
+        supportsWholeUnit: false
+      },
+      {
+        id: "8.5",
+        label: "8.5 mm",
+        channel: "Double Channel Nozzle",
+        caps: ["Normal Cap", "Flower Cap"],
+        supportsWholeUnit: false
+      },
+      {
+        id: "10.2",
+        label: "10.2 mm",
+        channel: "Double Channel Nozzle",
+        caps: ["Normal Cap"],
+        supportsWholeUnit: false
+      },
+      {
+        id: "10.6",
+        label: "10.6 mm",
+        channel: "Single Channel Nozzle",
+        caps: ["Normal Cap"],
+        supportsWholeUnit: false
+      },
+      {
+        id: "13",
+        label: "13 mm",
+        channel: "Standard Nozzle",
+        caps: ["Normal Cap"],
+        supportsWholeUnit: false
+      },
+      {
+        id: "16",
+        label: "16 mm",
+        channel: "Standard Nozzle",
+        caps: ["Normal Cap"],
+        supportsWholeUnit: false
+      },
+      {
+        id: "18",
+        label: "18 mm",
+        channel: "Standard Nozzle",
+        caps: ["Normal Cap"],
+        supportsWholeUnit: false
+      },
+      {
+        id: "21",
+        label: "21 mm",
+        channel: "Wide-Bore Nozzle",
+        caps: ["Normal Cap", "Flip Cap"],
+        supportsWholeUnit: true
+      },
+      {
+        id: "28",
+        label: "28 mm",
+        channel: "Heavy-Flow Nozzle",
+        caps: ["Normal Cap"],
+        supportsWholeUnit: false
+      },
+      {
+        id: "36",
+        label: "36 mm",
+        channel: "Large Custom Nozzle",
+        caps: ["Normal Cap"],
+        supportsWholeUnit: false
+      },
+      {
+        id: "38",
+        label: "38 mm",
+        channel: "Extra-Large Custom Nozzle",
+        caps: ["Normal Cap"],
+        supportsWholeUnit: false
+      }
+    ],
+    unitOptions: [
+      "Separate Cap & Nozzle",
+      "Cap & Nozzle as a Whole Unit"
+    ],
+    supplyFormats: [
+      { id: "assembled", label: "Assembled", desc: "Cap & nozzle pre-fitted" },
+      { id: "unassembled", label: "Unassembled", desc: "Loose caps & nozzles" }
+    ],
+    colors: [
+      { id: "white", name: "Standard White", short: "Std W", hex: "#FFFFFF", border: "#CBD5E1" },
+      { id: "blue", name: "Blue", short: "B", hex: "#1D4ED8", border: "#1E40AF" },
+      { id: "green", name: "Green", short: "G", hex: "#16A34A", border: "#15803D" },
+      { id: "red", name: "Red", short: "R", hex: "#DC2626", border: "#B91C1C" },
+      { id: "black", name: "Black", short: "Bk", hex: "#111827", border: "#030712" },
+      { id: "yellow", name: "Yellow", short: "Y", hex: "#FACC15", border: "#EAB308" },
+      { id: "orange", name: "Orange", short: "O", hex: "#F97316", border: "#EA580C" }
     ]
   },
 
   spoutCatalog: {
     badge: "Spout Inventory",
     title: "Spouts & Supply Configurations",
-    subtitle: "Available via our own-mould spout trading and ready for in-house or on-site sealing.",
+    subtitle: "Available via direct spout supply and ready for in-house or on-site sealing.",
     types: [
       {
         id: "screw-cap",
         name: "Standard Screw-Cap Spouts",
-        tag: "Own-Mould & Imported",
-        image: "/assets/products/spout-screw-cap-assembled.jpg",
-        imageAlt: "White ribbed screw-cap spout with tamper-evident ring and translucent multi-ribbed canoe weld boat",
+        tag: "Direct Supply & Imported",
+        image: "/assets/products/cap-screw-centered.jpg",
+        imageAlt: "Centered close-up of white ribbed screw-cap spout with tamper-evident ring and translucent multi-ribbed canoe weld boat",
         highlight: "Tamper-Evident Ring",
         description: "Multi-thread screw cap with break-away tamper ring for sauces, pastes, detergents, and oils.",
         specs: [
-          { label: "Neck Sizes", value: "8.5mm, 10mm, 15mm, 16mm, 20mm, 22mm, 28mm" },
-          { label: "Material", value: "Virgin Food-Grade HDPE / PP (Own Mould)" },
-          { label: "Colors", value: "White, Natural, Red, Blue, Yellow, Custom" },
-          { label: "Films", value: "PET/PE, Foil, Kraft/PE, BOPP" }
+          { label: "Neck Sizes", value: "5.5, 8.5, 10.2, 10.6, 13, 16, 18, 21, 28, 36, 38 mm" },
+          { label: "Nozzle Types", value: "Single & Double Channel" },
+          { label: "Colors", value: "Std White, Blue, Green, Red, Black, Yellow, Orange" },
+          { label: "Supply", value: "Assembled / Unassembled" }
         ],
         applications: ["Ketchups & Sauces", "Detergents", "Juices", "Edible Oil", "Agro Packs"]
       },
@@ -215,8 +329,8 @@ export const siteData = {
         id: "flip-top",
         name: "Flip-Top Spouts (Anti-Loss)",
         tag: "Chaayos-Style Convenience",
-        image: "/assets/products/spout-flip-top-studio.jpg",
-        imageAlt: "White living-hinge flip-top spout shown open, highlighting tethered snap lid and sealing plug",
+        image: "/assets/products/cap-fliptop-studio-centered.jpg",
+        imageAlt: "Centered close-up of white living-hinge flip-top spout shown open, highlighting tethered snap lid and sealing plug",
         highlight: "No Lost Caps",
         featuredBadge: "Zero Loose Caps",
         description: "One-piece tethered hinged lid stays attached to the spout and snaps shut cleanly—eliminating lost loose caps.",
@@ -233,17 +347,17 @@ export const siteData = {
       {
         id: "custom-boat",
         name: "Custom-Color Spouts & Gridded Boats",
-        tag: "Own-Mould Color Matching",
-        image: "/assets/products/spout-red-weld-boat.jpg",
-        imageAlt: "Red spout nozzle with perforated gridded canoe weld boat for precision heat sealing",
+        tag: "Custom Color Matching",
+        image: "/assets/products/cap-red-boat-centered.jpg",
+        imageAlt: "Centered close-up of red spout nozzle with perforated gridded canoe weld boat for precision heat sealing",
         desc: "Custom-colored nozzles with multi-grid canoe boats for fast, uniform melt-flow."
       },
       {
         id: "anti-choke",
         name: "Anti-Choke / Easy-Grip Flower Caps",
         tag: "Child-Safe & Easy Twist",
-        image: "/assets/products/spout-anti-choke-cap.jpg",
-        imageAlt: "Top view of wide white butterfly anti-choke easy-grip spout cap",
+        image: "/assets/products/cap-antichoke-centered.jpg",
+        imageAlt: "Centered top view of wide white butterfly anti-choke easy-grip spout cap",
         desc: "Wide winged cap prevents accidental swallowing and twists open effortlessly with wet hands."
       }
     ],
@@ -251,8 +365,8 @@ export const siteData = {
       {
         id: "assembled",
         name: "Assembled Spouts",
-        image: "/assets/products/spout-screw-cap-assembled.jpg",
-        imageAlt: "Assembled spout with ribbed screw cap pre-attached to the weld boat",
+        image: "/assets/products/cap-screw-centered.jpg",
+        imageAlt: "Centered assembled spout with ribbed screw cap pre-attached to the weld boat",
         subtext: "Cap Pre-Attached to Nozzle",
         recommendedFor: "Bottom-Fill or Side-Gusset Lines",
         desc: "Supplied capped. Fill through the open bottom seam, then heat-seal the bottom closed.",
@@ -266,8 +380,8 @@ export const siteData = {
       {
         id: "unassembled",
         name: "Unassembled Spouts",
-        image: "/assets/products/spout-red-weld-boat.jpg",
-        imageAlt: "Unassembled red spout nozzle and weld boat ready for top-fill pouch sealing",
+        image: "/assets/products/cap-red-boat-centered.jpg",
+        imageAlt: "Centered unassembled red spout nozzle and weld boat ready for top-fill pouch sealing",
         subtext: "Nozzle & Caps Supplied Separately",
         recommendedFor: "Automated Top-Spout Filling Lines",
         desc: "Nozzle welded open; loose caps supplied separately for your rotary capping head.",
@@ -299,31 +413,31 @@ export const siteData = {
     pouchFormats: [
       {
         name: "Stand-Up Pouches (Doypack)",
-        image: "/assets/products/pouches-fmcg-homecare.jpg",
-        imageAlt: "Printed stand-up retail pouches with corner and top spouts",
-        desc: "Corner or top-center spouts on retail stand-up pouches.",
+        image: "/assets/products/new-bakers-kissan-epigamia.jpg",
+        imageAlt: "Bakers sauces, Kissan chutneys, and Epigamia kids yogurt pouches with screw and anti-choke caps",
+        desc: "Corner, top-center, and anti-choke spouts on retail stand-up pouches.",
         badge: "Corner & Top"
       },
       {
-        name: "Pre-Spouting Blank Films",
-        image: "/assets/products/pouches-blank-standup.jpg",
-        imageAlt: "Unspouted blank white laminated stand-up pouches",
-        desc: "Empty customer pouches before precision cutting & welding.",
-        badge: "Pre-Made Films"
+        name: "Mini Sachets & Snap Closures",
+        image: "/assets/products/new-sachet-shampoo-cap.jpg",
+        imageAlt: "Karmic Beauty 20ml single-serve shampoo pouch with top snap spout closure",
+        desc: "Compact single-serve and travel-size spouted pouches from 20ml upward.",
+        badge: "20ml+ Mini Packs"
       },
       {
-        name: "Silver Foil Barrier Pouches",
-        image: "/assets/products/pouch-silver-corner-weld.jpg",
-        imageAlt: "Plain silver aluminum foil barrier pouch with corner spout",
-        desc: "High-barrier metallic foil pouches with diagonal welds.",
+        name: "Silver Foil & Plain White",
+        image: "/assets/products/new-plain-silver-white.jpg",
+        imageAlt: "Plain silver metallic aluminum foil and matte white spouted stand-up pouches",
+        desc: "High-barrier metallic foil and plain white pouches with clean welds.",
         badge: "High Barrier"
       },
       {
-        name: "Plain & Bulk Refills",
-        image: "/assets/products/pouches-plain-industrial.jpg",
-        imageAlt: "Assortment of plain white, silver, and industrial refill pouches",
-        desc: "100ml to 5L plain white & industrial bulk pouches.",
-        badge: "100ml – 5L"
+        name: "Carry-Handle Bulk Refills",
+        image: "/assets/products/new-presto-5l-handle.jpg",
+        imageAlt: "5L Presto Mega Saver Pack hand wash pouch with die-cut carry handle and corner spout",
+        desc: "Heavy-duty 1L to 5L refill packs with corner spouts & carry handles.",
+        badge: "1L – 5L Handles"
       }
     ]
   },
@@ -331,176 +445,174 @@ export const siteData = {
   sampleGallery: {
     badge: "Sample Showcase",
     title: "Real Spouted Pouches From Our Showroom",
-    subtitle: "Click any photo to inspect corner vs. top spout placement, cap styles, and pouch finishes.",
-    categories: ["All", "Food & Sauces", "Homecare & Personal Care", "Plain & Industrial", "Spouts & Closures"],
+    subtitle: "Updated high-resolution samples across every category — click any photo to enlarge.",
+    categories: [
+      "All",
+      "Food & Beverages",
+      "Homecare & Personal Care",
+      "Industrial, Plain & Handles",
+      "Spouts & Closures"
+    ],
     items: [
       {
-        id: "gal-sauces-chutney",
-        category: "Food & Sauces",
-        title: "Sauces, Chutneys & Mayonnaise",
-        placement: "Top-Center Spout",
-        desc: "Soy & chilli sauces, Kissan chutneys, Veeba mayo, and glossy refill pouches.",
-        src: "/assets/products/pouches-sauces-chutney.jpg"
+        id: "gal-funfoods-veeba",
+        category: "Food & Beverages",
+        title: "FunFoods & Veeba Mayonnaise Range",
+        placement: "Corner & Top-Center Spouts",
+        desc: "Full size range of Veg Mayonnaise (50g to bulk) and Pasta & Pizza Red Sauce.",
+        src: "/assets/products/new-funfoods-veeba-mayo.jpg"
       },
       {
-        id: "gal-fmcg-homecare",
+        id: "gal-bakers-kissan-epi",
+        category: "Food & Beverages",
+        title: "Bakers Sauces, Kissan & Epigamia Kids",
+        placement: "Screw & Anti-Choke Flower Caps",
+        desc: "Soy, chilli & tomato sauces, Kissan chutneys, and Epigamia yogurt with safety flower caps.",
+        src: "/assets/products/new-bakers-kissan-epigamia.jpg"
+      },
+      {
+        id: "gal-juices-sipking",
+        category: "Food & Beverages",
+        title: "Sip King Juices, Flake & Ketchups",
+        placement: "Top-Center Beverage Spouts",
+        desc: "Mix fruit, guava, litchi & jeera drinks plus Schezwan, ketchup & ginger-garlic paste.",
+        src: "/assets/products/new-juices-sipking-ketchup.jpg"
+      },
+      {
+        id: "gal-sauces-oil-seeds",
+        category: "Food & Beverages",
+        title: "Sauces, Cooking Oil & Dry Seeds",
+        placement: "Top & Corner Pouring Spouts",
+        desc: "Kasundi mustard, Fric Bergen mayo, KidZola cooking oil, Granos flax & healthy seed mix.",
+        src: "/assets/products/new-sauces-oil-seeds.jpg"
+      },
+      {
+        id: "gal-coffee-pastes",
+        category: "Food & Beverages",
+        title: "Coffee Decoctions & Spice Pastes",
+        placement: "Corner & Top-Center Spouts",
+        desc: "Sharma's, Kofi Olik & Avni filter coffee decoctions plus organic turmeric & ginger pastes.",
+        src: "/assets/products/new-coffee-pastes.jpg"
+      },
+      {
+        id: "gal-mayo-pharma",
+        category: "Food & Beverages",
+        title: "Mayo, Cheesy Melt & Pharma Pouch",
+        placement: "Custom Neck & Corner Welds",
+        desc: "Bakers mayo, Veeba cheesy melt, Hellmann's, Cremica, CityMall & K-RAP 60ml oral suspension.",
+        src: "/assets/products/new-mayo-pharma-cheese.jpg"
+      },
+      {
+        id: "gal-handwash-rin",
         category: "Homecare & Personal Care",
-        title: "Body Wash, Handwash & Mayo",
-        placement: "Corner & Top Spouts",
-        desc: "Vivel body wash, Dettol Mega Saver, FunFoods sauce & mayo pouches.",
-        src: "/assets/products/pouches-fmcg-homecare.jpg"
+        title: "Handwash, Rin Matic & Conditioner",
+        placement: "Diagonal Corner Spout Welds",
+        desc: "Nysa orange, Dorron Matic, Lifebuoy, Grace rose handwash, Rin Matic & For & Against.",
+        src: "/assets/products/new-handwash-detergent-rin.jpg"
       },
       {
-        id: "gal-mayo-vim-grace",
+        id: "gal-dettol-vim",
         category: "Homecare & Personal Care",
-        title: "Mayo, Dishwash & Handwash",
-        placement: "Corner & Top-Left Spouts",
-        desc: "Veeba mayonnaise, HopHop ketchup, Grace handwash, and Vim dishwash gel.",
-        src: "/assets/products/pouches-mayo-vim-grace.jpg"
+        title: "Dettol Kitchen Gel, Vim & Lifebuoy",
+        placement: "Corner Refill Spouts",
+        desc: "Dettol Kitchen & Skincare Mega Saver, Vim dishwash gels, H2OLD gel & Lifebuoy refill.",
+        src: "/assets/products/new-kitchen-dettol-vim.jpg"
       },
       {
-        id: "gal-ketchup-auto",
-        category: "Food & Sauces",
-        title: "Ketchups, Pastes & Auto Liquids",
-        placement: "Top & Corner Welds",
-        desc: "Tomato ketchup, ginger-garlic paste, Lifebuoy refill, and Seal-O-Tyre.",
-        src: "/assets/products/pouches-ketchup-paste-auto.jpg"
-      },
-      {
-        id: "gal-seeds-pastes",
-        category: "Food & Sauces",
-        title: "Flax Seeds & Spice Pastes",
-        placement: "Corner Pouring Spouts",
-        desc: "Dry seed mixes, flax seeds, and ginger/turmeric culinary pastes.",
-        src: "/assets/products/pouches-seeds-pastes.jpg"
-      },
-      {
-        id: "gal-detergent-care",
+        id: "gal-nathabit-vivel",
         category: "Homecare & Personal Care",
-        title: "Detergent, Conditioner & Coffee",
-        placement: "Angled Corner & Top Spouts",
-        desc: "Nysa handwash, Dorron detergent, matte conditioner, and Rec Pak coffee.",
-        src: "/assets/products/pouches-detergent-conditioner.jpg"
+        title: "Nat Habit, Bodyethick & Vivel Care",
+        placement: "Shaped Top & Corner Spouts",
+        desc: "Nat Habit fresh ayurveda pouches, Japanese Keana rice pack, Woven & Vivel body wash.",
+        src: "/assets/products/new-personalcare-nathabit-vivel.jpg"
       },
       {
-        id: "gal-silver-foil",
-        category: "Plain & Industrial",
-        title: "Plain Silver Foil Barrier Pouch",
-        placement: "45° Diagonal Corner Weld",
-        desc: "Wrinkle-free corner weld on multi-layer aluminum barrier laminate.",
-        src: "/assets/products/pouch-silver-corner-weld.jpg"
+        id: "gal-sachet-shampoo",
+        category: "Homecare & Personal Care",
+        title: "20ml Mini Shampoo Sachet",
+        placement: "Top Snap-Closure Spout",
+        desc: "Karmic Beauty compact single-serve liquid pouch sealed cleanly for travel & trial packs.",
+        src: "/assets/products/new-sachet-shampoo-cap.jpg"
       },
       {
-        id: "gal-plain-industrial",
-        category: "Plain & Industrial",
-        title: "Plain White & Industrial Pouches",
-        placement: "Retail to Bulk Refills",
-        desc: "Plain unprinted white, silver foil, and heavy industrial refill pouches.",
-        src: "/assets/products/pouches-plain-industrial.jpg"
+        id: "gal-presto-handle",
+        category: "Industrial, Plain & Handles",
+        title: "5L Mega Saver Pack With Carry Handle",
+        placement: "Corner Spout + Die-Cut Handle",
+        desc: "Presto! 5L lavender hand wash demonstrating heavy-duty bulk refill sealing with carry handle.",
+        src: "/assets/products/new-presto-5l-handle.jpg"
       },
       {
-        id: "gal-flip-top-desk",
-        category: "Spouts & Closures",
-        title: "Flip-Top Spout (Open Detail)",
-        placement: "Tethered Living-Hinge",
-        desc: "Attached snap lid and inner plug—eliminates lost loose caps.",
-        src: "/assets/products/spout-flip-top-desk.jpg"
+        id: "gal-jcb-tyre",
+        category: "Industrial, Plain & Handles",
+        title: "JCB Grease 500g & Auto Sealants",
+        placement: "Heavy-Duty Top & Corner Welds",
+        desc: "JCB general purpose grease, Seal-O-Tyre 150ml puncture formula & red barrier pouch.",
+        src: "/assets/products/new-industrial-jcb-tyre.jpg"
       },
       {
-        id: "gal-anti-choke",
-        category: "Spouts & Closures",
-        title: "Anti-Choke Flower Cap",
-        placement: "Easy-Grip Safety Cap",
-        desc: "Wide ergonomic wing-cap for child-safe food and easy wet-hand opening.",
-        src: "/assets/products/spout-anti-choke-cap.jpg"
-      },
-      {
-        id: "gal-screw-cap-boat",
-        category: "Spouts & Closures",
-        title: "Own-Mould Screw-Cap & Boat",
-        placement: "Assembled + Tamper Ring",
-        desc: "Food-grade ribbed screw cap with tamper ring on multi-ribbed weld boat.",
-        src: "/assets/products/spout-screw-cap-assembled.jpg"
+        id: "gal-plain-silver-white",
+        category: "Industrial, Plain & Handles",
+        title: "Plain Silver Foil & Matte White",
+        placement: "Corner & Center Spout Welds",
+        desc: "High-barrier glossy silver aluminum foil and matte white pouches ready for custom branding.",
+        src: "/assets/products/new-plain-silver-white.jpg"
       },
       {
         id: "gal-showroom-full",
-        category: "Plain & Industrial",
+        category: "Industrial, Plain & Handles",
         title: "Greater Noida Sample Showroom",
         placement: "50+ Production Formats",
         desc: "Client evaluation display wall across food, FMCG, and chemical packs.",
         src: "/assets/products/showroom-display.jpg"
-      }
-    ]
-  },
-
-  testimonials: {
-    badge: "Client Reviews",
-    title: "Trusted by Packaging Converters & Brands",
-    subtitle: "What production teams say about our spout supply, sealing finish, and on-site execution.",
-    note: "Representative B2B Reviews (Editable in siteData.js)",
-    clientLogos: [
-      { name: "PurePulse Beverages", sector: "Beverages", city: "Delhi NCR" },
-      { name: "Gusto Gourmet Sauces", sector: "Condiments", city: "Ahmedabad" },
-      { name: "CleanMax Care Labs", sector: "Homecare", city: "Surat" },
-      { name: "Apex Laminations", sector: "Converter", city: "Greater Noida" },
-      { name: "KisanAgro Solutions", sector: "Agri-Inputs", city: "Rajkot" }
-    ],
-    reviews: [
-      {
-        id: "rev-1",
-        quote: "Moving to BSA's Flip-Top Spouts ended loose cap complaints on our beverage line. Across 250,000 pouches, their thermal weld held cleanly with zero leaks.",
-        author: "Rajesh Varma",
-        role: "Packaging Operations",
-        company: "PurePulse Beverages",
-        location: "Delhi NCR",
-        serviceUsed: "Flip-Top Spouts & Sealing",
-        rating: 5
       },
       {
-        id: "rev-2",
-        quote: "BSA sent 4 trained technicians straight to our Sanand plant in Gujarat, completing 180,000 spouts in 10 days with zero two-way freight cost.",
-        author: "Manish Patel",
-        role: "Supply Chain Director",
-        company: "Gusto Gourmet Sauces",
-        location: "Ahmedabad, Gujarat",
-        serviceUsed: "On-Site Job Work",
-        rating: 5
+        id: "gal-screw-cap-boat",
+        category: "Spouts & Closures",
+        title: "Standard Screw-Cap & Weld Boat",
+        placement: "Assembled + Tamper Ring",
+        desc: "Centered view of virgin food-grade ribbed screw cap on translucent multi-ribbed weld boat.",
+        src: "/assets/products/cap-screw-centered.jpg"
       },
       {
-        id: "rev-3",
-        quote: "As a digital converter, we need fast turnarounds. BSA handles our Greater Noida spout fixing and turns around 30,000 pouches in 48 hours reliably.",
-        author: "Amitabh Singhal",
-        role: "Managing Director",
-        company: "Apex Laminations",
-        location: "Greater Noida (W)",
-        serviceUsed: "In-House Spout Fixing",
-        rating: 5
+        id: "gal-flip-top-studio",
+        category: "Spouts & Closures",
+        title: "Flip-Top Spout (Open Snap-Seal)",
+        placement: "Tethered Living-Hinge",
+        desc: "Centered view of attached snap lid and inner plug—eliminates lost loose caps.",
+        src: "/assets/products/cap-fliptop-studio-centered.jpg"
       },
       {
-        id: "rev-4",
-        quote: "Detergents expose weak seams fast. BSA's hot press + instant cold lock delivers a uniform weld that passed our 1.5m drop tests.",
-        author: "Dr. Sunita Rao",
-        role: "Quality Lead",
-        company: "CleanMax Care Labs",
-        location: "Surat, Gujarat",
-        serviceUsed: "Own-Mould Spouts (20mm)",
-        rating: 5
+        id: "gal-red-boat",
+        category: "Spouts & Closures",
+        title: "Red Nozzle & Gridded Weld Boat",
+        placement: "Custom Color • Unassembled",
+        desc: "Centered close-up showing the perforated canoe weld boat for uniform thermal fusion.",
+        src: "/assets/products/cap-red-boat-centered.jpg"
+      },
+      {
+        id: "gal-anti-choke",
+        category: "Spouts & Closures",
+        title: "Anti-Choke / Easy-Grip Flower Cap",
+        placement: "Child-Safe Safety Closure",
+        desc: "Wide winged flower cap ideal for kids' yogurts, purees, and easy wet-hand opening.",
+        src: "/assets/products/cap-antichoke-centered.jpg"
       }
     ]
   },
 
   reachAndTrust: {
-    badge: "Locations & Network",
+    badge: "Locate Us & Network",
     title: "Greater Noida HQ, Delhi NCR, Gujarat & Pan-India",
     subtitle: "Central unit at KHA-832, Khera Chauganpur, Greater Noida (West) plus deployable on-site teams nationwide.",
     hubs: [
       {
         region: "Greater Noida (West) HQ",
         state: "Khera Chauganpur, Gautam Buddha Nagar, U.P.",
-        role: "Sealing Unit & Own-Mould Spout Hub",
+        role: "Sealing Unit & Direct Spout Supply Hub",
         features: [
           "Automated hot & cold press sealing lines",
-          "Own-mould spout inventory (8.5mm – 28mm)",
+          "Direct spout supply inventory (8.5mm – 28mm)",
           "Hydrostatic leak & drop testing"
         ]
       },
@@ -527,12 +639,33 @@ export const siteData = {
       {
         region: "Pan-India Supply",
         state: "Maharashtra, Punjab, MP & South India",
-        role: "Bulk Spout Trading & Job Work",
+        role: "Bulk Spout Supply & Job Work",
         features: [
-          "Bulk dispatch of own-mould spouts",
+          "Bulk dispatch of spouts, valves & handles",
           "Scheduled nationwide crew deployment",
           "Formal GST & E-Way documentation"
         ]
+      }
+    ]
+  },
+
+  leadership: {
+    badge: "Leadership",
+    title: "Meet Our Leadership",
+    members: [
+      {
+        id: "leader-1",
+        name: "Director Name",
+        role: "Founder & Director",
+        photo: "/assets/director-placeholder.svg",
+        bio: "Driving precision pouch sealing, direct spout supply, and B2B client partnerships across India."
+      },
+      {
+        id: "leader-2",
+        name: "Director Name",
+        role: "Director — Operations",
+        photo: "/assets/director-placeholder.svg",
+        bio: "Leading production quality, Greater Noida operations, and Pan-India on-site job work execution."
       }
     ]
   },
@@ -542,15 +675,17 @@ export const siteData = {
     title: "Request a Bulk Quote or Sample Kit",
     subtitle: "Share your spout size, volume, or job work city. Our team responds within 2–4 hours.",
     services: [
-      "Own-Mould Spout Trading (Bulk Supply)",
+      "Direct Spout Supply (Bulk Trading)",
       "In-House Spout Fixing (Greater Noida Unit)",
       "Pan-India On-Site Factory Job Work",
+      "NRV Valves & Handles Supply / Fixing",
       "Complete Solution (Spout Supply + Fixing)"
     ],
     spoutPreferences: [
       "Standard Screw-Cap Spouts (Multiple mm sizes)",
       "Flip-Top Spouts (Anti-Loss / Chaayos-Style)",
       "Anti-Choke / Custom Color Spout",
+      "NRV Valves / Carry Handles",
       "Require Technical Recommendation"
     ],
     supplyFormats: [
@@ -570,11 +705,11 @@ export const siteData = {
   faq: {
     badge: "FAQs",
     title: "Quick Procurement Answers",
-    subtitle: "Key details on MOQ, own-mould spout supply, sealing process, and sample testing.",
+    subtitle: "Key details on MOQ, direct spout supply, NRV valves & handles, sealing, and sample testing.",
     items: [
       {
-        question: "Do you supply spouts directly from your own moulds?",
-        answer: "Yes. Alongside spout fixing, BSA Packaging trades bulk food-grade PP/PE spouts manufactured with our own proprietary moulds in multiple neck diameters and custom colors."
+        question: "Do you offer direct spout supply and NRV valves & handles?",
+        answer: "Yes. Alongside pouch spout fixing and job work, BSA Packaging offers direct bulk supply of food-grade PP/PE spouts (8.5mm to 28mm), Non-Return Valves (NRV), and pouch carry handles across India."
       },
       {
         question: "What is the Minimum Order Quantity (MOQ)?",
@@ -600,7 +735,7 @@ export const siteData = {
     { label: "Services", href: "#services" },
     { label: "Spouts", href: "#spout-catalog" },
     { label: "Samples", href: "#gallery" },
-    { label: "Map", href: "#reach" },
+    { label: "Locate Us", href: "#reach" },
     { label: "FAQ", href: "#faq" }
   ]
 };

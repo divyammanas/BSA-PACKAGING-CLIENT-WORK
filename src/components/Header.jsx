@@ -31,14 +31,14 @@ export default function Header() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
         isScrolled
-          ? 'bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm py-2.5'
-          : 'bg-white/75 dark:bg-[#0F172A]/75 border-b border-slate-200/80 dark:border-slate-800/80 py-3'
+          ? 'bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm py-2'
+          : 'bg-white/80 dark:bg-[#0F172A]/80 border-b border-slate-200/80 dark:border-slate-800/80 py-2.5'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-4">
 
-          {/* Official BSA Packaging Logo */}
+          {/* Official BSA Packaging Logo (Enlarged) */}
           <a
             href="#"
             onClick={(e) => {
@@ -48,11 +48,11 @@ export default function Header() {
             className="flex items-center shrink-0 focus:outline-none focus:ring-2 focus:ring-[#1870B0] rounded-lg"
             aria-label="BSA Packaging Home"
           >
-            <div className="dark:bg-white dark:px-2.5 dark:py-1 dark:rounded-md transition-colors">
+            <div className="dark:bg-white dark:px-3 dark:py-1.5 dark:rounded-lg transition-colors">
               <img
                 src="/assets/bsa-logo.png"
                 alt="BSA Packaging"
-                className="h-10 sm:h-11 w-auto object-contain"
+                className="h-14 sm:h-16 md:h-[68px] w-auto object-contain"
               />
             </div>
           </a>

@@ -7,25 +7,26 @@ export default function InteractiveBackground() {
   const canvasRef = useRef(null);
   const mouseRef = useRef({ x: -9999, y: -9999, active: false });
 
-  // Smooth spring-tracked cursor coordinates for the spotlight gradient
+  // Smooth spring-tracked cursor coordinates for the spotlight aura
   const cursorX = useMotionValue(-500);
   const cursorY = useMotionValue(-500);
-  const smoothX = useSpring(cursorX, { stiffness: 120, damping: 24, mass: 0.5 });
-  const smoothY = useSpring(cursorY, { stiffness: 120, damping: 24, mass: 0.5 });
+  const smoothX = useSpring(cursorX, { stiffness: 110, damping: 24, mass: 0.5 });
+  const smoothY = useSpring(cursorY, { stiffness: 110, damping: 24, mass: 0.5 });
 
-  // Secondary counter-drift coordinates
+  // Secondary counter-drift coordinates for layered ambient depth
   const orbX = useMotionValue(300);
   const orbY = useMotionValue(300);
-  const smoothOrbX = useSpring(orbX, { stiffness: 45, damping: 20 });
-  const smoothOrbY = useSpring(orbY, { stiffness: 45, damping: 20 });
+  const smoothOrbX = useSpring(orbX, { stiffness: 40, damping: 22 });
+  const smoothOrbY = useSpring(orbY, { stiffness: 40, damping: 22 });
 
-  const spotlightBg = useMotionTemplate`radial-gradient(520px circle at ${smoothX}px ${smoothY}px, ${
-    isDark ? 'rgba(56, 189, 248, 0.18)' : 'rgba(24, 112, 176, 0.16)'
-  }, transparent 75%)`;
+  // Light-shade sky/cerulean spotlight & coastal-teal counter-aura
+  const spotlightBg = useMotionTemplate`radial-gradient(560px circle at ${smoothX}px ${smoothY}px, ${
+    isDark ? 'rgba(56, 189, 248, 0.16)' : 'rgba(14, 165, 233, 0.18)'
+  }, transparent 74%)`;
 
-  const secondaryBg = useMotionTemplate`radial-gradient(640px circle at ${smoothOrbX}px ${smoothOrbY}px, ${
-    isDark ? 'rgba(24, 112, 176, 0.14)' : 'rgba(24, 40, 80, 0.08)'
-  }, transparent 75%)`;
+  const secondaryBg = useMotionTemplate`radial-gradient(680px circle at ${smoothOrbX}px ${smoothOrbY}px, ${
+    isDark ? 'rgba(20, 184, 166, 0.12)' : 'rgba(13, 148, 136, 0.11)'
+  }, transparent 74%)`;
 
   useEffect(() => {
     const handleMouseMove = (e) => {
@@ -49,7 +50,6 @@ export default function InteractiveBackground() {
     };
   }, [cursorX, cursorY, orbX, orbY]);
 
-  // Interactive cursor-reactive particle network canvas
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -64,28 +64,29 @@ export default function InteractiveBackground() {
     };
     window.addEventListener('resize', handleResize);
 
+    // Pearl Ice-Blue light-theme dot palette matching logo + coastal teal accents
     const lightPalette = [
-      'rgba(24, 112, 176, 0.72)', // Brand Corporate Blue (#1870B0)
-      'rgba(24, 40, 80, 0.66)',   // Brand Deep Navy (#182850)
-      'rgba(2, 132, 199, 0.68)',  // Sky Blue (#0284C7)
-      'rgba(5, 150, 105, 0.62)',  // Emerald Accent (#059669)
-      'rgba(71, 85, 105, 0.56)'   // Neutral Slate (#475569)
+      'rgba(24, 112, 176, 0.72)', // Royal Blue (#1870B0)
+      'rgba(2, 132, 199, 0.70)',  // Sky Cerulean (#0284C7)
+      'rgba(13, 148, 136, 0.65)', // Coastal Teal (#0D9488)
+      'rgba(24, 40, 80, 0.58)',   // Deep Navy (#182850)
+      'rgba(79, 110, 168, 0.62)'  // Soft Periwinkle (#4F6EA8)
     ];
 
     const darkPalette = [
-      'rgba(255, 255, 255, 0.90)',
-      'rgba(255, 255, 255, 0.85)',
+      'rgba(255, 255, 255, 0.88)',
       'rgba(186, 230, 253, 0.82)',
-      'rgba(226, 232, 240, 0.82)'
+      'rgba(153, 246, 228, 0.78)',
+      'rgba(226, 232, 240, 0.80)'
     ];
 
-    const count = Math.min(55, Math.max(26, Math.floor((width * height) / 26000)));
+    const count = Math.min(60, Math.max(28, Math.floor((width * height) / 24000)));
     const nodes = Array.from({ length: count }, (_, idx) => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.55,
-      vy: (Math.random() - 0.5) * 0.55,
-      r: Math.random() * 2.1 + 1.7,
+      vx: (Math.random() - 0.5) * 0.5,
+      vy: (Math.random() - 0.5) * 0.5,
+      r: Math.random() * 2.2 + 1.8,
       colorIdx: idx
     }));
 
@@ -94,36 +95,38 @@ export default function InteractiveBackground() {
       const { x: mx, y: my, active } = mouseRef.current;
 
       const palette = isDark ? darkPalette : lightPalette;
-      const lineBase = isDark ? [255, 255, 255] : [24, 112, 176];
-      const cursorLineBase = isDark ? [255, 255, 255] : [24, 40, 80];
+      const lineBase = isDark ? [186, 230, 253] : [2, 132, 199];
+      const cursorLineBase = isDark ? [153, 246, 228] : [13, 148, 136];
 
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
 
-        // Gentle drift
         n.x += n.vx;
         n.y += n.vy;
 
-        // Bounce at viewport edges
         if (n.x < 0 || n.x > width) n.vx *= -1;
         if (n.y < 0 || n.y > height) n.vy *= -1;
 
-        // Cursor repulsion / swirl interaction
         if (active) {
           const dx = n.x - mx;
           const dy = n.y - my;
           const dist = Math.hypot(dx, dy);
-          const radius = 170;
+          const radius = 175;
           if (dist < radius && dist > 1) {
             const force = (radius - dist) / radius;
-            n.x += (dx / dist) * force * 2.2;
-            n.y += (dy / dist) * force * 2.2;
+            n.x += (dx / dist) * force * 2.0;
+            n.y += (dy / dist) * force * 2.0;
           }
         }
 
-        // Draw themed high-contrast node
+        // Draw dot with soft translucent halo for light-shade depth
         ctx.beginPath();
-        ctx.arc(n.x, n.y, n.r + 0.5, 0, Math.PI * 2);
+        ctx.arc(n.x, n.y, n.r + 1.8, 0, Math.PI * 2);
+        ctx.fillStyle = isDark ? 'rgba(56, 189, 248, 0.08)' : 'rgba(2, 132, 199, 0.09)';
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
         ctx.fillStyle = palette[n.colorIdx % palette.length];
         ctx.fill();
 
@@ -131,8 +134,8 @@ export default function InteractiveBackground() {
         for (let j = i + 1; j < nodes.length; j++) {
           const m = nodes[j];
           const dist = Math.hypot(n.x - m.x, n.y - m.y);
-          if (dist < 135) {
-            const alpha = (1 - dist / 135) * (isDark ? 0.22 : 0.16);
+          if (dist < 138) {
+            const alpha = (1 - dist / 138) * (isDark ? 0.22 : 0.16);
             ctx.beginPath();
             ctx.moveTo(n.x, n.y);
             ctx.lineTo(m.x, m.y);
@@ -142,16 +145,16 @@ export default function InteractiveBackground() {
           }
         }
 
-        // Connect nodes directly to cursor when nearby
+        // Connect directly to cursor when nearby
         if (active) {
           const cDist = Math.hypot(n.x - mx, n.y - my);
-          if (cDist < 190) {
-            const alpha = (1 - cDist / 190) * (isDark ? 0.42 : 0.28);
+          if (cDist < 195) {
+            const alpha = (1 - cDist / 195) * (isDark ? 0.42 : 0.30);
             ctx.beginPath();
             ctx.moveTo(n.x, n.y);
             ctx.lineTo(mx, my);
             ctx.strokeStyle = `rgba(${cursorLineBase[0]}, ${cursorLineBase[1]}, ${cursorLineBase[2]}, ${alpha})`;
-            ctx.lineWidth = 1.1;
+            ctx.lineWidth = 1.2;
             ctx.stroke();
           }
         }
@@ -170,17 +173,18 @@ export default function InteractiveBackground() {
 
   return (
     <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
-      {/* Cursor-reactive primary spotlight */}
-      <motion.div
-        className="absolute inset-0 transition-opacity duration-300"
-        style={{ background: spotlightBg }}
-      />
-      {/* Counter-moving ambient gradient aura */}
-      <motion.div
-        className="absolute inset-0 transition-opacity duration-300"
-        style={{ background: secondaryBg }}
-      />
-      {/* Interactive particle mesh canvas */}
+      {/* Subtle Light-Shade Ambient Base Wash */}
+      {!isDark && (
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(135deg, rgba(242, 247, 252, 0.96) 0%, rgba(232, 243, 251, 0.92) 50%, rgba(236, 249, 248, 0.95) 100%)'
+          }}
+        />
+      )}
+      <motion.div className="absolute inset-0" style={{ background: spotlightBg }} />
+      <motion.div className="absolute inset-0" style={{ background: secondaryBg }} />
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
     </div>
   );

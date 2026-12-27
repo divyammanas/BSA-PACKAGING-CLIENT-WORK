@@ -11,12 +11,12 @@ export default function FAQSection() {
     setOpenIndex((prev) => (prev === idx ? -1 : idx));
   };
 
-  const whatsappUrl = `https://wa.me/${siteData.company.contact.whatsappNumber}?text=${encodeURIComponent('Hello BSA Packaging team, I have a question regarding own-mould spout trading, spout fixing, or job work services.')}`;
+  const whatsappUrl = `https://wa.me/${siteData.company.contact.whatsappNumber}?text=${encodeURIComponent('Hello BSA Packaging team, I have a question regarding direct spout supply, spout fixing, NRV valves & handles, or job work services.')}`;
 
   return (
     <section
       id="faq"
-      className="py-16 md:py-24 bg-[#F8FAFC]/75 dark:bg-[#11192E]/75 border-b border-slate-200 dark:border-slate-800 transition-colors duration-200 overflow-hidden"
+      className="py-16 md:py-24 bg-[#EAF3FA]/75 dark:bg-[#11192E]/75 border-b border-slate-200 dark:border-slate-800 transition-colors duration-200 overflow-hidden"
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 

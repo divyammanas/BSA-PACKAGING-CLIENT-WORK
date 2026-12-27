@@ -20,7 +20,7 @@ export default function SpoutCatalog({ onSelectSpout }) {
   return (
     <section
       id="spout-catalog"
-      className="py-16 md:py-24 bg-[#F8FAFC]/75 dark:bg-[#11192E]/75 border-b border-slate-200 dark:border-slate-800 transition-colors duration-200 overflow-hidden"
+      className="py-16 md:py-24 bg-[#EAF3FA]/75 dark:bg-[#11192E]/75 border-b border-slate-200 dark:border-slate-800 transition-colors duration-200 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -50,7 +50,7 @@ export default function SpoutCatalog({ onSelectSpout }) {
               Spout Product Range
             </h3>
             <span className="text-xs text-slate-500 dark:text-slate-400">
-              Own-Mould &amp; Custom Colors (8.5mm – 28mm)
+              Direct Supply &amp; Custom Colors (8.5mm – 28mm)
             </span>
           </div>
 
@@ -70,14 +70,14 @@ export default function SpoutCatalog({ onSelectSpout }) {
                 }`}
               >
                 <div>
-                  <div className="relative aspect-[4/3] w-full bg-slate-100 dark:bg-slate-800 overflow-hidden border-b border-slate-200 dark:border-slate-800">
+                  <div className="relative aspect-[4/3] w-full bg-[#EDF4FA] dark:bg-slate-800 overflow-hidden border-b border-[#D5E3F0] dark:border-slate-800 flex items-center justify-center">
                     <motion.img
                       whileHover={{ scale: 1.04 }}
                       transition={{ duration: 0.35 }}
                       src={type.image}
                       alt={type.imageAlt}
                       loading="lazy"
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover object-center"
                     />
                     <span className="absolute top-3.5 left-3.5 px-2.5 py-1 rounded bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-[#182850] dark:text-slate-200 shadow-sm">
                       {type.highlight}
@@ -161,12 +161,12 @@ export default function SpoutCatalog({ onSelectSpout }) {
                 whileHover={{ y: -3 }}
                 className="p-4 sm:p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-start sm:items-center gap-4 shadow-sm"
               >
-                <div className="w-full sm:w-28 aspect-[4/3] sm:aspect-square rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shrink-0">
+                <div className="w-full sm:w-32 aspect-[4/3] sm:aspect-square rounded-lg overflow-hidden bg-[#EDF4FA] dark:bg-slate-800 border border-[#D5E3F0] dark:border-slate-700 shrink-0 flex items-center justify-center">
                   <img
                     src={spec.image}
                     alt={spec.imageAlt}
                     loading="lazy"
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover object-center"
                   />
                 </div>
                 <div>
@@ -253,12 +253,12 @@ export default function SpoutCatalog({ onSelectSpout }) {
                         {cfg.subtext}
                       </p>
 
-                      <div className="my-4 aspect-[16/10] w-full rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800">
+                      <div className="my-4 aspect-[4/3] w-full rounded-lg overflow-hidden bg-[#EDF4FA] dark:bg-slate-800 border border-[#D5E3F0] dark:border-slate-800 flex items-center justify-center">
                         <img
                           src={cfg.image}
                           alt={cfg.imageAlt}
                           loading="lazy"
-                          className="w-full h-full object-cover"
+                          className="w-full h-full object-cover object-center"
                         />
                       </div>
 

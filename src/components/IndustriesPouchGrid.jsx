@@ -65,14 +65,14 @@ export default function IndustriesPouchGrid() {
                 className="rounded-xl bg-slate-50/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col justify-between shadow-sm"
               >
                 <div>
-                  <div className="aspect-[4/3] w-full bg-slate-100 dark:bg-slate-800 overflow-hidden border-b border-slate-200 dark:border-slate-800">
+                  <div className="aspect-[4/4] w-full bg-[#EDF4FA] dark:bg-slate-800/80 overflow-hidden border-b border-[#D5E3F0] dark:border-slate-800 flex items-center justify-center p-1.5">
                     <motion.img
                       whileHover={{ scale: 1.04 }}
                       transition={{ duration: 0.35 }}
                       src={pouch.image}
                       alt={pouch.imageAlt}
                       loading="lazy"
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-contain object-center"
                     />
                   </div>
                   <div className="p-4 sm:p-5">
