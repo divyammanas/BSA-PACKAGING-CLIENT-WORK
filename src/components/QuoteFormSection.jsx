@@ -155,10 +155,10 @@ ${formData.message || 'No additional notes'}`;
     'w-full px-3.5 py-2.5 rounded-lg text-base sm:text-sm bg-white dark:bg-slate-800 border text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1870B0]/30 focus:border-[#1870B0] transition-colors';
 
   return (
-    <section id="quote" className="py-16 md:py-24 bg-white/75 dark:bg-[#0F172A]/75 transition-colors duration-200">
+    <section id="quote" className="py-16 md:py-24 section-light-primary transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* Section Header */}
+        {/* Vibrant Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -166,10 +166,10 @@ ${formData.message || 'No additional notes'}`;
           transition={{ duration: 0.45 }}
           className="max-w-2xl mx-auto text-center mb-12"
         >
-          <span className="text-xs uppercase tracking-wider font-semibold text-[#1870B0] dark:text-sky-400 block mb-2">
+          <span className="section-pill-warm mb-3">
             {formConfig.badge}
           </span>
-          <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#182850] dark:text-white tracking-tight">
+          <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#0F2758] dark:text-white tracking-tight">
             {formConfig.title}
           </h2>
           <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300">
@@ -182,8 +182,9 @@ ${formData.message || 'No additional notes'}`;
 
           {/* Left Column: Direct Factory Contact Card */}
           <div className="lg:col-span-5 flex flex-col gap-5">
-            <div className="p-6 sm:p-8 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-              <div className="text-xs uppercase tracking-wider font-semibold text-[#1870B0] dark:text-sky-400 mb-2">
+            <div className="relative overflow-hidden p-6 sm:p-8 rounded-2xl bg-gradient-to-b from-sky-50/70 via-white to-white dark:from-navy-900 dark:to-navy-900 border border-sky-200 dark:border-sky-500/30 shadow-md shadow-sky-900/5">
+              <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#2563EB] via-[#06B6D4] to-[#10B981]" />
+              <div className="text-xs uppercase tracking-wider font-bold text-[#0284C7] dark:text-sky-400 mb-2">
                 Direct Factory Desk
               </div>
 
@@ -277,7 +278,7 @@ ${formData.message || 'No additional notes'}`;
                   href={`https://wa.me/${siteData.company.contact.whatsappNumber}?text=${encodeURIComponent(siteData.company.contact.whatsappDefaultText)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors"
+                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-bold bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white shadow-md shadow-emerald-500/25 transition-all"
                 >
                   <MessageSquare className="w-4 h-4" />
                   <span>Chat Directly on WhatsApp</span>
@@ -301,7 +302,8 @@ ${formData.message || 'No additional notes'}`;
 
           {/* Right Column: Structured B2B Quote Form */}
           <div className="lg:col-span-7">
-            <div className="p-6 sm:p-8 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div className="relative overflow-hidden p-6 sm:p-8 rounded-2xl bg-white dark:bg-navy-900 border border-orange-200/80 dark:border-orange-500/25 shadow-lg shadow-sky-900/5">
+              <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#F97316] via-[#F59E0B] to-[#06B6D4]" />
 
               {!isSubmitted ? (
                 <form onSubmit={handleSubmit} className="space-y-4" noValidate>
@@ -578,7 +580,7 @@ ${formData.message || 'No additional notes'}`;
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="btn-primary flex-1 py-3 px-5 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 disabled:opacity-60"
+                      className="btn-vibrant flex-1 py-3.5 px-5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-60"
                     >
                       <Send className="w-4 h-4" />
                       <span>{isSubmitting ? 'Submitting...' : 'Submit Quote Request'}</span>

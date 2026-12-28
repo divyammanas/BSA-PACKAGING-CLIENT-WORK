@@ -24,11 +24,11 @@ export default function IndustriesPouchGrid() {
   return (
     <section
       id="industries"
-      className="py-16 md:py-24 bg-white/75 dark:bg-[#0F172A]/75 border-b border-slate-200 dark:border-slate-800 transition-colors duration-200 overflow-hidden"
+      className="py-16 md:py-24 section-light-primary border-b border-sky-200/80 dark:border-sky-500/20 transition-colors duration-200 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* Concise Header */}
+        {/* Vibrant Header */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -36,10 +36,10 @@ export default function IndustriesPouchGrid() {
           transition={{ duration: 0.45 }}
           className="max-w-2xl mx-auto text-center mb-12"
         >
-          <span className="text-xs uppercase tracking-wider font-semibold text-[#1870B0] dark:text-sky-400 block mb-2">
+          <span className="section-pill mb-3">
             {industries.badge}
           </span>
-          <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#182850] dark:text-white tracking-tight">
+          <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#0F2758] dark:text-white tracking-tight">
             {industries.title}
           </h2>
           <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300">
@@ -105,6 +105,17 @@ export default function IndustriesPouchGrid() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {industries.categories.map((cat, idx) => {
               const IconComponent = iconMap[cat.icon] || PackageCheck;
+              const chipGradients = [
+                'from-orange-500 to-amber-500',
+                'from-blue-600 to-cyan-500',
+                'from-rose-500 to-orange-500',
+                'from-emerald-500 to-teal-500',
+                'from-sky-500 to-indigo-500',
+                'from-violet-500 to-fuchsia-500',
+                'from-teal-500 to-cyan-500',
+                'from-amber-500 to-yellow-500',
+                'from-green-500 to-emerald-500'
+              ];
               return (
                 <motion.div
                   key={idx}
@@ -112,10 +123,10 @@ export default function IndustriesPouchGrid() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.35, delay: idx * 0.04 }}
-                  whileHover={{ y: -2 }}
-                  className="p-4 sm:p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-3.5 hover:border-[#1870B0]/50 dark:hover:border-slate-700 transition-colors"
+                  whileHover={{ y: -3 }}
+                  className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-navy-900 border border-sky-100 dark:border-navy-700 shadow-sm hover:shadow-md flex items-center gap-3.5 hover:border-sky-300 dark:hover:border-sky-500/40 transition-all"
                 >
-                  <div className="w-10 h-10 rounded-lg bg-[#EBF4FA] dark:bg-slate-800 text-[#1870B0] dark:text-sky-400 flex items-center justify-center shrink-0">
+                  <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${chipGradients[idx % chipGradients.length]} text-white flex items-center justify-center shrink-0 shadow-sm`}>
                     <IconComponent className="w-5 h-5" />
                   </div>
                   <div>
@@ -132,25 +143,25 @@ export default function IndustriesPouchGrid() {
           </div>
         </div>
 
-        {/* Concise Pilot Trial Banner */}
+        {/* Vibrant Pilot Trial Banner */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.45 }}
-          className="mt-10 p-6 sm:p-7 rounded-xl bg-[#182850] text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
+          className="mt-10 p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-[#0F2758] via-[#2563EB] to-[#06B6D4] text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-xl shadow-sky-900/15"
         >
           <div className="space-y-1">
-            <span className="text-xs uppercase tracking-wider text-sky-300 block">
+            <span className="inline-block px-3 py-0.5 rounded-full bg-white/15 text-amber-300 text-xs font-bold uppercase tracking-wider">
               Free Pilot Trial
             </span>
-            <h4 className="font-display text-lg font-bold text-white">
+            <h4 className="font-display text-lg sm:text-xl font-extrabold text-white">
               Send 10–20 Empty Pouches for Free Sample Welding
             </h4>
           </div>
           <a
             href="#quote"
-            className="btn-primary shrink-0 px-5 py-3 rounded-lg font-semibold text-xs sm:text-sm inline-flex items-center gap-2"
+            className="btn-vibrant shrink-0 px-6 py-3 rounded-xl font-bold text-xs sm:text-sm inline-flex items-center gap-2"
           >
             <span>Request Sample Weld</span>
             <ArrowRight className="w-4 h-4" />

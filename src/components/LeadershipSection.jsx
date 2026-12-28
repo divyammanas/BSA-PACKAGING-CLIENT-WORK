@@ -8,11 +8,11 @@ export default function LeadershipSection() {
   return (
     <section
       id="leadership"
-      className="bg-[#0E1630] text-white pt-16 pb-14 border-t border-white/10"
+      className="bg-gradient-to-b from-[#0E2152] to-[#0A1638] text-white pt-16 pb-14 border-t border-sky-400/20"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* Heading Matching Reference */}
+        {/* Vibrant Heading */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -20,11 +20,11 @@ export default function LeadershipSection() {
           transition={{ duration: 0.45 }}
           className="text-center mb-12"
         >
-          <h2 className="font-display text-2xl sm:text-4xl font-bold tracking-tight uppercase">
+          <h2 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight uppercase">
             <span className="text-white">Meet Our </span>
-            <span className="text-[#38BDF8]">Leadership</span>
+            <span className="text-gradient-warm">Leadership</span>
           </h2>
-          <div className="w-16 h-1 bg-[#1870B0] mx-auto mt-3 rounded-full" />
+          <div className="w-20 h-1 bg-gradient-to-r from-[#2563EB] via-[#06B6D4] to-[#F97316] mx-auto mt-3 rounded-full" />
         </motion.div>
 
         {/* 2 Director Cards */}

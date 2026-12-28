@@ -74,27 +74,27 @@ export default function PanIndiaNetworkMap() {
   const [activeHub, setActiveHub] = useState(null);
 
   return (
-    <div className="mb-10 rounded-2xl bg-gradient-to-br from-[#0F274A] via-[#13315C] to-[#0D213F] border border-[#1E4A7D]/60 overflow-hidden shadow-xl relative">
+    <div className="mb-10 rounded-2xl bg-gradient-to-br from-[#0F2B6B] via-[#123A82] to-[#0C4A6E] border border-sky-400/40 overflow-hidden shadow-2xl shadow-sky-900/20 relative">
       {/* Subtle Background Dot Matrix */}
       <div
-        className="absolute inset-0 opacity-20 pointer-events-none"
+        className="absolute inset-0 opacity-25 pointer-events-none"
         style={{
           backgroundImage: 'radial-gradient(#7DD3FC 1px, transparent 1px)',
           backgroundSize: '24px 24px'
         }}
       />
 
-      {/* Soft Ambient Glows */}
-      <div className="absolute -top-24 left-1/3 w-[480px] h-[240px] bg-sky-400/15 blur-[110px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-[360px] h-[200px] bg-teal-400/10 blur-[100px] rounded-full pointer-events-none" />
+      {/* Vibrant Ambient Glows */}
+      <div className="absolute -top-24 left-1/4 w-[480px] h-[240px] bg-cyan-400/25 blur-[110px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 w-[380px] h-[220px] bg-orange-400/20 blur-[100px] rounded-full pointer-events-none" />
 
       {/* Header */}
       <div className="relative z-10 text-center pt-7 sm:pt-9 px-4">
-        <span className="text-xs uppercase tracking-[0.18em] text-sky-300 font-semibold block mb-1.5">
+        <span className="inline-block px-3 py-1 rounded-full bg-white/10 border border-sky-300/30 text-xs uppercase tracking-[0.16em] text-amber-300 font-bold mb-2">
           All-India Delivery &amp; Job Work Network
         </span>
-        <h3 className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
-          BSA Packaging <span className="text-sky-300">All Over India</span>
+        <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          BSA Packaging <span className="text-gradient-warm">All Over India</span>
         </h3>
         <p className="mt-1.5 text-xs sm:text-sm text-slate-300 max-w-2xl mx-auto">
           Supplying spouts, NRV valves, handles &amp; on-site job work across 30+ industrial hubs nationwide — tap or hover any pin.

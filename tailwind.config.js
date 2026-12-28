@@ -9,18 +9,23 @@ export default {
     extend: {
       colors: {
         brand: {
-          blue: '#1870B0',      // Primary Corporate Blue from BSA Logo
-          blueHover: '#135B91', // Darker hover Blue
-          blueLight: '#EBF4FA', // Subtle Blue tint for tags/accents
-          navy: '#182850',      // Primary Deep Navy from BSA Logo
-          navyDark: '#0F1B38',  // Deeper Navy for dark mode surfaces
+          blue: '#0284C7',      // Vivid Cerulean / Sky Blue from BSA Logo
+          blueHover: '#0369A1', // Rich Cobalt hover
+          cobalt: '#2563EB',    // Electric Cobalt Blue
+          cyan: '#06B6D4',      // Energetic Cyan
+          amber: '#F59E0B',     // Vibrant Amber
+          orange: '#F97316',    // Energetic Sunset Orange
+          teal: '#0D9488',      // Fresh Teal
+          blueLight: '#E0F2FE', // Luminous Sky tint
+          navy: '#132758',      // Rich Sapphire Navy
+          navyDark: '#0B1633',  // Deep Royal Sapphire for dark surfaces
         },
         navy: {
-          950: '#0F172A',       // Sober Slate-Navy (Dark mode page bg)
-          900: '#162036',       // Elevated card dark bg
-          850: '#1E293B',       // Subtle surface dark
-          800: '#27354F',
-          700: '#334155',
+          950: '#09132B',       // Vibrant Midnight Sapphire
+          900: '#102046',       // Elevated card sapphire bg
+          850: '#162C5E',       // Surface sapphire
+          800: '#1E3A73',
+          700: '#2A4B8D',
         },
       },
       fontFamily: {

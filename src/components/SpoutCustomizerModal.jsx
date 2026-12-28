@@ -114,16 +114,16 @@ export default function SpoutCustomizerModal({ isOpen, onClose, onApply, initial
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="px-5 sm:px-6 py-4 bg-[#EAF3FA] dark:bg-slate-800/90 border-b border-[#D5E3F0] dark:border-slate-700 flex items-center justify-between gap-3 shrink-0">
+            <div className="relative px-5 sm:px-6 py-4 bg-gradient-to-r from-[#0F2758] via-[#2563EB] to-[#06B6D4] text-white flex items-center justify-between gap-3 shrink-0">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-[#1870B0] text-white flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-lg bg-white/20 text-white flex items-center justify-center shrink-0">
                   <SlidersHorizontal className="w-4 h-4" />
                 </div>
                 <div>
-                  <h2 className="font-display text-base sm:text-lg font-bold text-[#182850] dark:text-white leading-tight">
+                  <h2 className="font-display text-base sm:text-lg font-extrabold text-white leading-tight">
                     {cfg.title}
                   </h2>
-                  <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
+                  <p className="text-xs text-sky-100 mt-0.5">
                     {cfg.subtitle}
                   </p>
                 </div>
@@ -131,7 +131,7 @@ export default function SpoutCustomizerModal({ isOpen, onClose, onApply, initial
               <button
                 type="button"
                 onClick={onClose}
-                className="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-white/70 dark:hover:bg-slate-700 transition-colors"
+                className="p-2 rounded-lg text-white/80 hover:text-white hover:bg-white/15 transition-colors"
                 aria-label="Close customizer"
               >
                 <X className="w-5 h-5" />
@@ -405,7 +405,7 @@ export default function SpoutCustomizerModal({ isOpen, onClose, onApply, initial
                 <button
                   type="button"
                   onClick={handleLoadIntoQuote}
-                  className="btn-primary w-full py-3.5 px-5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 shadow-sm"
+                  className="btn-vibrant w-full py-3.5 px-5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-md"
                 >
                   <span>Load into Quotation Form</span>
                   <ArrowRight className="w-4 h-4" />

@@ -37,7 +37,7 @@ export default function App() {
 
   return (
     <ThemeProvider>
-      <div className="min-h-screen bg-[#F2F7FC] dark:bg-[#0F172A] text-slate-700 dark:text-slate-200 flex flex-col transition-colors duration-200 relative">
+      <div className="min-h-screen bg-transparent text-slate-800 dark:text-slate-100 flex flex-col transition-colors duration-300 relative">
         <InteractiveBackground />
         <Header onSelectService={handleSelectService} />
 

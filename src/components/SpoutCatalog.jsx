@@ -20,11 +20,11 @@ export default function SpoutCatalog({ onSelectSpout }) {
   return (
     <section
       id="spout-catalog"
-      className="py-16 md:py-24 bg-[#EAF3FA]/75 dark:bg-[#11192E]/75 border-b border-slate-200 dark:border-slate-800 transition-colors duration-200 overflow-hidden"
+      className="py-16 md:py-24 section-light-tinted border-b border-sky-200/80 dark:border-sky-500/20 transition-colors duration-200 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* Concise Header */}
+        {/* Vibrant Header */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -32,10 +32,10 @@ export default function SpoutCatalog({ onSelectSpout }) {
           transition={{ duration: 0.45 }}
           className="max-w-2xl mx-auto text-center mb-12"
         >
-          <span className="text-xs uppercase tracking-wider font-semibold text-[#1870B0] dark:text-sky-400 block mb-2">
+          <span className="section-pill-warm mb-3">
             {catalog.badge}
           </span>
-          <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#182850] dark:text-white tracking-tight">
+          <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#0F2758] dark:text-white tracking-tight">
             {catalog.title}
           </h2>
           <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300">
@@ -63,14 +63,15 @@ export default function SpoutCatalog({ onSelectSpout }) {
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.45, delay: idx * 0.1 }}
                 whileHover={{ y: -4 }}
-                className={`rounded-xl bg-white dark:bg-slate-900 border overflow-hidden flex flex-col justify-between shadow-sm transition-shadow hover:shadow-md ${
+                className={`rounded-2xl bg-white dark:bg-navy-900 border overflow-hidden flex flex-col justify-between shadow-md shadow-sky-900/5 transition-all hover:shadow-xl ${
                   idx === 1
-                    ? 'border-[#1870B0]/40 dark:border-sky-500/40'
-                    : 'border-slate-200 dark:border-slate-800'
+                    ? 'border-orange-300 dark:border-orange-500/40'
+                    : 'border-sky-200 dark:border-sky-500/30'
                 }`}
               >
                 <div>
-                  <div className="relative aspect-[4/3] w-full bg-[#EDF4FA] dark:bg-slate-800 overflow-hidden border-b border-[#D5E3F0] dark:border-slate-800 flex items-center justify-center">
+                  <div className={`h-1.5 w-full bg-gradient-to-r ${idx === 1 ? 'from-[#F97316] to-[#F59E0B]' : 'from-[#2563EB] to-[#06B6D4]'}`} />
+                  <div className="relative aspect-[4/3] w-full bg-[#EDF4FA] dark:bg-navy-850 overflow-hidden border-b border-sky-100 dark:border-navy-700 flex items-center justify-center">
                     <motion.img
                       whileHover={{ scale: 1.04 }}
                       transition={{ duration: 0.35 }}
@@ -79,7 +80,7 @@ export default function SpoutCatalog({ onSelectSpout }) {
                       loading="lazy"
                       className="w-full h-full object-cover object-center"
                     />
-                    <span className="absolute top-3.5 left-3.5 px-2.5 py-1 rounded bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-[#182850] dark:text-slate-200 shadow-sm">
+                    <span className={`absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-white text-[11px] font-bold shadow-md ${idx === 1 ? 'bg-gradient-to-r from-[#F97316] to-[#F59E0B]' : 'bg-gradient-to-r from-[#2563EB] to-[#06B6D4]'}`}>
                       {type.highlight}
                     </span>
                   </div>
@@ -135,10 +136,8 @@ export default function SpoutCatalog({ onSelectSpout }) {
                           : 'Flip-Top Spouts (Anti-Loss / Chaayos-Style)'
                       )
                     }
-                    className={`w-full py-3 px-4 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 transition-colors ${
-                      idx === 1
-                        ? 'btn-primary'
-                        : 'bg-[#182850] hover:bg-[#101C3A] dark:bg-slate-800 dark:hover:bg-slate-700 text-white'
+                    className={`w-full py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all ${
+                      idx === 1 ? 'btn-vibrant' : 'btn-primary'
                     }`}
                   >
                     <span>Request {idx === 0 ? 'Screw-Cap' : 'Flip-Top'} Samples</span>
@@ -297,7 +296,9 @@ export default function SpoutCatalog({ onSelectSpout }) {
                               : 'Unassembled Spouts (Loose Caps for Top Filling)'
                           )
                         }
-                        className="w-full py-2.5 rounded-lg text-xs sm:text-sm font-semibold bg-[#182850] hover:bg-[#101C3A] dark:bg-slate-800 dark:hover:bg-slate-700 text-white transition-colors"
+                        className={`w-full py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+                          cfg.id === 'assembled' ? 'btn-primary' : 'btn-vibrant'
+                        }`}
                       >
                         Select {cfg.name}
                       </button>

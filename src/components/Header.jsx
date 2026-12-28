@@ -31,10 +31,12 @@ export default function Header() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
         isScrolled
-          ? 'bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm py-2'
-          : 'bg-white/80 dark:bg-[#0F172A]/80 border-b border-slate-200/80 dark:border-slate-800/80 py-2.5'
+          ? 'bg-white/85 dark:bg-[#07122E]/90 backdrop-blur-xl border-b border-sky-300/60 dark:border-sky-500/25 shadow-md shadow-sky-900/10 py-2'
+          : 'bg-white/70 dark:bg-[#07122E]/75 backdrop-blur-lg border-b border-sky-200/60 dark:border-sky-500/15 py-2.5'
       }`}
     >
+      {/* Vibrant Top Brand Accent Strip */}
+      <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#2563EB] via-[#06B6D4] via-60% to-[#F97316]" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-4">
 
@@ -64,7 +66,7 @@ export default function Header() {
                 key={item.label}
                 href={item.href}
                 onClick={(e) => handleNavClick(e, item.href)}
-                className="px-3 py-2 rounded-md text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-[#182850] dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800/70 transition-colors"
+                className="px-3.5 py-2 rounded-full text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-[#0284C7] dark:hover:text-sky-300 hover:bg-sky-100/75 dark:hover:bg-sky-500/15 transition-colors"
               >
                 {item.label}
               </a>
@@ -76,7 +78,7 @@ export default function Header() {
             <button
               type="button"
               onClick={toggleTheme}
-              className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors"
+              className="p-2.5 rounded-full border border-sky-200 dark:border-sky-500/30 bg-sky-50 hover:bg-sky-100 dark:bg-navy-900 dark:hover:bg-navy-800 text-[#0284C7] dark:text-amber-300 transition-colors shadow-sm"
               aria-label={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
               title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
             >
@@ -88,7 +90,7 @@ export default function Header() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Chat with BSA Packaging on WhatsApp"
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium text-emerald-700 dark:text-emerald-400 bg-emerald-50/80 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition-colors"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 shadow-sm shadow-emerald-500/30 transition-all"
             >
               <MessageSquare className="w-4 h-4" />
               <span className="hidden xl:inline">WhatsApp</span>
@@ -97,7 +99,7 @@ export default function Header() {
             <a
               href="#quote"
               onClick={(e) => handleNavClick(e, '#quote')}
-              className="btn-primary inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold"
+              className="btn-vibrant inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold"
             >
               <span>Get Quote</span>
               <ArrowRight className="w-4 h-4" />
@@ -140,7 +142,7 @@ export default function Header() {
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white/75 dark:bg-[#0F172A]/75 border-b border-slate-200 dark:border-slate-800 px-4 pt-3 pb-6 shadow-lg">
+        <div className="lg:hidden bg-white/95 dark:bg-[#09132B]/95 backdrop-blur-lg border-b border-sky-200 dark:border-sky-500/20 px-4 pt-3 pb-6 shadow-xl">
           <div className="flex flex-col space-y-1">
             {siteData.navigation.map((item) => (
               <a

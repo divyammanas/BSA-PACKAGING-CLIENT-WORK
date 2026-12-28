@@ -10,7 +10,8 @@ export default function Footer() {
   const { socialLinks, contact, address, gstin } = siteData.company;
 
   return (
-    <footer className="bg-[#0B1228] text-slate-200 border-t border-white/10 pt-14 pb-10">
+    <footer className="relative bg-gradient-to-b from-[#0A1638] to-[#060E24] text-slate-200 border-t border-sky-400/20 pt-14 pb-10">
+      <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#2563EB] via-[#06B6D4] to-[#F97316]" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Top 4-Column Corporate Footer Layout */}
@@ -44,7 +45,7 @@ export default function Footer() {
                   aria-label={label}
                   target={href !== '#' ? '_blank' : undefined}
                   rel={href !== '#' ? 'noopener noreferrer' : undefined}
-                  className="w-9 h-9 rounded-full bg-[#1870B0] hover:bg-[#38BDF8] text-white hover:text-[#0B1228] flex items-center justify-center transition-colors"
+                  className="w-9 h-9 rounded-full bg-gradient-to-br from-[#2563EB] to-[#06B6D4] hover:from-[#F97316] hover:to-[#F59E0B] text-white flex items-center justify-center shadow-md transition-all"
                 >
                   <Icon className="w-4 h-4" />
                 </a>
@@ -157,7 +158,7 @@ export default function Footer() {
             href={`tel:${contact.phoneRaw}`}
             className="flex items-center gap-3.5 group"
           >
-            <div className="w-10 h-10 rounded-full bg-[#1870B0] text-white flex items-center justify-center shrink-0 group-hover:bg-[#38BDF8] group-hover:text-[#0B1228] transition-colors">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#2563EB] to-[#06B6D4] text-white flex items-center justify-center shrink-0 group-hover:from-[#F97316] group-hover:to-[#F59E0B] shadow-md transition-all">
               <Phone className="w-4 h-4" />
             </div>
             <div>
@@ -171,7 +172,7 @@ export default function Footer() {
             href={`mailto:${contact.salesEmail}`}
             className="flex items-center gap-3.5 group"
           >
-            <div className="w-10 h-10 rounded-full bg-[#1870B0] text-white flex items-center justify-center shrink-0 group-hover:bg-[#38BDF8] group-hover:text-[#0B1228] transition-colors">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#06B6D4] to-[#10B981] text-white flex items-center justify-center shrink-0 group-hover:from-[#F97316] group-hover:to-[#F59E0B] shadow-md transition-all">
               <Mail className="w-4 h-4" />
             </div>
             <div>
@@ -187,7 +188,7 @@ export default function Footer() {
             rel="noopener noreferrer"
             className="flex items-start gap-3.5 group"
           >
-            <div className="w-10 h-10 rounded-full bg-[#1870B0] text-white flex items-center justify-center shrink-0 group-hover:bg-[#38BDF8] group-hover:text-[#0B1228] transition-colors">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#F97316] to-[#F59E0B] text-white flex items-center justify-center shrink-0 group-hover:from-[#2563EB] group-hover:to-[#06B6D4] shadow-md transition-all">
               <MapPin className="w-4 h-4" />
             </div>
             <div>

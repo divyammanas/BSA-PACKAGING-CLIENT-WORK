@@ -11,11 +11,11 @@ export default function PanIndiaReach() {
   return (
     <section
       id="reach"
-      className="py-16 md:py-24 bg-white/75 dark:bg-[#0F172A]/75 border-b border-slate-200 dark:border-slate-800 transition-colors duration-200 overflow-hidden"
+      className="py-16 md:py-24 section-light-primary border-b border-sky-200/80 dark:border-sky-500/20 transition-colors duration-200 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* Concise Header */}
+        {/* Vibrant Header */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -23,10 +23,10 @@ export default function PanIndiaReach() {
           transition={{ duration: 0.45 }}
           className="max-w-2xl mx-auto text-center mb-12"
         >
-          <span className="text-xs uppercase tracking-wider font-semibold text-[#1870B0] dark:text-sky-400 block mb-2">
+          <span className="section-pill mb-3">
             {reach.badge}
           </span>
-          <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#182850] dark:text-white tracking-tight">
+          <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#0F2758] dark:text-white tracking-tight">
             {reach.title}
           </h2>
           <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300">
@@ -47,12 +47,23 @@ export default function PanIndiaReach() {
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.4, delay: idx * 0.08 }}
               whileHover={{ y: -3 }}
-              className={`p-5 sm:p-6 rounded-xl border flex flex-col justify-between ${
+              className={`relative overflow-hidden p-5 sm:p-6 rounded-2xl border flex flex-col justify-between shadow-sm hover:shadow-md transition-all ${
                 idx === 0
-                  ? 'bg-[#EBF4FA]/70 dark:bg-slate-900 border-[#1870B0]/40 dark:border-sky-500/40'
-                  : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'
+                  ? 'bg-gradient-to-b from-sky-50 via-white to-white dark:from-navy-900 dark:to-navy-900 border-sky-300 dark:border-sky-500/40'
+                  : 'bg-white dark:bg-navy-900 border-sky-100 dark:border-navy-700'
               }`}
             >
+              <div
+                className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${
+                  idx === 0
+                    ? 'from-[#2563EB] to-[#06B6D4]'
+                    : idx === 1
+                    ? 'from-[#0D9488] to-[#10B981]'
+                    : idx === 2
+                    ? 'from-[#F97316] to-[#F59E0B]'
+                    : 'from-[#6366F1] to-[#0EA5E9]'
+                }`}
+              />
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-xs font-semibold text-[#1870B0] dark:text-sky-400">

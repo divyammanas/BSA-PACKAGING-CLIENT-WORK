@@ -38,11 +38,11 @@ export default function SampleGallerySection() {
   return (
     <section
       id="gallery"
-      className="py-16 md:py-24 bg-[#EAF3FA]/75 dark:bg-[#11192E]/75 border-b border-slate-200 dark:border-slate-800 transition-colors duration-200 overflow-hidden"
+      className="py-16 md:py-24 section-light-tinted border-b border-sky-200/80 dark:border-sky-500/20 transition-colors duration-200 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* Concise Header */}
+        {/* Vibrant Header */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -50,10 +50,10 @@ export default function SampleGallerySection() {
           transition={{ duration: 0.45 }}
           className="max-w-2xl mx-auto text-center mb-10"
         >
-          <span className="text-xs uppercase tracking-wider font-semibold text-[#1870B0] dark:text-sky-400 block mb-2">
+          <span className="section-pill-warm mb-3">
             {gallery.badge}
           </span>
-          <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#182850] dark:text-white tracking-tight">
+          <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#0F2758] dark:text-white tracking-tight">
             {gallery.title}
           </h2>
           <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300">
@@ -68,10 +68,10 @@ export default function SampleGallerySection() {
               key={cat}
               type="button"
               onClick={() => handleCategoryChange(cat)}
-              className={`shrink-0 px-4 py-2 rounded-lg text-xs font-medium border transition-colors ${
+              className={`shrink-0 px-4 py-2 rounded-full text-xs font-bold border transition-all ${
                 activeCategory === cat
-                  ? 'bg-[#182850] text-white border-[#182850] dark:bg-[#1870B0] dark:border-[#1870B0]'
-                  : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
+                  ? 'bg-gradient-to-r from-[#2563EB] to-[#06B6D4] text-white border-transparent shadow-md shadow-sky-500/30'
+                  : 'bg-white dark:bg-navy-900 text-slate-700 dark:text-slate-200 border-sky-200 dark:border-navy-700 hover:border-sky-400'
               }`}
             >
               {cat}
