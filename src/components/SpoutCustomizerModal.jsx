@@ -2,10 +2,13 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ArrowRight, Check, SlidersHorizontal } from 'lucide-react';
 import { siteData } from '../data/siteData';
+import { useStore } from '../context/StoreContext';
 
 export default function SpoutCustomizerModal({ isOpen, onClose, onApply, initialSpec }) {
   const cfg = siteData.spoutCustomizer;
-  const defaultSize = cfg.sizes[1]; // 8.5 mm default
+  const { spoutSizes } = useStore();
+  const sizesList = spoutSizes.length > 0 ? spoutSizes : cfg.sizes;
+  const defaultSize = sizesList[1] || sizesList[0];
 
   const [selectedSizeId, setSelectedSizeId] = useState(defaultSize.id);
   const [selectedCap, setSelectedCap] = useState(defaultSize.caps[0]);
@@ -14,20 +17,31 @@ export default function SpoutCustomizerModal({ isOpen, onClose, onApply, initial
   const [capColorId, setCapColorId] = useState('white');
   const [nozzleColorId, setNozzleColorId] = useState('white');
 
-  const activeSize = cfg.sizes.find((s) => s.id === selectedSizeId) || defaultSize;
+  const activeSize = sizesList.find((s) => s.id === selectedSizeId) || defaultSize;
   const showUnitOption = activeSize.supportsWholeUnit && selectedCap === 'Flip Cap';
 
-  // Restore previous customization when reopening to edit
+  // Restore previous customization when reopening or when admin edits sizes/caps
   useEffect(() => {
     if (isOpen && initialSpec) {
-      setSelectedSizeId(initialSpec.sizeId || defaultSize.id);
-      setSelectedCap(initialSpec.capType || defaultSize.caps[0]);
+      const targetSize = sizesList.find((s) => s.id === initialSpec.sizeId) || defaultSize;
+      setSelectedSizeId(targetSize.id);
+      setSelectedCap(targetSize.caps.includes(initialSpec.capType) ? initialSpec.capType : targetSize.caps[0]);
       setSelectedUnit(initialSpec.unitOption || cfg.unitOptions[0]);
       setSupplyFormat(initialSpec.supplyFormatId || 'assembled');
       setCapColorId(initialSpec.capColorId || 'white');
       setNozzleColorId(initialSpec.nozzleColorId || 'white');
     }
-  }, [isOpen, initialSpec]);
+  }, [isOpen, initialSpec, sizesList, defaultSize, cfg.unitOptions]);
+
+  // Guard against admin deleting currently selected size or cap live
+  useEffect(() => {
+    if (!sizesList.some((s) => s.id === selectedSizeId)) {
+      setSelectedSizeId(defaultSize.id);
+      setSelectedCap(defaultSize.caps[0]);
+    } else if (!activeSize.caps.includes(selectedCap)) {
+      setSelectedCap(activeSize.caps[0] || 'Normal Cap');
+    }
+  }, [sizesList, selectedSizeId, activeSize, selectedCap, defaultSize]);
 
   // Ensure selected cap is valid for newly chosen size
   const handleSelectSize = (sizeObj) => {
@@ -155,7 +169,7 @@ export default function SpoutCustomizerModal({ isOpen, onClose, onApply, initial
                     </span>
                   </div>
                   <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
-                    {cfg.sizes.map((size) => {
+                    {sizesList.map((size) => {
                       const active = size.id === selectedSizeId;
                       return (
                         <button

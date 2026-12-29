@@ -2,10 +2,12 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle2, ArrowRight } from 'lucide-react';
 import { siteData } from '../data/siteData';
+import { useStore } from '../context/StoreContext';
 
 export default function SpoutCatalog({ onSelectSpout }) {
   const [activeConfigTab, setActiveConfigTab] = useState('both');
   const catalog = siteData.spoutCatalog;
+  const { spoutTypes, specialtyCaps } = useStore();
 
   const handleRequestSample = (spoutType) => {
     if (onSelectSpout) {
@@ -55,7 +57,12 @@ export default function SpoutCatalog({ onSelectSpout }) {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-            {catalog.types.map((type, idx) => (
+            {spoutTypes.length === 0 && (
+              <div className="lg:col-span-2 p-8 rounded-2xl bg-white dark:bg-navy-900 border border-dashed border-sky-300 dark:border-navy-700 text-center text-sm text-slate-600 dark:text-slate-300">
+                No spout products are currently listed. Add products anytime from the Admin Panel.
+              </div>
+            )}
+            {spoutTypes.map((type, idx) => (
               <motion.div
                 key={type.id}
                 initial={{ opacity: 0, y: 20 }}
@@ -133,14 +140,18 @@ export default function SpoutCatalog({ onSelectSpout }) {
                       handleRequestSample(
                         idx === 0
                           ? 'Standard Screw-Cap Spouts (Multiple mm sizes)'
-                          : 'Flip-Top Spouts (Anti-Loss / Chaayos-Style)'
+                          : idx === 1
+                          ? 'Flip-Top Spouts (Anti-Loss / Chaayos-Style)'
+                          : type.name
                       )
                     }
                     className={`w-full py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all ${
-                      idx === 1 ? 'btn-vibrant' : 'btn-primary'
+                      idx % 2 === 1 ? 'btn-vibrant' : 'btn-primary'
                     }`}
                   >
-                    <span>Request {idx === 0 ? 'Screw-Cap' : 'Flip-Top'} Samples</span>
+                    <span>
+                      Request {idx === 0 ? 'Screw-Cap' : idx === 1 ? 'Flip-Top' : 'Bulk'} Samples
+                    </span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
@@ -150,7 +161,7 @@ export default function SpoutCatalog({ onSelectSpout }) {
 
           {/* Specialty Hardware Strip */}
           <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-            {catalog.specialtyCaps.map((spec, idx) => (
+            {specialtyCaps.map((spec, idx) => (
               <motion.div
                 key={spec.id}
                 initial={{ opacity: 0, y: 16 }}

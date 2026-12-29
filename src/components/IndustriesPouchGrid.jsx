@@ -5,6 +5,7 @@ import {
   ShieldAlert, Sprout, CheckCircle2, PackageCheck, ArrowRight
 } from 'lucide-react';
 import { siteData } from '../data/siteData';
+import { useStore } from '../context/StoreContext';
 
 const iconMap = {
   CupSoda,
@@ -20,6 +21,7 @@ const iconMap = {
 
 export default function IndustriesPouchGrid() {
   const industries = siteData.industries;
+  const { industryCategories } = useStore();
 
   return (
     <section
@@ -103,7 +105,7 @@ export default function IndustriesPouchGrid() {
           </h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {industries.categories.map((cat, idx) => {
+            {industryCategories.map((cat, idx) => {
               const IconComponent = iconMap[cat.icon] || PackageCheck;
               const chipGradients = [
                 'from-orange-500 to-amber-500',

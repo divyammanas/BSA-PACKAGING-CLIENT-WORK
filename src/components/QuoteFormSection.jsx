@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Send, MessageSquare, Phone, Mail, MapPin, CheckCircle2, ShieldCheck, Clock, ExternalLink, SlidersHorizontal, X } from 'lucide-react';
 import { siteData } from '../data/siteData';
+import { useStore } from '../context/StoreContext';
 
 export default function QuoteFormSection({
   preselectedService,
@@ -10,7 +11,17 @@ export default function QuoteFormSection({
   onEditCustomSpec,
   onClearCustomSpec
 }) {
+  const { addQuote, spoutTypes } = useStore();
   const formConfig = siteData.quoteForm;
+  const [submittedQuoteId, setSubmittedQuoteId] = useState('');
+
+  // Merge default preferences with any custom products added via Admin Panel
+  const spoutPreferenceOptions = [
+    ...formConfig.spoutPreferences,
+    ...spoutTypes
+      .map((p) => p.name)
+      .filter((name) => name && !formConfig.spoutPreferences.some((opt) => opt.toLowerCase().includes(name.toLowerCase())))
+  ];
 
   const [formData, setFormData] = useState({
     fullName: '',
@@ -122,6 +133,15 @@ ${formData.message || 'No additional notes'}`;
     if (!validate()) return;
 
     setIsSubmitting(true);
+
+    // Save quotation directly to Cloud Firestore (visible instantly in #admin)
+    const savedQuote = await addQuote({
+      ...formData,
+      customSpoutSpec: customSpoutSpec || null
+    });
+    if (savedQuote?.id) {
+      setSubmittedQuoteId(savedQuote.id);
+    }
 
     if (siteData.company.web3FormsKey && !siteData.company.web3FormsKey.includes('YOUR_')) {
       try {
@@ -496,7 +516,7 @@ ${formData.message || 'No additional notes'}`;
                         onChange={handleChange}
                         className={`${inputBaseClass} border-slate-300 dark:border-slate-700`}
                       >
-                        {formConfig.spoutPreferences.map((sp, i) => (
+                        {spoutPreferenceOptions.map((sp, i) => (
                           <option key={i} value={sp}>
                             {sp}
                           </option>
@@ -618,6 +638,9 @@ ${formData.message || 'No additional notes'}`;
                   </div>
 
                   <div className="p-4 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-left max-w-md mx-auto space-y-1.5 text-slate-700 dark:text-slate-300">
+                    {submittedQuoteId && (
+                      <div><span className="text-slate-500">Reference ID:</span> <strong className="text-[#0284C7] dark:text-sky-400">{submittedQuoteId}</strong></div>
+                    )}
                     <div><span className="text-slate-500">Service:</span> {formData.serviceRequired}</div>
                     <div><span className="text-slate-500">Spout:</span> {formData.spoutPreference}</div>
                     <div><span className="text-slate-500">Format:</span> {formData.supplyFormat}</div>

@@ -2,16 +2,33 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Expand, X, ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
 import { siteData } from '../data/siteData';
+import { useStore } from '../context/StoreContext';
 
 export default function SampleGallerySection() {
   const gallery = siteData.sampleGallery;
+  const { galleryCategories, galleryItems } = useStore();
   const [activeCategory, setActiveCategory] = useState('All');
   const [selectedIndex, setSelectedIndex] = useState(null);
 
   const filteredItems =
     activeCategory === 'All'
-      ? gallery.items
-      : gallery.items.filter((item) => item.category === activeCategory);
+      ? galleryItems
+      : galleryItems.filter((item) => item.category === activeCategory);
+
+  // Reset active tab if admin deletes that category live
+  useEffect(() => {
+    if (!galleryCategories.includes(activeCategory)) {
+      setActiveCategory('All');
+      setSelectedIndex(null);
+    }
+  }, [galleryCategories, activeCategory]);
+
+  // Close or clamp lightbox if admin deletes an item while viewing
+  useEffect(() => {
+    if (selectedIndex !== null && selectedIndex >= filteredItems.length) {
+      setSelectedIndex(filteredItems.length > 0 ? filteredItems.length - 1 : null);
+    }
+  }, [filteredItems.length, selectedIndex]);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -63,7 +80,7 @@ export default function SampleGallerySection() {
 
         {/* Category Filter Tabs */}
         <div className="flex items-center justify-start sm:justify-center gap-2 mb-8 pb-2 overflow-x-auto max-w-full">
-          {gallery.categories.map((cat) => (
+          {galleryCategories.map((cat) => (
             <button
               key={cat}
               type="button"
