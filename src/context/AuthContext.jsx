@@ -18,7 +18,7 @@ import {
   onSnapshot,
   serverTimestamp
 } from 'firebase/firestore';
-import { auth, db, isFirebaseConfigured, createTempAuthApp } from '../lib/firebase';
+import { auth, db, isFirebaseConfigured, missingFirebaseVars, createTempAuthApp } from '../lib/firebase';
 
 const AuthContext = createContext();
 
@@ -148,7 +148,11 @@ export function AuthProvider({ children }) {
 
   const login = useCallback(async (emailInput, passwordInput) => {
     if (!auth) {
-      return { ok: false, error: 'Firebase is not configured yet.' };
+      const missingList = missingFirebaseVars.length > 0 ? missingFirebaseVars.join(', ') : 'VITE_FIREBASE_*';
+      return {
+        ok: false,
+        error: `Firebase env vars missing in this deployment (${missingList}). Add them in Vercel Settings → Environment Variables and Redeploy.`
+      };
     }
     setUnauthorizedNotice('');
     const email = String(emailInput || '').trim().toLowerCase();

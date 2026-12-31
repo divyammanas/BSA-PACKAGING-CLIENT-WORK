@@ -20,7 +20,6 @@ export default function SpoutCustomizerModal({ isOpen, onClose, onApply, initial
   const activeSize = sizesList.find((s) => s.id === selectedSizeId) || defaultSize;
   const showUnitOption = activeSize.supportsWholeUnit && selectedCap === 'Flip Cap';
 
-  // Restore previous customization when reopening or when admin edits sizes/caps
   useEffect(() => {
     if (isOpen && initialSpec) {
       const targetSize = sizesList.find((s) => s.id === initialSpec.sizeId) || defaultSize;
@@ -33,7 +32,6 @@ export default function SpoutCustomizerModal({ isOpen, onClose, onApply, initial
     }
   }, [isOpen, initialSpec, sizesList, defaultSize, cfg.unitOptions]);
 
-  // Guard against admin deleting currently selected size or cap live
   useEffect(() => {
     if (!sizesList.some((s) => s.id === selectedSizeId)) {
       setSelectedSizeId(defaultSize.id);
