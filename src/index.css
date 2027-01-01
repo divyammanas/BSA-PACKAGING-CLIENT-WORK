@@ -2,6 +2,24 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Swiss Precision Industrial — Matched to BSA Packaging Logo (#1870B0 + #122347) */
+:root {
+  --bsa-white: #ffffff;
+  --bsa-porcelain: #f1f5f9;
+  --bsa-border: #e2e8f0;
+  --bsa-navy: #122347;
+  --bsa-slate: #475569;
+  --bsa-blue: #1870b0;
+  --bsa-blue-hover: #125a8f;
+  --bsa-ice: #eaf3fa;
+  --bsa-midnight: #0a1120;
+  --bsa-steel: #0f1a2e;
+  --bsa-card-dark: #132038;
+  --bsa-border-dark: #1e3254;
+  --bsa-sky: #38bdf8;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -11,201 +29,167 @@
   }
 
   body {
-    background: linear-gradient(135deg, #DBEAFE 0%, #E0F2FE 35%, #FEF3C7 70%, #D1FAE5 100%);
-    background-attachment: fixed;
-    @apply text-slate-800 transition-colors duration-300;
+    background-color: var(--bsa-white);
+    color: var(--bsa-slate);
+    @apply transition-colors duration-200;
     overflow-x: hidden;
   }
 
   .dark body {
-    background: linear-gradient(135deg, #07122E 0%, #0D2256 42%, #0B2D48 75%, #131B45 100%);
-    background-attachment: fixed;
-    @apply text-slate-100;
+    background-color: var(--bsa-midnight);
+    color: #cbd5e1;
   }
 }
 
-/* Slow ambient aurora drift keyframes for living vibrant background */
-@keyframes auroraDriftA {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(8vw, 6vh, 0) scale(1.14);
-  }
-}
-
-@keyframes auroraDriftB {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1.06);
-  }
-  50% {
-    transform: translate3d(-9vw, -5vh, 0) scale(0.95);
-  }
-}
-
-@keyframes auroraDriftC {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(6vw, -8vh, 0) scale(1.18);
-  }
-}
-
-.aurora-blob-a {
-  animation: auroraDriftA 16s ease-in-out infinite;
-}
-
-.aurora-blob-b {
-  animation: auroraDriftB 20s ease-in-out infinite;
-}
-
-.aurora-blob-c {
-  animation: auroraDriftC 18s ease-in-out infinite;
-}
-
-/* Primary Electric Blue -> Cyan Gradient CTA */
+/* Primary Brand CTA — Exact BSA Logo Blue */
 .btn-primary {
-  background-image: linear-gradient(135deg, #2563EB 0%, #0284C7 55%, #06B6D4 100%);
+  background-color: var(--bsa-blue);
   color: #ffffff;
-  box-shadow: 0 6px 18px -4px rgba(2, 132, 199, 0.45);
-  transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  box-shadow: 0 1px 2px rgba(18, 35, 71, 0.1), 0 6px 16px -6px rgba(24, 112, 176, 0.5);
+  transition: transform 0.16s var(--ease), background-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .btn-primary:hover {
-  filter: brightness(1.06);
-  box-shadow: 0 10px 24px -4px rgba(37, 99, 235, 0.5);
+  background-color: var(--bsa-blue-hover);
+  box-shadow: 0 2px 4px rgba(18, 35, 71, 0.14), 0 10px 22px -6px rgba(24, 112, 176, 0.6);
+}
+
+.dark .btn-primary {
+  background-color: var(--bsa-blue);
+  color: #ffffff;
+}
+
+.dark .btn-primary:hover {
+  background-color: #1f82ca;
 }
 
 .btn-primary:active {
   transform: scale(0.98);
 }
 
-/* High-Converting Sunset Orange -> Amber CTA */
+/* High-Contrast Secondary / Emphasis CTA — Deep Navy (Light) / Cerulean (Dark) */
 .btn-vibrant {
-  background-image: linear-gradient(135deg, #F97316 0%, #FB923C 45%, #F59E0B 100%);
+  background-color: var(--bsa-navy);
   color: #ffffff;
-  box-shadow: 0 6px 20px -4px rgba(249, 115, 22, 0.48);
-  transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  box-shadow: 0 1px 2px rgba(18, 35, 71, 0.12), 0 6px 16px -6px rgba(18, 35, 71, 0.45);
+  transition: transform 0.16s var(--ease), background-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .btn-vibrant:hover {
-  filter: brightness(1.05);
-  box-shadow: 0 12px 26px -4px rgba(249, 115, 22, 0.55);
+  background-color: var(--bsa-blue);
+}
+
+.dark .btn-vibrant {
+  background-color: var(--bsa-sky);
+  color: var(--bsa-midnight);
+  box-shadow: 0 6px 18px -6px rgba(56, 189, 248, 0.45);
+}
+
+.dark .btn-vibrant:hover {
+  background-color: #7dd3fc;
 }
 
 .btn-vibrant:active {
   transform: scale(0.98);
 }
 
-/* Vibrant Gradient Headline Accent */
-.text-gradient-vibrant {
-  background-image: linear-gradient(135deg, #1D4ED8 0%, #0284C7 42%, #06B6D4 75%, #0D9488 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.dark .text-gradient-vibrant {
-  background-image: linear-gradient(135deg, #60A5FA 0%, #38BDF8 45%, #2DD4BF 100%);
-}
-
+/* Crisp Headline Accent */
+.text-gradient-vibrant,
 .text-gradient-warm {
-  background-image: linear-gradient(135deg, #EA580C 0%, #F97316 50%, #F59E0B 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--bsa-blue);
 }
 
+.dark .text-gradient-vibrant,
 .dark .text-gradient-warm {
-  background-image: linear-gradient(135deg, #FB923C 0%, #FBBF24 100%);
+  color: var(--bsa-sky);
 }
 
-/* Translucent Frosted Section Surfaces so the Vibrant Animated Background Shines Through */
+/* Crisp Alternating Architectural Surfaces */
 .section-light-primary {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.40) 0%,
-    rgba(240, 249, 255, 0.34) 100%
-  );
-  backdrop-filter: blur(2px);
+  background-color: rgba(255, 255, 255, 0.96);
 }
 
 .dark .section-light-primary {
-  background: linear-gradient(
-    180deg,
-    rgba(9, 19, 43, 0.42) 0%,
-    rgba(13, 30, 68, 0.34) 100%
-  );
-  backdrop-filter: blur(2px);
+  background-color: rgba(10, 17, 32, 0.96);
 }
 
 .section-light-tinted {
-  background: linear-gradient(
-    135deg,
-    rgba(186, 230, 253, 0.36) 0%,
-    rgba(224, 231, 255, 0.32) 48%,
-    rgba(254, 243, 199, 0.34) 100%
-  );
-  backdrop-filter: blur(3px);
+  background-color: rgba(241, 245, 249, 0.96);
+  color: var(--bsa-navy);
 }
 
 .dark .section-light-tinted {
-  background: linear-gradient(
-    135deg,
-    rgba(29, 78, 216, 0.22) 0%,
-    rgba(6, 182, 212, 0.16) 50%,
-    rgba(249, 115, 22, 0.12) 100%
-  );
-  backdrop-filter: blur(3px);
+  background-color: rgba(15, 26, 46, 0.96);
+  color: #f8fafc;
 }
 
-/* Colorful Section Eyebrow Pill */
+/* Clean Technical Eyebrow Pills */
 .section-pill {
-  @apply inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider shadow-sm;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(224, 242, 254, 0.90) 100%);
-  color: #0369A1;
-  border: 1px solid rgba(2, 132, 199, 0.32);
+  @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider;
+  background-color: var(--bsa-ice);
+  color: var(--bsa-blue);
+  border: 1px solid rgba(24, 112, 176, 0.22);
 }
 
 .dark .section-pill {
-  background: linear-gradient(135deg, rgba(56, 189, 248, 0.20) 0%, rgba(45, 212, 191, 0.18) 100%);
-  color: #7DD3FC;
-  border: 1px solid rgba(56, 189, 248, 0.40);
+  background-color: rgba(56, 189, 248, 0.12);
+  color: var(--bsa-sky);
+  border: 1px solid rgba(56, 189, 248, 0.3);
 }
 
 .section-pill-warm {
-  @apply inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider shadow-sm;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 237, 213, 0.92) 100%);
-  color: #C2410C;
-  border: 1px solid rgba(249, 115, 22, 0.35);
+  @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider;
+  background-color: var(--bsa-navy);
+  color: #ffffff;
+  border: 1px solid var(--bsa-navy);
 }
 
 .dark .section-pill-warm {
-  background: linear-gradient(135deg, rgba(251, 146, 60, 0.22) 0%, rgba(251, 191, 36, 0.18) 100%);
-  color: #FDBA74;
-  border: 1px solid rgba(251, 146, 60, 0.40);
+  background-color: rgba(56, 189, 248, 0.14);
+  color: #e0f2fe;
+  border: 1px solid rgba(56, 189, 248, 0.35);
 }
 
-/* Vibrant Gradient Scrollbar */
+/* Refined Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #DBEAFE;
+  background: var(--bsa-porcelain);
 }
 
 .dark ::-webkit-scrollbar-track {
-  background: #07122E;
+  background: var(--bsa-midnight);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #2563EB 0%, #06B6D4 100%);
+  background: #cbd5e1;
   border-radius: 999px;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #F97316 0%, #F59E0B 100%);
+.dark ::-webkit-scrollbar-thumb {
+  background: #1e3254;
 }
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--bsa-blue);
+}
+
+/* Subtle keyframes kept for Admin Studio */
+@keyframes auroraDriftA {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(4vw, 3vh, 0) scale(1.06); }
+}
+@keyframes auroraDriftB {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.04); }
+  50% { transform: translate3d(-4vw, -3vh, 0) scale(0.96); }
+}
+@keyframes auroraDriftC {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(3vw, -4vh, 0) scale(1.08); }
+}
+.aurora-blob-a { animation: auroraDriftA 22s ease-in-out infinite; }
+.aurora-blob-b { animation: auroraDriftB 26s ease-in-out infinite; }
+.aurora-blob-c { animation: auroraDriftC 24s ease-in-out infinite; }

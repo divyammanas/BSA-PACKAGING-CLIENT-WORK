@@ -13,26 +13,10 @@ const fadeUp = {
 };
 
 const METRIC_ACCENTS = [
-  {
-    bar: 'from-[#2563EB] to-[#06B6D4]',
-    label: 'text-[#0284C7] dark:text-sky-400',
-    badge: 'bg-sky-50 dark:bg-sky-500/10'
-  },
-  {
-    bar: 'from-[#F97316] to-[#F59E0B]',
-    label: 'text-[#EA580C] dark:text-orange-400',
-    badge: 'bg-orange-50 dark:bg-orange-500/10'
-  },
-  {
-    bar: 'from-[#10B981] to-[#14B8A6]',
-    label: 'text-[#059669] dark:text-emerald-400',
-    badge: 'bg-emerald-50 dark:bg-emerald-500/10'
-  },
-  {
-    bar: 'from-[#6366F1] to-[#0EA5E9]',
-    label: 'text-[#4F46E5] dark:text-indigo-400',
-    badge: 'bg-indigo-50 dark:bg-indigo-500/10'
-  }
+  { bar: 'bg-[#1870B0] dark:bg-[#38BDF8]', label: 'text-[#1870B0] dark:text-[#38BDF8]' },
+  { bar: 'bg-[#122347] dark:bg-[#1870B0]', label: 'text-[#122347] dark:text-[#7DD3FC]' },
+  { bar: 'bg-[#1870B0] dark:bg-[#38BDF8]', label: 'text-[#1870B0] dark:text-[#38BDF8]' },
+  { bar: 'bg-[#059669] dark:bg-[#10B981]', label: 'text-[#059669] dark:text-[#34D399]' }
 ];
 
 export default function Hero() {
@@ -43,17 +27,15 @@ export default function Hero() {
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
-  // Highlight last phrase in vibrant gradient for visual punch
   const titleWords = siteData.hero.title.split(' ');
   const splitIdx = Math.max(2, titleWords.length - 3);
   const titleStart = titleWords.slice(0, splitIdx).join(' ');
   const titleHighlight = titleWords.slice(splitIdx).join(' ');
 
   return (
-    <section className="relative pt-32 sm:pt-40 pb-16 md:pb-24 section-light-primary border-b border-sky-200/80 dark:border-sky-500/20 transition-colors duration-200 overflow-hidden">
-      {/* Vibrant Soft Radial Glows */}
-      <div className="pointer-events-none absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full bg-sky-400/25 dark:bg-sky-500/20 blur-[100px]" />
-      <div className="pointer-events-none absolute top-16 -right-24 w-[380px] h-[380px] rounded-full bg-orange-400/20 dark:bg-orange-500/15 blur-[100px]" />
+    <section className="relative pt-32 sm:pt-40 pb-16 md:pb-24 section-light-primary border-b border-[#E2E8F0] dark:border-[#1E3254] transition-colors duration-200 overflow-hidden">
+      {/* Subtle Architectural Blue Wash */}
+      <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[780px] h-[340px] rounded-full bg-[#1870B0]/[0.07] dark:bg-[#38BDF8]/[0.08] blur-[110px]" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -70,10 +52,10 @@ export default function Hero() {
               className="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-5"
             >
               <span className="section-pill">
-                <Sparkles className="w-3.5 h-3.5 text-[#0284C7] dark:text-sky-300" />
+                <Sparkles className="w-3.5 h-3.5 text-[#1870B0] dark:text-[#38BDF8]" />
                 {siteData.hero.preBadge}
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-bold border border-emerald-200 dark:border-emerald-500/30 shadow-sm">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ECFDF5] dark:bg-[#059669]/15 text-[#047857] dark:text-[#34D399] text-xs font-bold border border-[#A7F3D0] dark:border-[#10B981]/30">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>GST Registered</span>
               </span>
@@ -84,10 +66,10 @@ export default function Hero() {
               initial="hidden"
               animate="visible"
               custom={1}
-              className="font-display text-3xl sm:text-4xl lg:text-[48px] font-extrabold tracking-tight text-[#0F2758] dark:text-white leading-[1.13]"
+              className="font-display text-3xl sm:text-4xl lg:text-[48px] font-extrabold tracking-tight text-[#122347] dark:text-[#F8FAFC] leading-[1.13]"
             >
               {titleStart}{' '}
-              <span className="text-gradient-vibrant">{titleHighlight}</span>
+              <span className="text-[#1870B0] dark:text-[#38BDF8]">{titleHighlight}</span>
             </motion.h1>
 
             <motion.p
@@ -95,12 +77,12 @@ export default function Hero() {
               initial="hidden"
               animate="visible"
               custom={2}
-              className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed"
+              className="mt-4 text-base sm:text-lg text-[#475569] dark:text-[#CBD5E1] max-w-2xl mx-auto lg:mx-0 leading-relaxed"
             >
               {siteData.hero.subtitle}
             </motion.p>
 
-            {/* Vibrant Primary Actions */}
+            {/* Primary Actions */}
             <motion.div
               variants={fadeUp}
               initial="hidden"
@@ -113,7 +95,7 @@ export default function Hero() {
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => scrollTo('#quote')}
-                className="btn-vibrant w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold"
+                className="btn-primary w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold"
               >
                 <span>{siteData.hero.ctaPrimary}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -124,7 +106,7 @@ export default function Hero() {
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => scrollTo('#gallery')}
-                className="btn-primary w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-bold"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-bold bg-[#F1F5F9] hover:bg-[#EAF3FA] dark:bg-[#132038] dark:hover:bg-[#1E3254] text-[#122347] dark:text-[#F8FAFC] border border-[#E2E8F0] dark:border-[#1E3254] transition-colors"
               >
                 <span>{siteData.hero.ctaSecondary}</span>
               </motion.button>
@@ -135,7 +117,7 @@ export default function Hero() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 shadow-md shadow-emerald-500/25 transition-all"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-bold text-white bg-[#059669] hover:bg-[#047857] shadow-sm transition-all"
               >
                 <MessageSquare className="w-4 h-4" />
                 <span>{siteData.hero.ctaWhatsApp}</span>
@@ -148,33 +130,33 @@ export default function Hero() {
               initial="hidden"
               animate="visible"
               custom={4}
-              className="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200"
+              className="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs sm:text-sm font-medium text-[#475569] dark:text-[#CBD5E1]"
             >
               <div className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#0284C7] dark:text-sky-400 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-[#1870B0] dark:text-[#38BDF8] shrink-0" />
                 <span>Direct Spout Supply</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#F97316] dark:text-orange-400 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-[#1870B0] dark:text-[#38BDF8] shrink-0" />
                 <span>Hot + Cold Seal</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500 dark:text-emerald-400 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-[#059669] dark:text-[#34D399] shrink-0" />
                 <span>Pan-India Sample Kits</span>
               </div>
             </motion.div>
           </div>
 
-          {/* Right Column: Vibrant Framed Showroom Showcase */}
+          {/* Right Column: Framed Showroom Showcase */}
           <motion.div
             initial={{ opacity: 0, scale: 0.96, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5"
           >
-            <div className="p-[2px] rounded-2xl bg-gradient-to-br from-[#2563EB] via-[#06B6D4] to-[#F97316] shadow-xl shadow-sky-900/15">
-              <div className="rounded-[14px] overflow-hidden bg-white dark:bg-navy-900 group">
-                <div className="aspect-[4/3] w-full overflow-hidden bg-sky-50 dark:bg-navy-850 relative">
+            <div className="p-px rounded-2xl bg-[#E2E8F0] dark:bg-[#1E3254] shadow-xl shadow-[#122347]/10 dark:shadow-black/30">
+              <div className="rounded-[15px] overflow-hidden bg-white dark:bg-[#132038] group">
+                <div className="aspect-[4/3] w-full overflow-hidden bg-[#F1F5F9] dark:bg-[#0F1A2E] relative">
                   <motion.img
                     whileHover={{ scale: 1.04 }}
                     transition={{ duration: 0.4 }}
@@ -182,12 +164,12 @@ export default function Hero() {
                     alt={siteData.hero.showcaseImage.alt}
                     className="w-full h-full object-cover"
                   />
-                  {/* Floating Vibrant Pills */}
+                  {/* Crisp Pills */}
                   <motion.div
                     initial={{ opacity: 0, x: -12 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.45, duration: 0.4 }}
-                    className="absolute bottom-3 left-3 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#0F2758] to-[#0284C7] text-white text-xs font-bold shadow-lg border border-white/20"
+                    className="absolute bottom-3 left-3 px-3 py-1.5 rounded-full bg-[#122347]/90 backdrop-blur-md text-white text-xs font-bold shadow-lg border border-white/15"
                   >
                     50+ Sealed Client Formats
                   </motion.div>
@@ -195,19 +177,19 @@ export default function Hero() {
                     initial={{ opacity: 0, y: -8 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.55, duration: 0.4 }}
-                    className="absolute top-3 right-3 px-3 py-1 rounded-full bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-white text-[11px] font-bold shadow-md"
+                    className="absolute top-3 right-3 px-3 py-1 rounded-full bg-[#1870B0] text-white text-[11px] font-bold shadow-md"
                   >
                     30 Lakhs+ / Month
                   </motion.div>
                 </div>
-                <div className="px-4 py-3.5 bg-white dark:bg-navy-900 flex items-center justify-between gap-3">
-                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-snug font-medium">
+                <div className="px-4 py-3.5 bg-white dark:bg-[#132038] flex items-center justify-between gap-3 border-t border-[#E2E8F0] dark:border-[#1E3254]">
+                  <p className="text-xs text-[#475569] dark:text-[#CBD5E1] leading-snug font-medium">
                     {siteData.hero.showcaseImage.caption}
                   </p>
                   <button
                     type="button"
                     onClick={() => scrollTo('#factory-tour')}
-                    className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sky-100 hover:bg-sky-200 dark:bg-sky-500/20 dark:hover:bg-sky-500/30 text-xs font-bold text-[#0284C7] dark:text-sky-300 transition-colors"
+                    className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#EAF3FA] hover:bg-[#1870B0] dark:bg-[#1870B0]/20 dark:hover:bg-[#1870B0] text-xs font-bold text-[#1870B0] hover:text-white dark:text-[#38BDF8] dark:hover:text-white transition-colors"
                   >
                     <Play className="w-3 h-3 fill-current" />
                     <span>Process</span>
@@ -219,7 +201,7 @@ export default function Hero() {
 
         </div>
 
-        {/* Vibrant 4-Column Specification Cards */}
+        {/* 4-Column Specification Cards */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -233,16 +215,16 @@ export default function Hero() {
               <motion.div
                 key={idx}
                 whileHover={{ y: -4 }}
-                className={`relative rounded-2xl overflow-hidden ${accent.badge} bg-white/90 dark:bg-navy-900/90 border border-white/80 dark:border-white/10 shadow-md shadow-sky-900/5 p-5 sm:p-6 transition-all`}
+                className="relative rounded-2xl overflow-hidden bg-[#F8FAFC] dark:bg-[#132038] border border-[#E2E8F0] dark:border-[#1E3254] shadow-sm hover:shadow-md p-5 sm:p-6 transition-all"
               >
-                <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${accent.bar}`} />
+                <div className={`absolute top-0 left-0 right-0 h-1 ${accent.bar}`} />
                 <div className={`text-[11px] font-bold uppercase tracking-wider mb-1 ${accent.label}`}>
                   {item.highlight}
                 </div>
-                <div className="font-display text-xl font-extrabold text-[#0F2758] dark:text-white">
+                <div className="font-display text-xl font-extrabold text-[#122347] dark:text-[#F8FAFC]">
                   {item.label}
                 </div>
-                <div className="text-xs text-slate-600 dark:text-slate-300 mt-1">
+                <div className="text-xs text-[#475569] dark:text-[#94A3B8] mt-1">
                   {item.subtext}
                 </div>
               </motion.div>

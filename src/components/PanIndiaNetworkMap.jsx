@@ -74,29 +74,29 @@ export default function PanIndiaNetworkMap() {
   const [activeHub, setActiveHub] = useState(null);
 
   return (
-    <div className="mb-10 rounded-2xl bg-gradient-to-br from-[#0F2B6B] via-[#123A82] to-[#0C4A6E] border border-sky-400/40 overflow-hidden shadow-2xl shadow-sky-900/20 relative">
+    <div className="mb-10 rounded-2xl bg-gradient-to-br from-[#0A1120] via-[#0F1A2E] to-[#122347] border border-[#1E3254] overflow-hidden shadow-2xl relative">
       {/* Subtle Background Dot Matrix */}
       <div
-        className="absolute inset-0 opacity-25 pointer-events-none"
+        className="absolute inset-0 opacity-20 pointer-events-none"
         style={{
-          backgroundImage: 'radial-gradient(#7DD3FC 1px, transparent 1px)',
-          backgroundSize: '24px 24px'
+          backgroundImage: 'radial-gradient(#38BDF8 1px, transparent 1px)',
+          backgroundSize: '26px 26px'
         }}
       />
 
-      {/* Vibrant Ambient Glows */}
-      <div className="absolute -top-24 left-1/4 w-[480px] h-[240px] bg-cyan-400/25 blur-[110px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-[380px] h-[220px] bg-orange-400/20 blur-[100px] rounded-full pointer-events-none" />
+      {/* Ambient Royal Blue / Cerulean Glows */}
+      <div className="absolute -top-24 left-1/4 w-[480px] h-[240px] bg-[#1870B0]/25 blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 w-[380px] h-[220px] bg-[#38BDF8]/15 blur-[110px] rounded-full pointer-events-none" />
 
       {/* Header */}
       <div className="relative z-10 text-center pt-7 sm:pt-9 px-4">
-        <span className="inline-block px-3 py-1 rounded-full bg-white/10 border border-sky-300/30 text-xs uppercase tracking-[0.16em] text-amber-300 font-bold mb-2">
+        <span className="inline-block px-3 py-1 rounded-full bg-[#38BDF8]/15 border border-[#38BDF8]/35 text-xs uppercase tracking-[0.16em] text-[#7DD3FC] font-bold mb-2">
           All-India Delivery &amp; Job Work Network
         </span>
         <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-          BSA Packaging <span className="text-gradient-warm">All Over India</span>
+          BSA Packaging <span className="text-[#38BDF8]">All Over India</span>
         </h3>
-        <p className="mt-1.5 text-xs sm:text-sm text-slate-300 max-w-2xl mx-auto">
+        <p className="mt-1.5 text-xs sm:text-sm text-[#CBD5E1] max-w-2xl mx-auto">
           Supplying spouts, NRV valves, handles &amp; on-site job work across 30+ industrial hubs nationwide — tap or hover any pin.
         </p>
       </div>
@@ -111,12 +111,12 @@ export default function PanIndiaNetworkMap() {
         >
           <defs>
             <linearGradient id="bsaArcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#FDE68A" />
-              <stop offset="45%" stopColor="#38BDF8" />
-              <stop offset="100%" stopColor="#5EEAD4" />
+              <stop offset="0%" stopColor="#7DD3FC" />
+              <stop offset="50%" stopColor="#38BDF8" />
+              <stop offset="100%" stopColor="#1870B0" />
             </linearGradient>
             <filter id="hubGlow" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur stdDeviation="3" result="blur" />
+              <feGaussianBlur stdDeviation="2.8" result="blur" />
               <feMerge>
                 <feMergeNode in="blur" />
                 <feMergeNode in="SourceGraphic" />
@@ -135,12 +135,12 @@ export default function PanIndiaNetworkMap() {
                   d={loc.path}
                   fill={
                     isHQState
-                      ? 'rgba(245, 158, 11, 0.28)'
+                      ? 'rgba(56, 189, 248, 0.28)'
                       : isHighlight
-                      ? 'rgba(24, 112, 176, 0.42)'
-                      : 'rgba(30, 58, 95, 0.62)'
+                      ? 'rgba(24, 112, 176, 0.36)'
+                      : 'rgba(30, 50, 84, 0.72)'
                   }
-                  stroke={isHQState ? 'rgba(251, 191, 36, 0.7)' : 'rgba(125, 211, 252, 0.45)'}
+                  stroke={isHQState ? 'rgba(125, 211, 252, 0.75)' : 'rgba(56, 189, 248, 0.32)'}
                   strokeWidth={isHQState ? '1.1' : '0.65'}
                   className="transition-colors duration-200 hover:fill-[#1870B0]/70"
                 >
@@ -160,14 +160,14 @@ export default function PanIndiaNetworkMap() {
                   <path
                     d={pathD}
                     fill="none"
-                    stroke={isSelected ? '#FDE68A' : 'url(#bsaArcGrad)'}
-                    strokeOpacity={isSelected ? 0.95 : route.major ? 0.42 : 0.25}
+                    stroke={isSelected ? '#FFFFFF' : 'url(#bsaArcGrad)'}
+                    strokeOpacity={isSelected ? 0.95 : route.major ? 0.45 : 0.25}
                     strokeWidth={isSelected ? 2.2 : route.major ? 1.3 : 0.9}
                   />
                   <motion.path
                     d={pathD}
                     fill="none"
-                    stroke={route.major ? '#FEF08A' : '#7DD3FC'}
+                    stroke={route.major ? '#38BDF8' : '#7DD3FC'}
                     strokeWidth={isSelected ? 2.6 : route.major ? 1.9 : 1.3}
                     strokeLinecap="round"
                     filter="url(#hubGlow)"
@@ -206,15 +206,15 @@ export default function PanIndiaNetworkMap() {
                     cx={route.x}
                     cy={route.y}
                     r={isSelected ? 9 : route.major ? 6 : 4.2}
-                    fill={isSelected ? '#F59E0B' : '#38BDF8'}
-                    fillOpacity={isSelected ? 0.35 : 0.22}
+                    fill="#38BDF8"
+                    fillOpacity={isSelected ? 0.4 : 0.22}
                   />
                   <circle
                     cx={route.x}
                     cy={route.y}
                     r={isSelected ? 4 : route.major ? 3.1 : 2.3}
-                    fill={isSelected ? '#FEF08A' : '#FFFFFF'}
-                    stroke={isSelected ? '#F59E0B' : '#0284C7'}
+                    fill={isSelected ? '#FFFFFF' : '#7DD3FC'}
+                    stroke="#1870B0"
                     strokeWidth="1.2"
                   />
                   {(route.major || isSelected) && (
@@ -224,12 +224,12 @@ export default function PanIndiaNetworkMap() {
                       textAnchor={route.align}
                       fontSize={isSelected ? '11' : '8.8'}
                       fontWeight={isSelected ? '700' : '600'}
-                      fill={isSelected ? '#FEF08A' : '#E2E8F0'}
+                      fill={isSelected ? '#38BDF8' : '#FFFFFF'}
                       style={{
                         fontFamily: 'Inter, sans-serif',
                         paintOrder: 'stroke',
-                        stroke: '#0D213F',
-                        strokeWidth: 2.5,
+                        stroke: '#0A1120',
+                        strokeWidth: 2.6,
                         strokeLinejoin: 'round'
                       }}
                     >
@@ -251,23 +251,23 @@ export default function PanIndiaNetworkMap() {
               cx={HQ.x}
               cy={HQ.y}
               r="20"
-              fill="#F59E0B"
-              fillOpacity="0.28"
+              fill="#38BDF8"
+              fillOpacity="0.3"
               animate={{ scale: [0.85, 1.55, 0.85], opacity: [0.7, 0.12, 0.7] }}
               transition={{ repeat: Infinity, duration: 2.1, ease: 'easeInOut' }}
               style={{ transformOrigin: `${HQ.x}px ${HQ.y}px` }}
             />
-            <circle cx={HQ.x} cy={HQ.y} r="6.5" fill="#F97316" stroke="#FEF3C7" strokeWidth="2.2" filter="url(#hubGlow)" />
+            <circle cx={HQ.x} cy={HQ.y} r="6.5" fill="#10B981" stroke="#FFFFFF" strokeWidth="2.2" filter="url(#hubGlow)" />
             <text
               x={HQ.x + 10}
               y={HQ.y - 6}
               fontSize="10.2"
               fontWeight="800"
-              fill="#FEF08A"
+              fill="#FFFFFF"
               style={{
                 fontFamily: 'Inter, sans-serif',
                 paintOrder: 'stroke',
-                stroke: '#0D213F',
+                stroke: '#0A1120',
                 strokeWidth: 3,
                 strokeLinejoin: 'round'
               }}
@@ -279,12 +279,12 @@ export default function PanIndiaNetworkMap() {
 
         {/* Bottom Status Bar */}
         <div className="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-3 sm:px-4 pt-3 border-t border-white/10">
-          <div className="flex items-center gap-2 text-xs text-slate-200">
-            <MapPin className="w-4 h-4 text-amber-400 shrink-0" />
+          <div className="flex items-center gap-2 text-xs text-[#CBD5E1]">
+            <MapPin className="w-4 h-4 text-[#38BDF8] shrink-0" />
             <span>
               {activeHub ? (
                 <>
-                  <strong className="text-amber-300">{activeHub.name}</strong> — {activeHub.region} • Pan-India Supply &amp; On-Site Job Work
+                  <strong className="text-white">{activeHub.name}</strong> — {activeHub.region} • Pan-India Supply &amp; On-Site Job Work
                 </>
               ) : (
                 'Supplying 30+ Hubs • North, South, East, West, Central & North-East India from Greater Noida (West)'
@@ -293,8 +293,8 @@ export default function PanIndiaNetworkMap() {
           </div>
 
           <div className="self-start sm:self-auto px-3 py-1 rounded-lg bg-white/10 border border-white/15 text-right shrink-0">
-            <div className="text-[11px] font-bold tracking-wide text-sky-300">BSA PACKAGING</div>
-            <div className="text-[10px] text-slate-300">All-India Network</div>
+            <div className="text-[11px] font-bold tracking-wide text-white">BSA PACKAGING</div>
+            <div className="text-[10px] text-[#7DD3FC]">All-India Network</div>
           </div>
         </div>
       </div>

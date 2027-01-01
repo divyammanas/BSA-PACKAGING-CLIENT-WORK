@@ -40,7 +40,7 @@ export const siteData = {
     socialLinks: {
       linkedin: "#",
       facebook: "#",
-      instagram: "#",
+      instagram: "https://www.instagram.com/bsapackaging?cnvx=ZDNIZDc0MzIxNw==",
       youtube: "#"
     },
     web3FormsKey: "YOUR_WEB3FORMS_ACCESS_KEY_HERE"
@@ -67,8 +67,8 @@ export const siteData = {
   },
 
   factoryShowcase: {
-    badge: "Welding & Job Work",
-    title: "2-Step Hot & Cold Press Welding & Job Work",
+    badge: "Job Work",
+    title: "2-Step Hot & Cold Press Job Work",
     video: {
       videoUrl: "/assets/bsa-factory-tour.mp4",
       posterUrl: "/assets/bsa-factory-poster.jpg",
@@ -557,14 +557,6 @@ export const siteData = {
         placement: "Corner & Center Spout Welds",
         desc: "High-barrier glossy silver aluminum foil and matte white pouches ready for custom branding.",
         src: "/assets/products/new-plain-silver-white.jpg"
-      },
-      {
-        id: "gal-showroom-full",
-        category: "Industrial, Plain & Handles",
-        title: "Greater Noida Sample Showroom",
-        placement: "50+ Production Formats",
-        desc: "Client evaluation display wall across food, FMCG, and chemical packs.",
-        src: "/assets/products/showroom-display.jpg"
       },
       {
         id: "gal-screw-cap-boat",

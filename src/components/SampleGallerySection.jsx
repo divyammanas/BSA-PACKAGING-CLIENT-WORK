@@ -15,7 +15,6 @@ export default function SampleGallerySection() {
       ? galleryItems
       : galleryItems.filter((item) => item.category === activeCategory);
 
-  // Reset active tab if admin deletes that category live
   useEffect(() => {
     if (!galleryCategories.includes(activeCategory)) {
       setActiveCategory('All');
@@ -23,7 +22,6 @@ export default function SampleGallerySection() {
     }
   }, [galleryCategories, activeCategory]);
 
-  // Close or clamp lightbox if admin deletes an item while viewing
   useEffect(() => {
     if (selectedIndex !== null && selectedIndex >= filteredItems.length) {
       setSelectedIndex(filteredItems.length > 0 ? filteredItems.length - 1 : null);
@@ -55,11 +53,11 @@ export default function SampleGallerySection() {
   return (
     <section
       id="gallery"
-      className="py-16 md:py-24 section-light-tinted border-b border-sky-200/80 dark:border-sky-500/20 transition-colors duration-200 overflow-hidden"
+      className="py-16 md:py-24 section-light-tinted border-b border-[#E2E8F0] dark:border-[#1E3254] transition-colors duration-200 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* Vibrant Header */}
+        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -67,13 +65,13 @@ export default function SampleGallerySection() {
           transition={{ duration: 0.45 }}
           className="max-w-2xl mx-auto text-center mb-10"
         >
-          <span className="section-pill-warm mb-3">
+          <span className="section-pill mb-3">
             {gallery.badge}
           </span>
-          <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#0F2758] dark:text-white tracking-tight">
+          <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#122347] dark:text-[#F8FAFC] tracking-tight">
             {gallery.title}
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+          <p className="mt-3 text-sm sm:text-base text-[#475569] dark:text-[#CBD5E1]">
             {gallery.subtitle}
           </p>
         </motion.div>
@@ -87,8 +85,8 @@ export default function SampleGallerySection() {
               onClick={() => handleCategoryChange(cat)}
               className={`shrink-0 px-4 py-2 rounded-full text-xs font-bold border transition-all ${
                 activeCategory === cat
-                  ? 'bg-gradient-to-r from-[#2563EB] to-[#06B6D4] text-white border-transparent shadow-md shadow-sky-500/30'
-                  : 'bg-white dark:bg-navy-900 text-slate-700 dark:text-slate-200 border-sky-200 dark:border-navy-700 hover:border-sky-400'
+                  ? 'bg-[#1870B0] text-white border-[#1870B0] shadow-sm'
+                  : 'bg-white dark:bg-[#132038] text-[#122347] dark:text-[#CBD5E1] border-[#E2E8F0] dark:border-[#1E3254] hover:border-[#1870B0] dark:hover:border-[#38BDF8]'
               }`}
             >
               {cat}
@@ -110,32 +108,32 @@ export default function SampleGallerySection() {
                 transition={{ duration: 0.28 }}
                 whileHover={{ y: -4 }}
                 onClick={() => setSelectedIndex(idx)}
-                className="group text-left rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:border-[#1870B0]/50 dark:hover:border-slate-700 transition-colors flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-[#1870B0]"
+                className="group text-left rounded-2xl bg-white dark:bg-[#132038] border border-[#E2E8F0] dark:border-[#1E3254] overflow-hidden shadow-sm hover:shadow-md hover:border-[#1870B0]/50 dark:hover:border-[#38BDF8]/50 transition-all flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-[#1870B0]"
               >
                 <div>
-                  <div className="relative aspect-[4/4] w-full bg-[#EDF4FA] dark:bg-slate-800/80 overflow-hidden border-b border-[#D5E3F0] dark:border-slate-800 flex items-center justify-center p-1.5">
+                  <div className="relative aspect-[4/4] w-full bg-[#F8FAFC] dark:bg-[#0F1A2E] overflow-hidden border-b border-[#E2E8F0] dark:border-[#1E3254] flex items-center justify-center p-1.5">
                     <img
                       src={item.src}
                       alt={`${item.title} — ${item.placement}`}
                       loading="lazy"
                       className="w-full h-full object-contain object-center group-hover:scale-[1.03] transition-transform duration-300"
                     />
-                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-[#182850] dark:text-slate-200">
+                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 dark:bg-[#0F1A2E]/95 border border-[#E2E8F0] dark:border-[#1E3254] text-[11px] font-semibold text-[#122347] dark:text-[#F8FAFC] shadow-sm">
                       {item.category}
                     </span>
-                    <span className="absolute bottom-3 right-3 w-8 h-8 rounded-lg bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+                    <span className="absolute bottom-3 right-3 w-8 h-8 rounded-lg bg-white/95 dark:bg-[#0F1A2E]/90 border border-[#E2E8F0] dark:border-[#1E3254] flex items-center justify-center text-[#122347] dark:text-[#38BDF8] opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity shadow-sm">
                       <Expand className="w-4 h-4" />
                     </span>
                   </div>
 
                   <div className="p-5">
-                    <div className="text-[11px] font-medium text-[#1870B0] dark:text-sky-400 mb-1">
+                    <div className="text-[11px] font-semibold text-[#1870B0] dark:text-[#38BDF8] mb-1">
                       {item.placement}
                     </div>
-                    <h3 className="font-display text-base font-bold text-[#182850] dark:text-white leading-snug">
+                    <h3 className="font-display text-base font-bold text-[#122347] dark:text-[#F8FAFC] leading-snug">
                       {item.title}
                     </h3>
-                    <p className="mt-1 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                    <p className="mt-1 text-xs text-[#475569] dark:text-[#CBD5E1] leading-relaxed">
                       {item.desc}
                     </p>
                   </div>
@@ -148,7 +146,7 @@ export default function SampleGallerySection() {
         <div className="mt-10 text-center">
           <a
             href="#quote"
-            className="btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-lg text-sm font-semibold"
+            className="btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold"
           >
             <span>Request Sample Kit</span>
             <ArrowRight className="w-4 h-4" />
@@ -165,7 +163,7 @@ export default function SampleGallerySection() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-[#0A1120]/85 backdrop-blur-sm flex items-center justify-center p-4"
             role="dialog"
             aria-modal="true"
             aria-label={selectedItem.title}
@@ -176,29 +174,29 @@ export default function SampleGallerySection() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.94, y: 12 }}
               transition={{ duration: 0.22 }}
-              className="relative w-full max-w-4xl rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 overflow-hidden shadow-2xl"
+              className="relative w-full max-w-4xl rounded-2xl bg-white dark:bg-[#132038] border border-[#E2E8F0] dark:border-[#1E3254] overflow-hidden shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 dark:border-slate-800">
+              <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#E2E8F0] dark:border-[#1E3254]">
                 <div>
-                  <span className="text-[11px] text-[#1870B0] dark:text-sky-400 font-semibold block">
+                  <span className="text-[11px] text-[#1870B0] dark:text-[#38BDF8] font-semibold block">
                     {selectedItem.category} • {selectedItem.placement}
                   </span>
-                  <h3 className="font-display text-sm sm:text-base font-bold text-[#182850] dark:text-white">
+                  <h3 className="font-display text-sm sm:text-base font-bold text-[#122347] dark:text-[#F8FAFC]">
                     {selectedItem.title}
                   </h3>
                 </div>
                 <button
                   type="button"
                   onClick={() => setSelectedIndex(null)}
-                  className="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800"
+                  className="p-2 rounded-lg text-[#475569] hover:text-[#122347] dark:text-[#CBD5E1] dark:hover:text-white hover:bg-[#F1F5F9] dark:hover:bg-[#1E3254]"
                   aria-label="Close image preview"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
-              <div className="relative bg-slate-100 dark:bg-slate-950 flex items-center justify-center max-h-[70vh]">
+              <div className="relative bg-[#F1F5F9] dark:bg-[#0A1120] flex items-center justify-center max-h-[70vh]">
                 <img
                   src={selectedItem.src}
                   alt={selectedItem.title}
@@ -212,7 +210,7 @@ export default function SampleGallerySection() {
                       onClick={() =>
                         setSelectedIndex((prev) => (prev - 1 + filteredItems.length) % filteredItems.length)
                       }
-                      className="absolute left-3 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-white/90 dark:bg-slate-900/90 text-[#182850] dark:text-white border border-slate-200 dark:border-slate-700 shadow"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-white/95 dark:bg-[#132038]/95 text-[#122347] dark:text-white border border-[#E2E8F0] dark:border-[#1E3254] shadow"
                       aria-label="Previous image"
                     >
                       <ChevronLeft className="w-5 h-5" />
@@ -220,7 +218,7 @@ export default function SampleGallerySection() {
                     <button
                       type="button"
                       onClick={() => setSelectedIndex((prev) => (prev + 1) % filteredItems.length)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-white/90 dark:bg-slate-900/90 text-[#182850] dark:text-white border border-slate-200 dark:border-slate-700 shadow"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-white/95 dark:bg-[#132038]/95 text-[#122347] dark:text-white border border-[#E2E8F0] dark:border-[#1E3254] shadow"
                       aria-label="Next image"
                     >
                       <ChevronRight className="w-5 h-5" />
@@ -229,9 +227,9 @@ export default function SampleGallerySection() {
                 )}
               </div>
 
-              <div className="px-5 py-3.5 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
+              <div className="px-5 py-3.5 border-t border-[#E2E8F0] dark:border-[#1E3254] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#475569] dark:text-[#CBD5E1]">
                 <span>{selectedItem.desc}</span>
-                <span className="text-slate-500 shrink-0">
+                <span className="text-[#64748B] dark:text-[#94A3B8] font-semibold shrink-0">
                   {selectedIndex + 1} / {filteredItems.length}
                 </span>
               </div>

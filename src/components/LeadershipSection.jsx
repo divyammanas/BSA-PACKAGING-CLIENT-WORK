@@ -8,11 +8,11 @@ export default function LeadershipSection() {
   return (
     <section
       id="leadership"
-      className="bg-gradient-to-b from-[#0E2152] to-[#0A1638] text-white pt-16 pb-14 border-t border-sky-400/20"
+      className="bg-[#0F1A2E] text-[#F8FAFC] pt-16 pb-14 border-t border-[#1E3254]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* Vibrant Heading */}
+        {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -22,9 +22,9 @@ export default function LeadershipSection() {
         >
           <h2 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight uppercase">
             <span className="text-white">Meet Our </span>
-            <span className="text-gradient-warm">Leadership</span>
+            <span className="text-[#38BDF8]">Leadership</span>
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-[#2563EB] via-[#06B6D4] to-[#F97316] mx-auto mt-3 rounded-full" />
+          <div className="w-16 h-1 bg-[#1870B0] mx-auto mt-3 rounded-full" />
         </motion.div>
 
         {/* 2 Director Cards */}
@@ -40,7 +40,7 @@ export default function LeadershipSection() {
               className="flex flex-col sm:flex-row items-center sm:items-center gap-6 text-center sm:text-left"
             >
               {/* Rounded Square Portrait Frame */}
-              <div className="w-40 h-40 sm:w-44 sm:h-44 rounded-2xl overflow-hidden bg-white border-2 border-[#1870B0]/60 shadow-lg shrink-0">
+              <div className="w-40 h-40 sm:w-44 sm:h-44 rounded-2xl overflow-hidden bg-white border-2 border-[#38BDF8]/50 shadow-lg shrink-0">
                 <img
                   src={member.photo}
                   alt={`${member.name} — ${member.role}`}
@@ -57,10 +57,10 @@ export default function LeadershipSection() {
                 <p className="text-xs font-bold uppercase tracking-wider text-[#38BDF8]">
                   {member.role}
                 </p>
-                <p className="text-sm text-slate-300 leading-relaxed max-w-xs mx-auto sm:mx-0">
+                <p className="text-sm text-[#CBD5E1] leading-relaxed max-w-xs mx-auto sm:mx-0">
                   {member.bio}
                 </p>
-                <div className="w-8 h-0.5 bg-white/25 mx-auto sm:mx-0 pt-1 rounded-full" />
+                <div className="w-8 h-0.5 bg-[#1870B0] mx-auto sm:mx-0 pt-1 rounded-full" />
               </div>
             </motion.div>
           ))}

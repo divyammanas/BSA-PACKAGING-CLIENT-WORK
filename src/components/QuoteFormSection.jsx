@@ -172,13 +172,13 @@ ${formData.message || 'No additional notes'}`;
   };
 
   const inputBaseClass =
-    'w-full px-3.5 py-2.5 rounded-lg text-base sm:text-sm bg-white dark:bg-slate-800 border text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1870B0]/30 focus:border-[#1870B0] transition-colors';
+    'w-full px-3.5 py-2.5 rounded-lg text-base sm:text-sm bg-white dark:bg-[#0F1A2E] border text-[#122347] dark:text-[#F8FAFC] placeholder-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#1870B0]/30 focus:border-[#1870B0] dark:focus:border-[#38BDF8] transition-colors';
 
   return (
     <section id="quote" className="py-16 md:py-24 section-light-primary transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* Vibrant Section Header */}
+        {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -186,13 +186,13 @@ ${formData.message || 'No additional notes'}`;
           transition={{ duration: 0.45 }}
           className="max-w-2xl mx-auto text-center mb-12"
         >
-          <span className="section-pill-warm mb-3">
+          <span className="section-pill mb-3">
             {formConfig.badge}
           </span>
-          <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#0F2758] dark:text-white tracking-tight">
+          <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#122347] dark:text-[#F8FAFC] tracking-tight">
             {formConfig.title}
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+          <p className="mt-3 text-sm sm:text-base text-[#475569] dark:text-[#CBD5E1]">
             {formConfig.subtitle}
           </p>
         </motion.div>
@@ -202,30 +202,30 @@ ${formData.message || 'No additional notes'}`;
 
           {/* Left Column: Direct Factory Contact Card */}
           <div className="lg:col-span-5 flex flex-col gap-5">
-            <div className="relative overflow-hidden p-6 sm:p-8 rounded-2xl bg-gradient-to-b from-sky-50/70 via-white to-white dark:from-navy-900 dark:to-navy-900 border border-sky-200 dark:border-sky-500/30 shadow-md shadow-sky-900/5">
-              <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#2563EB] via-[#06B6D4] to-[#10B981]" />
-              <div className="text-xs uppercase tracking-wider font-bold text-[#0284C7] dark:text-sky-400 mb-2">
+            <div className="relative overflow-hidden p-6 sm:p-8 rounded-2xl bg-[#F8FAFC] dark:bg-[#132038] border border-[#E2E8F0] dark:border-[#1E3254] shadow-sm">
+              <div className="absolute top-0 left-0 right-0 h-1 bg-[#122347] dark:bg-[#38BDF8]" />
+              <div className="text-xs uppercase tracking-wider font-bold text-[#1870B0] dark:text-[#38BDF8] mb-2">
                 Direct Factory Desk
               </div>
 
-              <h3 className="font-display text-xl font-bold text-[#182850] dark:text-white">
+              <h3 className="font-display text-xl font-bold text-[#122347] dark:text-[#F8FAFC]">
                 BSA Packaging
               </h3>
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+              <p className="mt-1 text-xs text-[#475569] dark:text-[#94A3B8]">
                 GST Registered Flexible Packaging &amp; Spout Fixing Unit
               </p>
 
               <div className="mt-6 space-y-5 text-sm">
                 {/* Phone */}
                 <div className="flex items-start gap-3.5">
-                  <div className="w-9 h-9 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center shrink-0 text-[#1870B0] dark:text-sky-400">
+                  <div className="w-9 h-9 rounded-lg bg-[#EAF3FA] dark:bg-[#1870B0]/20 border border-[#1870B0]/15 dark:border-[#1E3254] flex items-center justify-center shrink-0 text-[#1870B0] dark:text-[#38BDF8]">
                     <Phone className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-xs text-slate-500 dark:text-slate-400 block">Phone / WhatsApp</span>
+                    <span className="text-xs text-[#64748B] dark:text-[#94A3B8] block">Phone / WhatsApp</span>
                     <a
                       href={`tel:${siteData.company.contact.phoneRaw}`}
-                      className="font-semibold text-base text-[#182850] dark:text-white hover:text-[#1870B0] dark:hover:text-sky-400 transition-colors"
+                      className="font-semibold text-base text-[#122347] dark:text-white hover:text-[#1870B0] dark:hover:text-[#38BDF8] transition-colors"
                     >
                       {siteData.company.contact.phone}
                     </a>
@@ -234,14 +234,14 @@ ${formData.message || 'No additional notes'}`;
 
                 {/* Email */}
                 <div className="flex items-start gap-3.5">
-                  <div className="w-9 h-9 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center shrink-0 text-[#1870B0] dark:text-sky-400">
+                  <div className="w-9 h-9 rounded-lg bg-[#EAF3FA] dark:bg-[#1870B0]/20 border border-[#1870B0]/15 dark:border-[#1E3254] flex items-center justify-center shrink-0 text-[#1870B0] dark:text-[#38BDF8]">
                     <Mail className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-xs text-slate-500 dark:text-slate-400 block">Commercial &amp; RFQ Email</span>
+                    <span className="text-xs text-[#64748B] dark:text-[#94A3B8] block">Commercial &amp; RFQ Email</span>
                     <a
                       href={`mailto:${siteData.company.contact.salesEmail}`}
-                      className="font-medium text-sm text-[#1870B0] dark:text-sky-400 hover:underline break-all"
+                      className="font-medium text-sm text-[#1870B0] dark:text-[#38BDF8] hover:underline break-all"
                     >
                       {siteData.company.contact.salesEmail}
                     </a>
@@ -250,27 +250,27 @@ ${formData.message || 'No additional notes'}`;
 
                 {/* Factory Address & Google Maps Link */}
                 <div className="flex items-start gap-3.5">
-                  <div className="w-9 h-9 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center shrink-0 text-[#1870B0] dark:text-sky-400">
+                  <div className="w-9 h-9 rounded-lg bg-[#EAF3FA] dark:bg-[#1870B0]/20 border border-[#1870B0]/15 dark:border-[#1E3254] flex items-center justify-center shrink-0 text-[#1870B0] dark:text-[#38BDF8]">
                     <MapPin className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-xs text-slate-500 dark:text-slate-400 block">Factory Address</span>
-                    <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed mt-0.5">
+                    <span className="text-xs text-[#64748B] dark:text-[#94A3B8] block">Factory Address</span>
+                    <p className="text-xs sm:text-sm text-[#475569] dark:text-[#CBD5E1] leading-relaxed mt-0.5">
                       {siteData.company.address.full}
                     </p>
                     <div className="mt-2 flex flex-wrap items-center gap-3">
                       <a
                         href="#facility-map"
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#1870B0] dark:text-sky-400 hover:underline"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#1870B0] dark:text-[#38BDF8] hover:underline"
                       >
                         <span>View Street Map</span>
                       </a>
-                      <span className="text-slate-300 dark:text-slate-700">•</span>
+                      <span className="text-[#CBD5E1] dark:text-[#2E456B]">•</span>
                       <a
                         href={siteData.company.address.googleMapsUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#1870B0] dark:text-sky-400 hover:underline"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#1870B0] dark:text-[#38BDF8] hover:underline"
                       >
                         <span>Open in Google Maps</span>
                         <ExternalLink className="w-3 h-3" />
@@ -281,24 +281,24 @@ ${formData.message || 'No additional notes'}`;
 
                 {/* Working Hours */}
                 <div className="flex items-start gap-3.5">
-                  <div className="w-9 h-9 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center shrink-0 text-[#1870B0] dark:text-sky-400">
+                  <div className="w-9 h-9 rounded-lg bg-[#EAF3FA] dark:bg-[#1870B0]/20 border border-[#1870B0]/15 dark:border-[#1E3254] flex items-center justify-center shrink-0 text-[#1870B0] dark:text-[#38BDF8]">
                     <Clock className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-xs text-slate-500 dark:text-slate-400 block">Operating Hours</span>
-                    <p className="font-medium text-slate-700 dark:text-slate-300 text-xs sm:text-sm mt-0.5">
+                    <span className="text-xs text-[#64748B] dark:text-[#94A3B8] block">Operating Hours</span>
+                    <p className="font-medium text-[#122347] dark:text-[#CBD5E1] text-xs sm:text-sm mt-0.5">
                       {siteData.company.contact.workingHours}
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-7 pt-5 border-t border-slate-200 dark:border-slate-800">
+              <div className="mt-7 pt-5 border-t border-[#E2E8F0] dark:border-[#1E3254]">
                 <a
                   href={`https://wa.me/${siteData.company.contact.whatsappNumber}?text=${encodeURIComponent(siteData.company.contact.whatsappDefaultText)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-bold bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white shadow-md shadow-emerald-500/25 transition-all"
+                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-bold bg-[#059669] hover:bg-[#047857] text-white shadow-sm transition-all"
                 >
                   <MessageSquare className="w-4 h-4" />
                   <span>Chat Directly on WhatsApp</span>
@@ -307,12 +307,12 @@ ${formData.message || 'No additional notes'}`;
             </div>
 
             {/* Service Commitments */}
-            <div className="p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs space-y-2 shadow-sm">
-              <div className="flex items-center gap-2 font-semibold text-[#182850] dark:text-white">
-                <ShieldCheck className="w-4 h-4 text-[#1870B0] dark:text-sky-400 shrink-0" />
+            <div className="p-5 rounded-2xl bg-[#F8FAFC] dark:bg-[#132038] border border-[#E2E8F0] dark:border-[#1E3254] text-xs space-y-2 shadow-sm">
+              <div className="flex items-center gap-2 font-semibold text-[#122347] dark:text-[#F8FAFC]">
+                <ShieldCheck className="w-4 h-4 text-[#059669] dark:text-[#34D399] shrink-0" />
                 <span>B2B Service Commitments</span>
               </div>
-              <ul className="space-y-1 text-slate-600 dark:text-slate-400 pl-6 list-disc">
+              <ul className="space-y-1 text-[#475569] dark:text-[#CBD5E1] pl-6 list-disc">
                 <li>Formal quotations shared within 2–4 business hours.</li>
                 <li>Physical sample kits dispatched across India within 24 hours.</li>
                 <li>Complimentary trial welding on customer-supplied laminate pouches.</li>
@@ -322,25 +322,25 @@ ${formData.message || 'No additional notes'}`;
 
           {/* Right Column: Structured B2B Quote Form */}
           <div className="lg:col-span-7">
-            <div className="relative overflow-hidden p-6 sm:p-8 rounded-2xl bg-white dark:bg-navy-900 border border-orange-200/80 dark:border-orange-500/25 shadow-lg shadow-sky-900/5">
-              <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#F97316] via-[#F59E0B] to-[#06B6D4]" />
+            <div className="relative overflow-hidden p-6 sm:p-8 rounded-2xl bg-[#F8FAFC] dark:bg-[#132038] border border-[#E2E8F0] dark:border-[#1E3254] shadow-md">
+              <div className="absolute top-0 left-0 right-0 h-1 bg-[#1870B0] dark:bg-[#38BDF8]" />
 
               {!isSubmitted ? (
                 <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-                  <div className="border-b border-slate-200 dark:border-slate-800 pb-4 mb-2">
-                    <h3 className="font-display text-lg sm:text-xl font-bold text-[#182850] dark:text-white">
+                  <div className="border-b border-[#E2E8F0] dark:border-[#1E3254] pb-4 mb-2">
+                    <h3 className="font-display text-lg sm:text-xl font-bold text-[#122347] dark:text-[#F8FAFC]">
                       Request Bulk Quotation or Sample Kit
                     </h3>
-                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+                    <p className="text-xs sm:text-sm text-[#475569] dark:text-[#CBD5E1] mt-1">
                       Provide your pouch specifications below. Fields marked with * are required.
                     </p>
                   </div>
 
                   {/* Auto-Loaded Custom Spout Specification Card */}
                   {customSpoutSpec && (
-                    <div className="p-3.5 rounded-xl bg-[#EAF3FA] dark:bg-slate-800 border border-[#1870B0]/35 dark:border-sky-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="p-3.5 rounded-xl bg-[#EAF3FA] dark:bg-[#0F1A2E] border border-[#1870B0]/30 dark:border-[#38BDF8]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div className="flex items-start gap-3">
-                        <div className="w-12 h-12 rounded-lg overflow-hidden bg-white border border-[#D5E3F0] dark:border-slate-600 shrink-0">
+                        <div className="w-12 h-12 rounded-lg overflow-hidden bg-white border border-[#E2E8F0] dark:border-[#1E3254] shrink-0">
                           <img
                             src={customSpoutSpec.previewImage}
                             alt="Customized spout preview"
@@ -348,14 +348,14 @@ ${formData.message || 'No additional notes'}`;
                           />
                         </div>
                         <div className="text-xs">
-                          <span className="font-bold text-[#1870B0] dark:text-sky-400 flex items-center gap-1">
+                          <span className="font-bold text-[#1870B0] dark:text-[#38BDF8] flex items-center gap-1">
                             <SlidersHorizontal className="w-3.5 h-3.5" />
                             Custom Spout Loaded
                           </span>
-                          <p className="font-semibold text-[#182850] dark:text-white mt-0.5">
+                          <p className="font-semibold text-[#122347] dark:text-white mt-0.5">
                             {customSpoutSpec.sizeLabel} • {customSpoutSpec.capType} • {customSpoutSpec.supplyFormatLabel}
                           </p>
-                          <p className="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">
+                          <p className="text-[11px] text-[#475569] dark:text-[#CBD5E1] mt-0.5">
                             {customSpoutSpec.channel}
                             {customSpoutSpec.unitOption ? ` • ${customSpoutSpec.unitOption}` : ''} • Cap: {customSpoutSpec.capColorName}, Nozzle: {customSpoutSpec.nozzleColorName}
                           </p>
@@ -365,14 +365,14 @@ ${formData.message || 'No additional notes'}`;
                         <button
                           type="button"
                           onClick={() => onEditCustomSpec && onEditCustomSpec()}
-                          className="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-900 border border-[#1870B0]/30 text-[#1870B0] dark:text-sky-400 hover:bg-slate-50"
+                          className="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-white dark:bg-[#132038] border border-[#1870B0]/30 text-[#1870B0] dark:text-[#38BDF8] hover:bg-[#EAF3FA]"
                         >
                           Edit
                         </button>
                         <button
                           type="button"
                           onClick={() => onClearCustomSpec && onClearCustomSpec()}
-                          className="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white hover:bg-white/70"
+                          className="p-1.5 rounded-lg text-[#64748B] hover:text-[#122347] dark:text-[#94A3B8] dark:hover:text-white hover:bg-white/70 dark:hover:bg-[#1E3254]"
                           aria-label="Remove custom spout"
                         >
                           <X className="w-4 h-4" />
@@ -384,7 +384,7 @@ ${formData.message || 'No additional notes'}`;
                   {/* Row 1 */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="fullName" className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                      <label htmlFor="fullName" className="block text-xs font-semibold text-[#122347] dark:text-[#CBD5E1] mb-1.5">
                         Full Name *
                       </label>
                       <input
@@ -395,7 +395,7 @@ ${formData.message || 'No additional notes'}`;
                         onChange={handleChange}
                         placeholder="e.g., Rajesh Sharma"
                         className={`${inputBaseClass} ${
-                          errors.fullName ? 'border-rose-500' : 'border-slate-300 dark:border-slate-700'
+                          errors.fullName ? 'border-rose-500' : 'border-[#CBD5E1] dark:border-[#1E3254]'
                         }`}
                       />
                       {errors.fullName && (
@@ -404,7 +404,7 @@ ${formData.message || 'No additional notes'}`;
                     </div>
 
                     <div>
-                      <label htmlFor="companyName" className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                      <label htmlFor="companyName" className="block text-xs font-semibold text-[#122347] dark:text-[#CBD5E1] mb-1.5">
                         Company / Brand Name *
                       </label>
                       <input
@@ -415,7 +415,7 @@ ${formData.message || 'No additional notes'}`;
                         onChange={handleChange}
                         placeholder="e.g., Himalaya Foods Pvt Ltd"
                         className={`${inputBaseClass} ${
-                          errors.companyName ? 'border-rose-500' : 'border-slate-300 dark:border-slate-700'
+                          errors.companyName ? 'border-rose-500' : 'border-[#CBD5E1] dark:border-[#1E3254]'
                         }`}
                       />
                       {errors.companyName && (
@@ -427,7 +427,7 @@ ${formData.message || 'No additional notes'}`;
                   {/* Row 2 */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="phone" className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                      <label htmlFor="phone" className="block text-xs font-semibold text-[#122347] dark:text-[#CBD5E1] mb-1.5">
                         Phone / WhatsApp Number *
                       </label>
                       <input
@@ -438,7 +438,7 @@ ${formData.message || 'No additional notes'}`;
                         onChange={handleChange}
                         placeholder="e.g., +91 98682 26908"
                         className={`${inputBaseClass} ${
-                          errors.phone ? 'border-rose-500' : 'border-slate-300 dark:border-slate-700'
+                          errors.phone ? 'border-rose-500' : 'border-[#CBD5E1] dark:border-[#1E3254]'
                         }`}
                       />
                       {errors.phone && (
@@ -447,7 +447,7 @@ ${formData.message || 'No additional notes'}`;
                     </div>
 
                     <div>
-                      <label htmlFor="email" className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                      <label htmlFor="email" className="block text-xs font-semibold text-[#122347] dark:text-[#CBD5E1] mb-1.5">
                         Business Email (Optional)
                       </label>
                       <input
@@ -457,14 +457,14 @@ ${formData.message || 'No additional notes'}`;
                         value={formData.email}
                         onChange={handleChange}
                         placeholder="procurement@company.com"
-                        className={`${inputBaseClass} border-slate-300 dark:border-slate-700`}
+                        className={`${inputBaseClass} border-[#CBD5E1] dark:border-[#1E3254]`}
                       />
                     </div>
                   </div>
 
                   {/* Row 3 */}
                   <div>
-                    <label htmlFor="location" className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                    <label htmlFor="location" className="block text-xs font-semibold text-[#122347] dark:text-[#CBD5E1] mb-1.5">
                       Plant City &amp; State *
                     </label>
                     <input
@@ -475,7 +475,7 @@ ${formData.message || 'No additional notes'}`;
                       onChange={handleChange}
                       placeholder="e.g., Ahmedabad (Gujarat) or Greater Noida (UP)"
                       className={`${inputBaseClass} ${
-                        errors.location ? 'border-rose-500' : 'border-slate-300 dark:border-slate-700'
+                        errors.location ? 'border-rose-500' : 'border-[#CBD5E1] dark:border-[#1E3254]'
                       }`}
                     />
                     {errors.location && (
@@ -485,7 +485,7 @@ ${formData.message || 'No additional notes'}`;
 
                   {/* Row 4 */}
                   <div>
-                    <label htmlFor="serviceRequired" className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                    <label htmlFor="serviceRequired" className="block text-xs font-semibold text-[#122347] dark:text-[#CBD5E1] mb-1.5">
                       Service Required *
                     </label>
                     <select
@@ -493,7 +493,7 @@ ${formData.message || 'No additional notes'}`;
                       name="serviceRequired"
                       value={formData.serviceRequired}
                       onChange={handleChange}
-                      className={`${inputBaseClass} border-slate-300 dark:border-slate-700`}
+                      className={`${inputBaseClass} border-[#CBD5E1] dark:border-[#1E3254]`}
                     >
                       {formConfig.services.map((svc, i) => (
                         <option key={i} value={svc}>
@@ -506,7 +506,7 @@ ${formData.message || 'No additional notes'}`;
                   {/* Row 5 */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="spoutPreference" className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                      <label htmlFor="spoutPreference" className="block text-xs font-semibold text-[#122347] dark:text-[#CBD5E1] mb-1.5">
                         Spout Preference
                       </label>
                       <select
@@ -514,7 +514,7 @@ ${formData.message || 'No additional notes'}`;
                         name="spoutPreference"
                         value={formData.spoutPreference}
                         onChange={handleChange}
-                        className={`${inputBaseClass} border-slate-300 dark:border-slate-700`}
+                        className={`${inputBaseClass} border-[#CBD5E1] dark:border-[#1E3254]`}
                       >
                         {spoutPreferenceOptions.map((sp, i) => (
                           <option key={i} value={sp}>
@@ -525,7 +525,7 @@ ${formData.message || 'No additional notes'}`;
                     </div>
 
                     <div>
-                      <label htmlFor="supplyFormat" className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                      <label htmlFor="supplyFormat" className="block text-xs font-semibold text-[#122347] dark:text-[#CBD5E1] mb-1.5">
                         Supply Configuration
                       </label>
                       <select
@@ -533,7 +533,7 @@ ${formData.message || 'No additional notes'}`;
                         name="supplyFormat"
                         value={formData.supplyFormat}
                         onChange={handleChange}
-                        className={`${inputBaseClass} border-slate-300 dark:border-slate-700`}
+                        className={`${inputBaseClass} border-[#CBD5E1] dark:border-[#1E3254]`}
                       >
                         {formConfig.supplyFormats.map((sf, i) => (
                           <option key={i} value={sf}>
@@ -546,7 +546,7 @@ ${formData.message || 'No additional notes'}`;
 
                   {/* Row 6 */}
                   <div>
-                    <label htmlFor="approximateQuantity" className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                    <label htmlFor="approximateQuantity" className="block text-xs font-semibold text-[#122347] dark:text-[#CBD5E1] mb-1.5">
                       Estimated Batch / Monthly Volume
                     </label>
                     <select
@@ -554,7 +554,7 @@ ${formData.message || 'No additional notes'}`;
                       name="approximateQuantity"
                       value={formData.approximateQuantity}
                       onChange={handleChange}
-                      className={`${inputBaseClass} border-slate-300 dark:border-slate-700`}
+                      className={`${inputBaseClass} border-[#CBD5E1] dark:border-[#1E3254]`}
                     >
                       {formConfig.quantityRanges.map((q, i) => (
                         <option key={i} value={q}>
@@ -565,23 +565,23 @@ ${formData.message || 'No additional notes'}`;
                   </div>
 
                   {/* Checkbox */}
-                  <div className="p-3.5 rounded-lg bg-white dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex items-start gap-3">
+                  <div className="p-3.5 rounded-lg bg-white dark:bg-[#0F1A2E] border border-[#E2E8F0] dark:border-[#1E3254] flex items-start gap-3">
                     <input
                       type="checkbox"
                       id="requestSamples"
                       name="requestSamples"
                       checked={formData.requestSamples}
                       onChange={handleChange}
-                      className="w-4 h-4 mt-0.5 rounded text-[#1870B0] focus:ring-[#1870B0] border-slate-300"
+                      className="w-4 h-4 mt-0.5 rounded accent-[#1870B0] border-[#CBD5E1]"
                     />
-                    <label htmlFor="requestSamples" className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 cursor-pointer">
-                      <span className="font-semibold text-[#182850] dark:text-white">Request physical sample kit</span> (includes sealed pouch samples, screw-cap spouts, and flip-top spouts).
+                    <label htmlFor="requestSamples" className="text-xs sm:text-sm text-[#475569] dark:text-[#CBD5E1] cursor-pointer">
+                      <span className="font-semibold text-[#122347] dark:text-white">Request physical sample kit</span> (includes sealed pouch samples, screw-cap spouts, and flip-top spouts).
                     </label>
                   </div>
 
                   {/* Notes */}
                   <div>
-                    <label htmlFor="message" className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                    <label htmlFor="message" className="block text-xs font-semibold text-[#122347] dark:text-[#CBD5E1] mb-1.5">
                       Product Details / Additional Notes (Optional)
                     </label>
                     <textarea
@@ -591,7 +591,7 @@ ${formData.message || 'No additional notes'}`;
                       value={formData.message}
                       onChange={handleChange}
                       placeholder="e.g., 200ml mango pulp stand-up pouches, 15mm spout fixing required in Gujarat."
-                      className={`${inputBaseClass} border-slate-300 dark:border-slate-700`}
+                      className={`${inputBaseClass} border-[#CBD5E1] dark:border-[#1E3254]`}
                     ></textarea>
                   </div>
 
@@ -600,7 +600,7 @@ ${formData.message || 'No additional notes'}`;
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="btn-vibrant flex-1 py-3.5 px-5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-60"
+                      className="btn-primary flex-1 py-3.5 px-5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-60"
                     >
                       <Send className="w-4 h-4" />
                       <span>{isSubmitting ? 'Submitting...' : 'Submit Quote Request'}</span>
@@ -610,49 +610,49 @@ ${formData.message || 'No additional notes'}`;
                       href={generateWhatsAppLink()}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="py-3 px-5 rounded-lg font-semibold text-sm bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-emerald-700 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-700 transition-colors flex items-center justify-center gap-2"
+                      className="py-3 px-5 rounded-xl font-semibold text-sm bg-[#059669] hover:bg-[#047857] text-white shadow-sm transition-colors flex items-center justify-center gap-2"
                     >
                       <MessageSquare className="w-4 h-4" />
                       <span>Send via WhatsApp</span>
                     </a>
                   </div>
 
-                  <p className="text-xs text-slate-500 dark:text-slate-400 text-center">
+                  <p className="text-xs text-[#64748B] dark:text-[#94A3B8] text-center">
                     Direct B2B inquiry. Responses sent via official phone, WhatsApp, or email.
                   </p>
                 </form>
               ) : (
                 <div className="py-8 text-center space-y-5">
-                  <div className="w-14 h-14 mx-auto rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-300 dark:border-emerald-700 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+                  <div className="w-14 h-14 mx-auto rounded-full bg-[#ECFDF5] dark:bg-[#059669]/20 border border-[#A7F3D0] dark:border-[#10B981]/40 flex items-center justify-center text-[#059669] dark:text-[#34D399]">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
 
                   <div>
-                    <h3 className="font-display text-2xl font-bold text-[#182850] dark:text-white">
+                    <h3 className="font-display text-2xl font-bold text-[#122347] dark:text-white">
                       Inquiry Received
                     </h3>
-                    <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto">
-                      Thank you, <strong className="text-[#182850] dark:text-white">{formData.fullName}</strong>. Your inquiry for{' '}
-                      <span className="font-semibold text-[#1870B0] dark:text-sky-400">{formData.companyName}</span> has been prepared.
+                    <p className="mt-2 text-sm text-[#475569] dark:text-[#CBD5E1] max-w-md mx-auto">
+                      Thank you, <strong className="text-[#122347] dark:text-white">{formData.fullName}</strong>. Your inquiry for{' '}
+                      <span className="font-semibold text-[#1870B0] dark:text-[#38BDF8]">{formData.companyName}</span> has been prepared.
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-left max-w-md mx-auto space-y-1.5 text-slate-700 dark:text-slate-300">
+                  <div className="p-4 rounded-xl bg-white dark:bg-[#0F1A2E] border border-[#E2E8F0] dark:border-[#1E3254] text-xs text-left max-w-md mx-auto space-y-1.5 text-[#475569] dark:text-[#CBD5E1]">
                     {submittedQuoteId && (
-                      <div><span className="text-slate-500">Reference ID:</span> <strong className="text-[#0284C7] dark:text-sky-400">{submittedQuoteId}</strong></div>
+                      <div><span className="text-[#64748B] dark:text-[#94A3B8]">Reference ID:</span> <strong className="text-[#1870B0] dark:text-[#38BDF8]">{submittedQuoteId}</strong></div>
                     )}
-                    <div><span className="text-slate-500">Service:</span> {formData.serviceRequired}</div>
-                    <div><span className="text-slate-500">Spout:</span> {formData.spoutPreference}</div>
-                    <div><span className="text-slate-500">Format:</span> {formData.supplyFormat}</div>
+                    <div><span className="text-[#64748B] dark:text-[#94A3B8]">Service:</span> {formData.serviceRequired}</div>
+                    <div><span className="text-[#64748B] dark:text-[#94A3B8]">Spout:</span> {formData.spoutPreference}</div>
+                    <div><span className="text-[#64748B] dark:text-[#94A3B8]">Format:</span> {formData.supplyFormat}</div>
                     {customSpoutSpec && (
                       <div>
-                        <span className="text-slate-500">Custom Spec:</span>{' '}
+                        <span className="text-[#64748B] dark:text-[#94A3B8]">Custom Spec:</span>{' '}
                         {customSpoutSpec.sizeLabel} • {customSpoutSpec.capType}
                         {customSpoutSpec.unitOption ? ` (${customSpoutSpec.unitOption})` : ''} • Cap: {customSpoutSpec.capColorName}, Nozzle: {customSpoutSpec.nozzleColorName}
                       </div>
                     )}
-                    <div><span className="text-slate-500">Volume:</span> {formData.approximateQuantity}</div>
-                    <div><span className="text-slate-500">Location:</span> {formData.location}</div>
+                    <div><span className="text-[#64748B] dark:text-[#94A3B8]">Volume:</span> {formData.approximateQuantity}</div>
+                    <div><span className="text-[#64748B] dark:text-[#94A3B8]">Location:</span> {formData.location}</div>
                   </div>
 
                   <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -660,7 +660,7 @@ ${formData.message || 'No additional notes'}`;
                       href={generateWhatsAppLink()}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-primary w-full sm:w-auto inline-flex items-center justify-center gap-2 py-3 px-5 rounded-lg font-semibold text-sm"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl font-semibold text-sm bg-[#059669] hover:bg-[#047857] text-white shadow-sm transition-colors"
                     >
                       <MessageSquare className="w-4 h-4" />
                       <span>Send Summary on WhatsApp</span>
@@ -669,7 +669,7 @@ ${formData.message || 'No additional notes'}`;
                     <button
                       type="button"
                       onClick={() => setIsSubmitted(false)}
-                      className="w-full sm:w-auto py-3 px-5 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
+                      className="w-full sm:w-auto py-3 px-5 rounded-xl text-xs font-semibold text-[#122347] dark:text-[#F8FAFC] bg-white dark:bg-[#0F1A2E] border border-[#E2E8F0] dark:border-[#1E3254] hover:bg-[#F1F5F9] dark:hover:bg-[#1E3254] transition-colors"
                     >
                       Submit Another Inquiry
                     </button>

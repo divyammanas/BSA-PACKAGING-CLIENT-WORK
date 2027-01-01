@@ -10,14 +10,14 @@ export default function Footer() {
   const { socialLinks, contact, address, gstin } = siteData.company;
 
   return (
-    <footer className="relative bg-gradient-to-b from-[#0A1638] to-[#060E24] text-slate-200 border-t border-sky-400/20 pt-14 pb-10">
-      <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#2563EB] via-[#06B6D4] to-[#F97316]" />
+    <footer className="relative bg-[#0A1120] text-[#CBD5E1] border-t border-[#1E3254] pt-14 pb-10">
+      <div className="absolute top-0 left-0 right-0 h-[2px] bg-[#1870B0]" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Top 4-Column Corporate Footer Layout */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 pb-10 border-b border-white/10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 pb-10 border-b border-[#1E3254]">
 
-          {/* Col 1: Bigger Official Logo + Summary + Social Buttons */}
+          {/* Col 1: Official Logo + Summary + Social Buttons */}
           <div className="space-y-4">
             <div className="inline-block bg-white px-4 py-2.5 rounded-xl shadow-sm">
               <img
@@ -27,7 +27,7 @@ export default function Footer() {
               />
             </div>
 
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-xs">
+            <p className="text-xs sm:text-sm text-[#94A3B8] leading-relaxed max-w-xs">
               BSA Packaging delivers direct spout supply, precision pouch sealing, NRV valves &amp; handles, and Pan-India on-site contract job work.
             </p>
 
@@ -45,7 +45,7 @@ export default function Footer() {
                   aria-label={label}
                   target={href !== '#' ? '_blank' : undefined}
                   rel={href !== '#' ? 'noopener noreferrer' : undefined}
-                  className="w-9 h-9 rounded-full bg-gradient-to-br from-[#2563EB] to-[#06B6D4] hover:from-[#F97316] hover:to-[#F59E0B] text-white flex items-center justify-center shadow-md transition-all"
+                  className="w-9 h-9 rounded-full bg-[#132038] border border-[#1E3254] hover:bg-[#1870B0] hover:border-[#1870B0] text-[#E2E8F0] hover:text-white flex items-center justify-center transition-all"
                 >
                   <Icon className="w-4 h-4" />
                 </a>
@@ -58,7 +58,7 @@ export default function Footer() {
             <h4 className="font-display text-xs font-bold text-[#38BDF8] uppercase tracking-wider mb-4">
               Navigation
             </h4>
-            <ul className="space-y-2.5 text-sm text-slate-300">
+            <ul className="space-y-2.5 text-sm text-[#CBD5E1]">
               <li>
                 <a href="#" className="hover:text-white transition-colors">
                   Home
@@ -79,7 +79,7 @@ export default function Footer() {
             <h4 className="font-display text-xs font-bold text-[#38BDF8] uppercase tracking-wider mb-4">
               Products &amp; Services
             </h4>
-            <ul className="space-y-2.5 text-sm text-slate-300">
+            <ul className="space-y-2.5 text-sm text-[#CBD5E1]">
               <li>
                 <a href="#services" className="hover:text-white transition-colors">
                   Direct Spout Supply
@@ -113,9 +113,9 @@ export default function Footer() {
             <h4 className="font-display text-xs font-bold text-[#38BDF8] uppercase tracking-wider mb-4">
               Quick Links
             </h4>
-            <ul className="space-y-2.5 text-sm text-slate-300">
+            <ul className="space-y-2.5 text-sm text-[#CBD5E1]">
               <li>
-                <a href="#quote" className="hover:text-white transition-colors font-medium text-white">
+                <a href="#quote" className="hover:text-[#38BDF8] transition-colors font-medium text-white">
                   Request Bulk Quote
                 </a>
               </li>
@@ -143,15 +143,15 @@ export default function Footer() {
               <li className="pt-1">
                 <a
                   href="#admin"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-300 hover:text-amber-300 transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#94A3B8] hover:text-[#38BDF8] transition-colors"
                 >
                   <span>Admin Panel</span>
                   <ExternalLink className="w-3 h-3" />
                 </a>
               </li>
               <li className="pt-1">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-white/10 border border-white/15 text-xs text-slate-200">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#059669]/15 border border-[#10B981]/30 text-xs text-[#34D399]">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#34D399]" />
                   <span>GSTIN: {gstin}</span>
                 </span>
               </li>
@@ -160,18 +160,18 @@ export default function Footer() {
 
         </div>
 
-        {/* Contact Info Strip with Circular Icon Badges (Matching Reference) */}
-        <div className="py-8 border-b border-white/10 grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* Contact Info Strip */}
+        <div className="py-8 border-b border-[#1E3254] grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Phone */}
           <a
             href={`tel:${contact.phoneRaw}`}
             className="flex items-center gap-3.5 group"
           >
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#2563EB] to-[#06B6D4] text-white flex items-center justify-center shrink-0 group-hover:from-[#F97316] group-hover:to-[#F59E0B] shadow-md transition-all">
+            <div className="w-10 h-10 rounded-full bg-[#1870B0] text-white flex items-center justify-center shrink-0 group-hover:bg-[#38BDF8] group-hover:text-[#0A1120] shadow-md transition-all">
               <Phone className="w-4 h-4" />
             </div>
             <div>
-              <div className="text-[11px] uppercase tracking-wider text-slate-400">Call / WhatsApp</div>
+              <div className="text-[11px] uppercase tracking-wider text-[#94A3B8]">Call / WhatsApp</div>
               <div className="text-sm font-semibold text-white">{contact.phone}</div>
             </div>
           </a>
@@ -181,11 +181,11 @@ export default function Footer() {
             href={`mailto:${contact.salesEmail}`}
             className="flex items-center gap-3.5 group"
           >
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#06B6D4] to-[#10B981] text-white flex items-center justify-center shrink-0 group-hover:from-[#F97316] group-hover:to-[#F59E0B] shadow-md transition-all">
+            <div className="w-10 h-10 rounded-full bg-[#1870B0] text-white flex items-center justify-center shrink-0 group-hover:bg-[#38BDF8] group-hover:text-[#0A1120] shadow-md transition-all">
               <Mail className="w-4 h-4" />
             </div>
             <div>
-              <div className="text-[11px] uppercase tracking-wider text-slate-400">Email Inquiry</div>
+              <div className="text-[11px] uppercase tracking-wider text-[#94A3B8]">Email Inquiry</div>
               <div className="text-sm font-semibold text-white break-all">{contact.salesEmail}</div>
             </div>
           </a>
@@ -197,18 +197,18 @@ export default function Footer() {
             rel="noopener noreferrer"
             className="flex items-start gap-3.5 group"
           >
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#F97316] to-[#F59E0B] text-white flex items-center justify-center shrink-0 group-hover:from-[#2563EB] group-hover:to-[#06B6D4] shadow-md transition-all">
+            <div className="w-10 h-10 rounded-full bg-[#1870B0] text-white flex items-center justify-center shrink-0 group-hover:bg-[#38BDF8] group-hover:text-[#0A1120] shadow-md transition-all">
               <MapPin className="w-4 h-4" />
             </div>
             <div>
-              <div className="text-[11px] uppercase tracking-wider text-slate-400">Factory Address</div>
-              <div className="text-xs sm:text-sm text-slate-200 leading-snug">{address.full}</div>
+              <div className="text-[11px] uppercase tracking-wider text-[#94A3B8]">Factory Address</div>
+              <div className="text-xs sm:text-sm text-[#CBD5E1] leading-snug">{address.full}</div>
             </div>
           </a>
         </div>
 
         {/* Bottom Copyright Bar */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#94A3B8]">
           <div>
             &copy; {new Date().getFullYear()} BSA Packaging — All rights reserved. Greater Noida (West), U.P.
           </div>
@@ -218,7 +218,7 @@ export default function Footer() {
             <button
               type="button"
               onClick={scrollToTop}
-              className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors"
+              className="p-2 rounded-lg bg-[#132038] hover:bg-[#1870B0] text-[#E2E8F0] hover:text-white border border-[#1E3254] transition-colors"
               aria-label="Scroll back to top"
             >
               <ArrowUp className="w-4 h-4" />

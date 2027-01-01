@@ -8,24 +8,22 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Swiss Precision Industrial — exact match to the BSA Packaging logo
         brand: {
-          blue: '#0284C7',      // Vivid Cerulean / Sky Blue from BSA Logo
-          blueHover: '#0369A1', // Rich Cobalt hover
-          cobalt: '#2563EB',    // Electric Cobalt Blue
-          cyan: '#06B6D4',      // Energetic Cyan
-          amber: '#F59E0B',     // Vibrant Amber
-          orange: '#F97316',    // Energetic Sunset Orange
-          teal: '#0D9488',      // Fresh Teal
-          blueLight: '#E0F2FE', // Luminous Sky tint
-          navy: '#132758',      // Rich Sapphire Navy
-          navyDark: '#0B1633',  // Deep Royal Sapphire for dark surfaces
+          blue: '#1870B0',      // Exact BSA Logo Royal Blue
+          blueHover: '#125A8F', // Rich Cobalt Hover
+          blueLight: '#EAF3FA', // Crisp Ice-Blue Tint
+          navy: '#122347',      // Exact BSA Logo Deep Navy
+          navyDark: '#0A1120',  // Midnight Slate (Dark Mode Base)
+          sky: '#38BDF8',       // Crisp Cerulean (Dark Mode Accent)
+          trust: '#059669',     // Emerald (WhatsApp / Verified Trust only)
         },
         navy: {
-          950: '#09132B',       // Vibrant Midnight Sapphire
-          900: '#102046',       // Elevated card sapphire bg
-          850: '#162C5E',       // Surface sapphire
-          800: '#1E3A73',
-          700: '#2A4B8D',
+          950: '#0A1120',       // Dark Mode Base
+          900: '#0F1A2E',       // Dark Alternating Section
+          850: '#132038',       // Dark Card Surface
+          800: '#1E3254',       // Dark Hairline Border
+          700: '#2E456B',
         },
       },
       fontFamily: {

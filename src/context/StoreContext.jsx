@@ -2,6 +2,8 @@ import React, { createContext, useContext, useState, useEffect, useCallback } fr
 import {
   collection,
   doc,
+  getDoc,
+  getDocs,
   setDoc,
   updateDoc,
   deleteDoc,
@@ -15,6 +17,24 @@ import { siteData } from '../data/siteData';
 import { useAuth } from './AuthContext';
 
 const StoreContext = createContext();
+
+// Helper: before writing/editing/deleting a single item in a Firestore collection
+// that hasn't been seeded yet, seed all default items from siteData.js so unedited
+// sibling items (like Flip-Top Spouts) never disappear when Firestore switches from empty -> non-empty!
+async function ensureCollectionSeeded(collectionName, defaultItems, getId, orderFn) {
+  if (!db) return;
+  const snap = await getDocs(collection(db, collectionName));
+  if (!snap.empty) return;
+  const batch = writeBatch(db);
+  defaultItems.forEach((item, idx) => {
+    const id = getId(item, idx);
+    batch.set(doc(db, collectionName, id), {
+      ...item,
+      order: orderFn ? orderFn(idx) : idx
+    });
+  });
+  await batch.commit();
+}
 
 export function StoreProvider({ children }) {
   const { isAuthenticated } = useAuth();
@@ -30,7 +50,7 @@ export function StoreProvider({ children }) {
   const [cloudStatus, setCloudStatus] = useState(isFirebaseConfigured ? 'connecting' : 'offline');
   const [cloudError, setCloudError] = useState('');
 
-  // Public real-time listeners for catalog collections (instant multi-device updates to all visitors)
+  // Public real-time listeners for catalog collections
   useEffect(() => {
     if (!isFirebaseConfigured || !db) return;
 
@@ -114,7 +134,7 @@ export function StoreProvider({ children }) {
     return () => unsubs.forEach((fn) => fn());
   }, []);
 
-  // Admin-only real-time listener for customer quotations (enforced by Firestore Security Rules)
+  // Admin-only real-time listener for customer quotations
   useEffect(() => {
     if (!isFirebaseConfigured || !db || !isAuthenticated) {
       setQuotes([]);
@@ -138,7 +158,6 @@ export function StoreProvider({ children }) {
   }, [isAuthenticated]);
 
   // === QUOTES CRUD ===
-  // Public create: website visitors submit directly to Cloud Firestore
   const addQuote = useCallback(async (payload) => {
     const id = `QT-${new Date().getFullYear()}-${String(Math.floor(1000 + Math.random() * 9000))}`;
     const newQuote = {
@@ -179,7 +198,6 @@ export function StoreProvider({ children }) {
 
   const updateQuoteNotes = useCallback(async (id, adminNotes) => {
     if (!db) return;
-    // Optimistic local state while typing, persisted directly to Firestore
     setQuotes((prev) => prev.map((q) => (q.id === id ? { ...q, adminNotes } : q)));
     try {
       await updateDoc(doc(db, 'quotes', id), { adminNotes });
@@ -193,9 +211,10 @@ export function StoreProvider({ children }) {
     await deleteDoc(doc(db, 'quotes', id));
   }, []);
 
-  // === SPOUT PRODUCTS CRUD ===
+  // === SPOUT PRODUCTS CRUD (auto-seeds siblings before single-item write!) ===
   const addSpoutType = useCallback(async (product) => {
     if (!db) return;
+    await ensureCollectionSeeded('spoutTypes', siteData.spoutCatalog.types, (p) => p.id);
     const id = `spout-${Date.now()}`;
     await setDoc(doc(db, 'spoutTypes', id), {
       ...product,
@@ -206,6 +225,8 @@ export function StoreProvider({ children }) {
 
   const updateSpoutType = useCallback(async (id, updated) => {
     if (!db) return;
+    // CRITICAL FIX: ensure default sibling spouts exist in Firestore before updating 1 spout
+    await ensureCollectionSeeded('spoutTypes', siteData.spoutCatalog.types, (p) => p.id);
     await setDoc(
       doc(db, 'spoutTypes', id),
       { ...updated, updatedAt: new Date().toISOString() },
@@ -215,12 +236,14 @@ export function StoreProvider({ children }) {
 
   const deleteSpoutType = useCallback(async (id) => {
     if (!db) return;
+    await ensureCollectionSeeded('spoutTypes', siteData.spoutCatalog.types, (p) => p.id);
     await deleteDoc(doc(db, 'spoutTypes', id));
   }, []);
 
   // === SPECIALTY CAPS CRUD ===
   const addSpecialtyCap = useCallback(async (cap) => {
     if (!db) return;
+    await ensureCollectionSeeded('specialtyCaps', siteData.spoutCatalog.specialtyCaps, (c) => c.id);
     const id = `cap-${Date.now()}`;
     await setDoc(doc(db, 'specialtyCaps', id), {
       ...cap,
@@ -231,12 +254,18 @@ export function StoreProvider({ children }) {
 
   const deleteSpecialtyCap = useCallback(async (id) => {
     if (!db) return;
+    await ensureCollectionSeeded('specialtyCaps', siteData.spoutCatalog.specialtyCaps, (c) => c.id);
     await deleteDoc(doc(db, 'specialtyCaps', id));
   }, []);
 
   // === INDUSTRY CATEGORIES CRUD ===
   const addIndustryCategory = useCallback(async (cat) => {
     if (!db) return;
+    await ensureCollectionSeeded(
+      'industryCategories',
+      siteData.industries.categories,
+      (_, idx) => `ind-default-${idx}`
+    );
     const id = `ind-${Date.now()}`;
     await setDoc(doc(db, 'industryCategories', id), {
       ...cat,
@@ -248,14 +277,14 @@ export function StoreProvider({ children }) {
   const deleteIndustryCategory = useCallback(
     async (index) => {
       if (!db) return;
+      await ensureCollectionSeeded(
+        'industryCategories',
+        siteData.industries.categories,
+        (_, idx) => `ind-default-${idx}`
+      );
       const target = industryCategories[index];
-      if (target?._docId) {
-        await deleteDoc(doc(db, 'industryCategories', target._docId));
-      } else {
-        // Fallback when viewing unseeded siteData defaults
-        const next = industryCategories.filter((_, idx) => idx !== index);
-        setIndustryCategories(next);
-      }
+      const docId = target?._docId || `ind-default-${index}`;
+      await deleteDoc(doc(db, 'industryCategories', docId));
     },
     [industryCategories]
   );
@@ -285,6 +314,7 @@ export function StoreProvider({ children }) {
   // === GALLERY ITEMS CRUD ===
   const addGalleryItem = useCallback(async (item) => {
     if (!db) return;
+    await ensureCollectionSeeded('galleryItems', siteData.sampleGallery.items, (g) => g.id);
     const id = `gal-${Date.now()}`;
     await setDoc(doc(db, 'galleryItems', id), {
       ...item,
@@ -295,6 +325,7 @@ export function StoreProvider({ children }) {
 
   const deleteGalleryItem = useCallback(async (id) => {
     if (!db) return;
+    await ensureCollectionSeeded('galleryItems', siteData.sampleGallery.items, (g) => g.id);
     await deleteDoc(doc(db, 'galleryItems', id));
   }, []);
 
@@ -327,7 +358,47 @@ export function StoreProvider({ children }) {
     [spoutSizes]
   );
 
-  // Seed or reset default catalog & categories into Cloud Firestore (preserves quotes)
+  // NON-DESTRUCTIVE: restores missing default docs (like Flip-Top Spouts!) WITHOUT overwriting edited photos/items!
+  const restoreMissingDefaults = useCallback(async () => {
+    if (!db) return;
+    const batch = writeBatch(db);
+    let restoredCount = 0;
+
+    const addMissing = async (colName, items, getId) => {
+      const snap = await getDocs(collection(db, colName));
+      const existingIds = new Set(snap.docs.map((d) => d.id));
+      items.forEach((item, idx) => {
+        const id = getId(item, idx);
+        if (!existingIds.has(id)) {
+          batch.set(doc(db, colName, id), { ...item, order: idx });
+          restoredCount++;
+        }
+      });
+    };
+
+    await addMissing('spoutTypes', siteData.spoutCatalog.types, (p) => p.id);
+    await addMissing('specialtyCaps', siteData.spoutCatalog.specialtyCaps, (c) => c.id);
+    await addMissing('industryCategories', siteData.industries.categories, (_, idx) => `ind-default-${idx}`);
+    await addMissing('galleryItems', siteData.sampleGallery.items, (g) => g.id);
+
+    const galCatSnap = await getDoc(doc(db, 'settings', 'galleryCategories'));
+    if (!galCatSnap.exists()) {
+      batch.set(doc(db, 'settings', 'galleryCategories'), { items: siteData.sampleGallery.categories });
+      restoredCount++;
+    }
+    const sizesSnap = await getDoc(doc(db, 'settings', 'spoutSizes'));
+    if (!sizesSnap.exists()) {
+      batch.set(doc(db, 'settings', 'spoutSizes'), { items: siteData.spoutCustomizer.sizes });
+      restoredCount++;
+    }
+
+    if (restoredCount > 0) {
+      await batch.commit();
+    }
+    return restoredCount;
+  }, []);
+
+  // Full destructive reset to siteData.js defaults (preserves quotes)
   const resetCatalogToDefaults = useCallback(async () => {
     if (!db) return;
     const batch = writeBatch(db);
@@ -339,8 +410,7 @@ export function StoreProvider({ children }) {
       batch.set(doc(db, 'specialtyCaps', c.id), { ...c, order: idx });
     });
     siteData.industries.categories.forEach((cat, idx) => {
-      const slug = `ind-default-${idx}`;
-      batch.set(doc(db, 'industryCategories', slug), { ...cat, order: idx });
+      batch.set(doc(db, 'industryCategories', `ind-default-${idx}`), { ...cat, order: idx });
     });
     siteData.sampleGallery.items.forEach((item, idx) => {
       batch.set(doc(db, 'galleryItems', item.id), { ...item, order: idx });
@@ -381,6 +451,7 @@ export function StoreProvider({ children }) {
         addSpoutSize,
         updateSpoutSize,
         deleteSpoutSize,
+        restoreMissingDefaults,
         resetCatalogToDefaults
       }}
     >
