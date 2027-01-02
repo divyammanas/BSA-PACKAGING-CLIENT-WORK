@@ -2,10 +2,6 @@
 User-agent: *
 Allow: /
 Allow: /assets/
-Allow: /public/
+Disallow: /admin
 
-# Sitemaps
 Sitemap: https://www.bsapackaging.com/sitemap.xml
-
-# Crawl-delay for optimal indexing
-Crawl-delay: 1

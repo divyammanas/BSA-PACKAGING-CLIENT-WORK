@@ -66,7 +66,7 @@ export default function FactoryVideoSection() {
             className="lg:col-span-7 flex flex-col gap-5"
           >
             <div className="rounded-2xl overflow-hidden bg-[#030B17] border border-[rgba(0,200,245,0.28)] shadow-[0_0_32px_rgba(0,200,245,0.12)]">
-              <div className="relative aspect-video w-full bg-[#030B17] flex items-center justify-center">
+              <div className="relative min-h-[250px] sm:min-h-0 sm:aspect-video w-full bg-[#030B17] flex items-center justify-center">
                 {!videoError ? (
                   <video
                     ref={videoRef}
@@ -80,7 +80,7 @@ export default function FactoryVideoSection() {
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <div className="relative w-full h-full bg-[#071426] p-6 flex flex-col items-center justify-center text-center">
+                  <div className="relative w-full h-full min-h-[250px] bg-[#071426] p-4 sm:p-6 flex flex-col items-center justify-center text-center">
                     <img
                       src="/assets/products/showroom-display.jpg"
                       alt="BSA Packaging Greater Noida Facility & Showroom"

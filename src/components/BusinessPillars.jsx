@@ -92,7 +92,7 @@ export default function BusinessPillars({ onSelectService, onOpenCustomizer }) {
                   </p>
 
                   {/* Compact 4-Step Technical Grid */}
-                  <div className="mt-5 pt-4 border-t border-[rgba(93,180,218,0.15)] grid grid-cols-2 gap-2.5">
+                  <div className="mt-5 pt-4 border-t border-[rgba(93,180,218,0.15)] grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {pillar.workflow.map((w) => (
                       <div
                         key={w.step}

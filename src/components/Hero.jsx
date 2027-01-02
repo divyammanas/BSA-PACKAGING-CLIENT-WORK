@@ -216,7 +216,7 @@ export default function Hero() {
                     initial={{ opacity: 0, x: -12 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.45, duration: 0.4 }}
-                    className="absolute bottom-3 left-3 px-3 py-1.5 rounded-full bg-[#030B17]/85 backdrop-blur-md text-[#F7FAFF] text-xs font-semibold border border-[rgba(0,200,245,0.35)] shadow-lg"
+                    className="absolute bottom-2.5 left-2.5 sm:bottom-3 sm:left-3 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-[#030B17]/85 backdrop-blur-md text-[#F7FAFF] text-[11px] sm:text-xs font-semibold border border-[rgba(0,200,245,0.35)] shadow-lg"
                   >
                     50+ Sealed Client Formats
                   </motion.div>
@@ -224,7 +224,7 @@ export default function Hero() {
                     initial={{ opacity: 0, y: -8 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.55, duration: 0.4 }}
-                    className="absolute top-3 right-3 px-3 py-1 rounded-full bg-gradient-to-r from-[#00C8F5] to-[#08D9FF] text-[#030B17] text-[11px] font-bold shadow-[0_0_20px_rgba(0,200,245,0.4)]"
+                    className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 px-2.5 sm:px-3 py-1 rounded-full bg-gradient-to-r from-[#00C8F5] to-[#08D9FF] text-[#030B17] text-[10px] sm:text-[11px] font-bold shadow-[0_0_20px_rgba(0,200,245,0.4)]"
                   >
                     30 Lakhs+ / Month
                   </motion.div>

@@ -80,7 +80,7 @@ export default function FacilityMap() {
       </div>
 
       {/* Embedded Dark-Styled Interactive Street Map */}
-      <div className="relative w-full h-[340px] sm:h-[420px] bg-[#030B17]">
+      <div className="relative w-full h-[300px] sm:h-[420px] bg-[#030B17]">
         <iframe
           key={mapMode}
           title="BSA Packaging Manufacturing Hub Street Map - Greater Noida West"

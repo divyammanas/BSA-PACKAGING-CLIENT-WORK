@@ -739,7 +739,7 @@ export default function AdminPortal({ onBackToSite }) {
   });
 
   return (
-    <div className="min-h-screen relative text-[#F7FAFF] dark:text-[#071426] flex overflow-x-hidden">
+    <div className="min-h-screen relative text-[#F7FAFF] flex overflow-x-hidden">
       <AdminAuroraBackdrop isDark={isDark} />
 
       {/* Spring-Animated Toast Notification */}
@@ -775,7 +775,7 @@ export default function AdminPortal({ onBackToSite }) {
 
       {/* Sleek Glassmorphic Sidebar with Gliding layoutId Active Pill */}
       <aside
-        className={`fixed lg:sticky top-0 left-0 z-50 h-screen w-64 shrink-0 bg-[#071426] text-[#071426] border-r border-[#0D2035] flex flex-col justify-between transition-transform duration-300 ${
+        className={`fixed lg:sticky top-0 left-0 z-50 h-screen w-64 shrink-0 bg-[#071426] text-[#F7FAFF] border-r border-[rgba(93,180,218,0.15)] flex flex-col justify-between transition-transform duration-300 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >

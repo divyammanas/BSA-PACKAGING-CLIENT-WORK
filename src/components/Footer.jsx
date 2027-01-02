@@ -10,7 +10,7 @@ export default function Footer() {
   const { socialLinks, contact, address, gstin } = siteData.company;
 
   return (
-    <footer className="relative bg-[#030B17] text-[#A8B8CA] border-t border-[rgba(0,200,245,0.22)] pt-14 pb-10 overflow-hidden">
+    <footer className="relative bg-[#030B17] text-[#A8B8CA] border-t border-[rgba(0,200,245,0.22)] pt-14 pb-24 sm:pb-10 overflow-hidden">
       <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#00C8F5]/70 to-transparent" />
       <div
         className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-[220px] rounded-full blur-[120px] opacity-40"
