@@ -108,7 +108,7 @@ export default function SpoutCustomizerModal({ isOpen, onClose, onApply, initial
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-50 bg-[#0A1120]/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-[#030B17]/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-label="Spout Customizer"
@@ -119,20 +119,20 @@ export default function SpoutCustomizerModal({ isOpen, onClose, onApply, initial
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 16 }}
             transition={{ duration: 0.22 }}
-            className="w-full max-w-4xl max-h-[92vh] rounded-2xl bg-white dark:bg-[#132038] border border-[#E2E8F0] dark:border-[#1E3254] shadow-2xl flex flex-col overflow-hidden"
+            className="w-full max-w-4xl max-h-[92vh] rounded-2xl bg-[#071426] border border-[rgba(0,200,245,0.35)] shadow-[0_0_50px_rgba(0,200,245,0.18)] flex flex-col overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="relative px-5 sm:px-6 py-4 bg-[#122347] dark:bg-[#0F1A2E] text-white border-b border-[#1E3254] flex items-center justify-between gap-3 shrink-0">
+            <div className="relative px-5 sm:px-6 py-4 bg-[#091A2D] text-[#F7FAFF] border-b border-[rgba(93,180,218,0.18)] flex items-center justify-between gap-3 shrink-0">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-[#1870B0] text-white flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-[rgba(0,200,245,0.14)] border border-[rgba(0,200,245,0.4)] text-[#00C8F5] flex items-center justify-center shrink-0">
                   <SlidersHorizontal className="w-4 h-4" />
                 </div>
                 <div>
-                  <h2 className="font-display text-base sm:text-lg font-extrabold text-white leading-tight">
+                  <h2 className="font-display text-base sm:text-lg font-extrabold text-[#F7FAFF] leading-tight">
                     {cfg.title}
                   </h2>
-                  <p className="text-xs text-[#CBD5E1] mt-0.5">
+                  <p className="text-xs text-[#A8B8CA] mt-0.5">
                     {cfg.subtitle}
                   </p>
                 </div>
@@ -140,7 +140,7 @@ export default function SpoutCustomizerModal({ isOpen, onClose, onApply, initial
               <button
                 type="button"
                 onClick={onClose}
-                className="p-2 rounded-lg text-white/80 hover:text-white hover:bg-white/15 transition-colors"
+                className="p-2 rounded-lg text-[#A8B8CA] hover:text-[#08D9FF] hover:bg-[#0D2035] transition-colors"
                 aria-label="Close customizer"
               >
                 <X className="w-5 h-5" />
@@ -156,10 +156,10 @@ export default function SpoutCustomizerModal({ isOpen, onClose, onApply, initial
                 {/* Step 1: Neck Size */}
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#122347] dark:text-[#F8FAFC]">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#F7FAFF]">
                       1. Select Spout Size (mm)
                     </span>
-                    <span className="text-[11px] font-semibold text-[#1870B0] dark:text-[#38BDF8]">
+                    <span className="text-[11px] font-semibold text-[#00C8F5]">
                       {activeSize.channel}
                     </span>
                   </div>
@@ -173,8 +173,8 @@ export default function SpoutCustomizerModal({ isOpen, onClose, onApply, initial
                           onClick={() => handleSelectSize(size)}
                           className={`px-3 py-2 rounded-lg border text-xs font-semibold transition-all ${
                             active
-                              ? 'bg-[#1870B0] text-white border-[#1870B0] shadow-sm'
-                              : 'bg-[#F8FAFC] dark:bg-[#0F1A2E] text-[#122347] dark:text-[#CBD5E1] border-[#E2E8F0] dark:border-[#1E3254] hover:border-[#1870B0] dark:hover:border-[#38BDF8]'
+                              ? 'bg-gradient-to-r from-[#00C8F5] to-[#08D9FF] text-[#030B17] border-[#00C8F5] shadow-[0_0_16px_rgba(0,200,245,0.3)]'
+                              : 'bg-[#091A2D] text-[#A8B8CA] border-[rgba(93,180,218,0.18)] hover:border-[rgba(0,200,245,0.45)] hover:text-[#F7FAFF]'
                           }`}
                         >
                           {size.label}
@@ -186,7 +186,7 @@ export default function SpoutCustomizerModal({ isOpen, onClose, onApply, initial
 
                 {/* Step 2: Cap Type */}
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#122347] dark:text-[#F8FAFC] block mb-2">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#F7FAFF] block mb-2">
                     2. Cap Type (for {activeSize.label})
                   </span>
                   <div className="flex flex-wrap gap-2">
@@ -199,8 +199,8 @@ export default function SpoutCustomizerModal({ isOpen, onClose, onApply, initial
                           onClick={() => setSelectedCap(cap)}
                           className={`px-4 py-2 rounded-lg border text-xs font-semibold transition-all ${
                             active
-                              ? 'bg-[#122347] text-white border-[#122347] dark:bg-[#38BDF8] dark:text-[#0A1120] dark:border-[#38BDF8]'
-                              : 'bg-white dark:bg-[#0F1A2E] text-[#475569] dark:text-[#CBD5E1] border-[#E2E8F0] dark:border-[#1E3254] hover:border-[#1870B0] dark:hover:border-[#38BDF8]'
+                              ? 'bg-[rgba(0,200,245,0.18)] text-[#08D9FF] border-[rgba(0,200,245,0.55)] shadow-[0_0_16px_rgba(0,200,245,0.2)]'
+                              : 'bg-[#091A2D] text-[#A8B8CA] border-[rgba(93,180,218,0.18)] hover:border-[rgba(0,200,245,0.4)] hover:text-[#F7FAFF]'
                           }`}
                         >
                           {cap}
@@ -211,8 +211,8 @@ export default function SpoutCustomizerModal({ isOpen, onClose, onApply, initial
 
                   {/* Extra Choice for 21 mm Flip Cap */}
                   {showUnitOption && (
-                    <div className="mt-3 p-3 rounded-lg bg-[#EAF3FA] dark:bg-[#0F1A2E] border border-[#1870B0]/25 dark:border-[#1E3254]">
-                      <span className="text-[11px] font-semibold text-[#122347] dark:text-[#7DD3FC] block mb-2">
+                    <div className="mt-3 p-3 rounded-xl bg-[#091A2D] border border-[rgba(0,200,245,0.3)]">
+                      <span className="text-[11px] font-semibold text-[#58DDF5] block mb-2">
                         21 mm Flip Cap Configuration:
                       </span>
                       <div className="flex flex-col sm:flex-row gap-2">
@@ -223,8 +223,8 @@ export default function SpoutCustomizerModal({ isOpen, onClose, onApply, initial
                             onClick={() => setSelectedUnit(opt)}
                             className={`flex-1 px-3 py-2 rounded-lg border text-xs font-medium transition-colors ${
                               selectedUnit === opt
-                                ? 'bg-white dark:bg-[#1870B0] border-[#1870B0] text-[#122347] dark:text-white font-semibold shadow-sm'
-                                : 'bg-transparent border-[#CBD5E1] dark:border-[#1E3254] text-[#475569] dark:text-[#CBD5E1]'
+                                ? 'bg-gradient-to-r from-[#00C8F5] to-[#08D9FF] border-[#00C8F5] text-[#030B17] font-bold'
+                                : 'bg-[#071426] border-[rgba(93,180,218,0.2)] text-[#A8B8CA] hover:text-[#F7FAFF]'
                             }`}
                           >
                             {opt}
@@ -237,7 +237,7 @@ export default function SpoutCustomizerModal({ isOpen, onClose, onApply, initial
 
                 {/* Step 3: Supply Format */}
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#122347] dark:text-[#F8FAFC] block mb-2">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#F7FAFF] block mb-2">
                     3. Supply Format
                   </span>
                   <div className="grid grid-cols-2 gap-2.5">
@@ -248,19 +248,19 @@ export default function SpoutCustomizerModal({ isOpen, onClose, onApply, initial
                           key={fmt.id}
                           type="button"
                           onClick={() => setSupplyFormat(fmt.id)}
-                          className={`p-3 rounded-lg border text-left transition-all ${
+                          className={`p-3 rounded-xl border text-left transition-all ${
                             active
-                              ? 'bg-[#EAF3FA] dark:bg-[#1870B0]/20 border-[#1870B0] dark:border-[#38BDF8] shadow-sm'
-                              : 'bg-[#F8FAFC] dark:bg-[#0F1A2E] border-[#E2E8F0] dark:border-[#1E3254] hover:border-[#1870B0]/50'
+                              ? 'bg-[rgba(0,200,245,0.14)] border-[rgba(0,200,245,0.5)] shadow-[0_0_18px_rgba(0,200,245,0.16)]'
+                              : 'bg-[#091A2D] border-[rgba(93,180,218,0.18)] hover:border-[rgba(0,200,245,0.35)]'
                           }`}
                         >
                           <div className="flex items-center justify-between">
-                            <span className="text-xs font-bold text-[#122347] dark:text-[#F8FAFC]">
+                            <span className="text-xs font-bold text-[#F7FAFF]">
                               {fmt.label}
                             </span>
-                            {active && <Check className="w-3.5 h-3.5 text-[#1870B0] dark:text-[#38BDF8]" />}
+                            {active && <Check className="w-3.5 h-3.5 text-[#08D9FF]" />}
                           </div>
-                          <span className="text-[11px] text-[#475569] dark:text-[#94A3B8] block mt-0.5">
+                          <span className="text-[11px] text-[#71869C] block mt-0.5">
                             {fmt.desc}
                           </span>
                         </button>
@@ -269,15 +269,14 @@ export default function SpoutCustomizerModal({ isOpen, onClose, onApply, initial
                   </div>
                 </div>
 
-                {/* Step 4: Cap & Nozzle Colors */}
+                {/* Step 4: Physical Cap & Nozzle Color Swatches (kept authentic to real plastic colors) */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {/* Cap Color */}
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-xs font-bold uppercase tracking-wider text-[#122347] dark:text-[#F8FAFC]">
+                      <span className="text-xs font-bold uppercase tracking-wider text-[#F7FAFF]">
                         4. Cap Color
                       </span>
-                      <span className="text-[11px] font-medium text-[#475569] dark:text-[#94A3B8]">
+                      <span className="text-[11px] font-medium text-[#58DDF5]">
                         {capColor.name}
                       </span>
                     </div>
@@ -292,14 +291,14 @@ export default function SpoutCustomizerModal({ isOpen, onClose, onApply, initial
                             title={c.name}
                             aria-label={`Cap color ${c.name}`}
                             className={`w-8 h-8 rounded-full flex items-center justify-center transition-transform ${
-                              active ? 'ring-2 ring-offset-2 ring-[#1870B0] scale-110' : 'hover:scale-105'
+                              active ? 'ring-2 ring-offset-2 ring-offset-[#071426] ring-[#00C8F5] scale-110' : 'hover:scale-105'
                             }`}
                             style={{ backgroundColor: c.hex, border: `1.5px solid ${c.border}` }}
                           >
                             {active && (
                               <Check
                                 className={`w-3.5 h-3.5 ${
-                                  c.id === 'white' || c.id === 'yellow' ? 'text-[#122347]' : 'text-white'
+                                  c.id === 'white' || c.id === 'yellow' ? 'text-[#030B17]' : 'text-white'
                                 }`}
                               />
                             )}
@@ -309,13 +308,12 @@ export default function SpoutCustomizerModal({ isOpen, onClose, onApply, initial
                     </div>
                   </div>
 
-                  {/* Nozzle Color */}
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-xs font-bold uppercase tracking-wider text-[#122347] dark:text-[#F8FAFC]">
+                      <span className="text-xs font-bold uppercase tracking-wider text-[#F7FAFF]">
                         5. Nozzle Color
                       </span>
-                      <span className="text-[11px] font-medium text-[#475569] dark:text-[#94A3B8]">
+                      <span className="text-[11px] font-medium text-[#58DDF5]">
                         {nozzleColor.name}
                       </span>
                     </div>
@@ -330,14 +328,14 @@ export default function SpoutCustomizerModal({ isOpen, onClose, onApply, initial
                             title={c.name}
                             aria-label={`Nozzle color ${c.name}`}
                             className={`w-8 h-8 rounded-full flex items-center justify-center transition-transform ${
-                              active ? 'ring-2 ring-offset-2 ring-[#1870B0] scale-110' : 'hover:scale-105'
+                              active ? 'ring-2 ring-offset-2 ring-offset-[#071426] ring-[#00C8F5] scale-110' : 'hover:scale-105'
                             }`}
                             style={{ backgroundColor: c.hex, border: `1.5px solid ${c.border}` }}
                           >
                             {active && (
                               <Check
                                 className={`w-3.5 h-3.5 ${
-                                  c.id === 'white' || c.id === 'yellow' ? 'text-[#122347]' : 'text-white'
+                                  c.id === 'white' || c.id === 'yellow' ? 'text-[#030B17]' : 'text-white'
                                 }`}
                               />
                             )}
@@ -351,8 +349,8 @@ export default function SpoutCustomizerModal({ isOpen, onClose, onApply, initial
 
               {/* Right 5 Cols: Live Preview & Summary */}
               <div className="lg:col-span-5 flex flex-col justify-between gap-4">
-                <div className="rounded-xl bg-[#F8FAFC] dark:bg-[#0F1A2E] border border-[#E2E8F0] dark:border-[#1E3254] overflow-hidden">
-                  <div className="aspect-[4/3] w-full bg-white dark:bg-[#0A1120] flex items-center justify-center overflow-hidden border-b border-[#E2E8F0] dark:border-[#1E3254]">
+                <div className="rounded-xl bg-[#091A2D] border border-[rgba(93,180,218,0.2)] overflow-hidden">
+                  <div className="aspect-[4/3] w-full bg-[#030B17] flex items-center justify-center overflow-hidden border-b border-[rgba(93,180,218,0.18)]">
                     <img
                       src={getPreviewImage()}
                       alt={`${activeSize.label} ${selectedCap} preview`}
@@ -361,35 +359,35 @@ export default function SpoutCustomizerModal({ isOpen, onClose, onApply, initial
                   </div>
 
                   <div className="p-4 space-y-2.5 text-xs">
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#1870B0] dark:text-[#38BDF8]">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#00C8F5]">
                       Your Configuration
                     </div>
-                    <div className="divide-y divide-[#E2E8F0] dark:divide-[#1E3254]">
+                    <div className="divide-y divide-[rgba(93,180,218,0.14)]">
                       <div className="py-1.5 flex justify-between gap-2">
-                        <span className="text-[#64748B] dark:text-[#94A3B8]">Size</span>
-                        <span className="font-semibold text-[#122347] dark:text-white">{activeSize.label}</span>
+                        <span className="text-[#71869C]">Size</span>
+                        <span className="font-semibold text-[#F7FAFF]">{activeSize.label}</span>
                       </div>
                       <div className="py-1.5 flex justify-between gap-2">
-                        <span className="text-[#64748B] dark:text-[#94A3B8]">Nozzle</span>
-                        <span className="font-medium text-[#122347] dark:text-white text-right">{activeSize.channel}</span>
+                        <span className="text-[#71869C]">Nozzle</span>
+                        <span className="font-medium text-[#F7FAFF] text-right">{activeSize.channel}</span>
                       </div>
                       <div className="py-1.5 flex justify-between gap-2">
-                        <span className="text-[#64748B] dark:text-[#94A3B8]">Cap Type</span>
-                        <span className="font-semibold text-[#122347] dark:text-white">{selectedCap}</span>
+                        <span className="text-[#71869C]">Cap Type</span>
+                        <span className="font-semibold text-[#F7FAFF]">{selectedCap}</span>
                       </div>
                       {showUnitOption && (
                         <div className="py-1.5 flex justify-between gap-2">
-                          <span className="text-[#64748B] dark:text-[#94A3B8]">Unit Style</span>
-                          <span className="font-medium text-[#122347] dark:text-white text-right">{selectedUnit}</span>
+                          <span className="text-[#71869C]">Unit Style</span>
+                          <span className="font-medium text-[#F7FAFF] text-right">{selectedUnit}</span>
                         </div>
                       )}
                       <div className="py-1.5 flex justify-between gap-2">
-                        <span className="text-[#64748B] dark:text-[#94A3B8]">Format</span>
-                        <span className="font-semibold text-[#122347] dark:text-white capitalize">{supplyFormat}</span>
+                        <span className="text-[#71869C]">Format</span>
+                        <span className="font-semibold text-[#F7FAFF] capitalize">{supplyFormat}</span>
                       </div>
                       <div className="py-1.5 flex items-center justify-between gap-2">
-                        <span className="text-[#64748B] dark:text-[#94A3B8]">Colors</span>
-                        <div className="flex items-center gap-2 font-medium text-[#122347] dark:text-white">
+                        <span className="text-[#71869C]">Colors</span>
+                        <div className="flex items-center gap-2 font-medium text-[#F7FAFF]">
                           <span className="inline-flex items-center gap-1">
                             <span
                               className="w-3 h-3 rounded-full inline-block"
@@ -397,7 +395,7 @@ export default function SpoutCustomizerModal({ isOpen, onClose, onApply, initial
                             />
                             Cap: {capColor.short}
                           </span>
-                          <span className="text-[#CBD5E1] dark:text-[#2E456B]">|</span>
+                          <span className="text-[#526A82]">|</span>
                           <span className="inline-flex items-center gap-1">
                             <span
                               className="w-3 h-3 rounded-full inline-block"
@@ -414,7 +412,7 @@ export default function SpoutCustomizerModal({ isOpen, onClose, onApply, initial
                 <button
                   type="button"
                   onClick={handleLoadIntoQuote}
-                  className="btn-primary w-full py-3.5 px-5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-md"
+                  className="btn-cyan w-full py-3.5 px-5 rounded-full text-sm flex items-center justify-center gap-2"
                 >
                   <span>Load into Quotation Form</span>
                   <ArrowRight className="w-4 h-4" />

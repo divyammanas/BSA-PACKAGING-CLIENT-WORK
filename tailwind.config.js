@@ -8,29 +8,37 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Swiss Precision Industrial — exact match to the BSA Packaging logo
-        brand: {
-          blue: '#1870B0',      // Exact BSA Logo Royal Blue
-          blueHover: '#125A8F', // Rich Cobalt Hover
-          blueLight: '#EAF3FA', // Crisp Ice-Blue Tint
-          navy: '#122347',      // Exact BSA Logo Deep Navy
-          navyDark: '#0A1120',  // Midnight Slate (Dark Mode Base)
-          sky: '#38BDF8',       // Crisp Cerulean (Dark Mode Accent)
-          trust: '#059669',     // Emerald (WhatsApp / Verified Trust only)
+        // Futuristic Industrial Engineering — Midnight Navy & Electric Cyan
+        bg: {
+          main: '#030B17',
+          secondary: '#071426',
+          section: '#091A2D',
+          elevated: '#0D2035',
         },
-        navy: {
-          950: '#0A1120',       // Dark Mode Base
-          900: '#0F1A2E',       // Dark Alternating Section
-          850: '#132038',       // Dark Card Surface
-          800: '#1E3254',       // Dark Hairline Border
-          700: '#2E456B',
+        cyanx: {
+          DEFAULT: '#00C8F5',
+          bright: '#08D9FF',
+          secondary: '#078DBB',
+          deep: '#075B86',
+          aqua: '#58DDF5',
+        },
+        ink: {
+          heading: '#F7FAFF',
+          body: '#A8B8CA',
+          secondary: '#71869C',
+          muted: '#526A82',
         },
       },
       fontFamily: {
-        sans: ['Inter', '"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-        display: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['Inter', 'Manrope', '"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['Manrope', '"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+      },
+      boxShadow: {
+        'cyan-glow': '0 0 25px rgba(0, 200, 245, 0.22)',
+        'cyan-strong': '0 0 40px rgba(0, 200, 245, 0.32)',
+        'glass-card': '0 20px 50px rgba(0, 0, 0, 0.45)',
       },
     },
   },
   plugins: [],
-}
+};

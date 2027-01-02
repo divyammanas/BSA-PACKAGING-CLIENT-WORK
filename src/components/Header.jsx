@@ -1,18 +1,27 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Phone, MessageSquare, ArrowRight, Sun, Moon } from 'lucide-react';
+import { Menu, X, Phone, MessageSquare, ArrowRight } from 'lucide-react';
 import { siteData } from '../data/siteData';
-import { useTheme } from '../context/ThemeContext';
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeHref, setActiveHref] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { toggleTheme, isDark } = useTheme();
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 12);
+      setIsScrolled(window.scrollY > 18);
+      const scrollPos = window.scrollY + 140;
+      let current = '';
+      for (const item of siteData.navigation) {
+        const el = document.querySelector(item.href);
+        if (el && el.offsetTop <= scrollPos) {
+          current = item.href;
+        }
+      }
+      setActiveHref(current);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -21,6 +30,7 @@ export default function Header() {
   const handleNavClick = (e, href) => {
     e.preventDefault();
     setMobileMenuOpen(false);
+    setActiveHref(href);
     const targetElement = document.querySelector(href);
     if (targetElement) {
       targetElement.scrollIntoView({ behavior: 'smooth' });
@@ -29,99 +39,104 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-white/95 dark:bg-[#0A1120]/95 backdrop-blur-md border-b border-[#E2E8F0] dark:border-[#1E3254] shadow-sm py-2'
-          : 'bg-white/90 dark:bg-[#0A1120]/90 backdrop-blur-sm border-b border-[#E2E8F0]/80 dark:border-[#1E3254]/80 py-2.5'
+          ? 'bg-[#030B17]/88 backdrop-blur-xl border-b border-[rgba(0,200,245,0.22)] shadow-[0_8px_32px_rgba(0,0,0,0.45)] py-2'
+          : 'bg-[#030B17]/55 backdrop-blur-md border-b border-[rgba(93,180,218,0.12)] py-3'
       }`}
     >
-      {/* Crisp BSA Royal Blue Top Accent Line */}
-      <div className="absolute top-0 left-0 right-0 h-[2px] bg-[#1870B0] dark:bg-[#38BDF8]" />
+      {/* Thin Electric Cyan Horizon Line */}
+      <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#00C8F5]/75 to-transparent" />
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-4">
 
-          {/* Official BSA Packaging Logo */}
+          {/* Brand Logo */}
           <a
             href="#"
             onClick={(e) => {
               e.preventDefault();
+              setActiveHref('');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="flex items-center shrink-0 focus:outline-none focus:ring-2 focus:ring-[#1870B0] dark:focus:ring-[#38BDF8] rounded-lg"
+            className="flex items-center gap-3 shrink-0 focus:outline-none focus:ring-2 focus:ring-[#00C8F5] rounded-xl group"
             aria-label="BSA Packaging Home"
           >
-            <div className="dark:bg-white dark:px-3 dark:py-1.5 dark:rounded-lg transition-colors">
+            <div className="bg-[#F7FAFF] px-2.5 py-1.5 rounded-xl border border-[rgba(0,200,245,0.35)] shadow-[0_0_20px_rgba(0,200,245,0.16)] group-hover:shadow-[0_0_26px_rgba(0,200,245,0.3)] transition-shadow">
               <img
                 src="/assets/bsa-logo.png"
                 alt="BSA Packaging"
-                className="h-14 sm:h-16 md:h-[68px] w-auto object-contain"
+                className="h-10 sm:h-11 w-auto object-contain"
               />
+            </div>
+            <div className="hidden sm:flex flex-col leading-tight">
+              <span className="font-display text-sm sm:text-base font-extrabold tracking-tight text-[#F7FAFF]">
+                BSA <span className="text-[#00C8F5]">Packaging</span>
+              </span>
+              <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#71869C]">
+                Precision Spout Systems
+              </span>
             </div>
           </a>
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-1" aria-label="Main Navigation">
-            {siteData.navigation.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                onClick={(e) => handleNavClick(e, item.href)}
-                className="px-3.5 py-2 rounded-full text-sm font-semibold text-[#122347] dark:text-[#CBD5E1] hover:text-[#1870B0] dark:hover:text-[#38BDF8] hover:bg-[#EAF3FA] dark:hover:bg-[#132038] transition-colors"
-              >
-                {item.label}
-              </a>
-            ))}
+            {siteData.navigation.map((item) => {
+              const isActive = activeHref === item.href;
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  onClick={(e) => handleNavClick(e, item.href)}
+                  className={`relative px-3.5 py-2 text-sm font-medium transition-colors ${
+                    isActive
+                      ? 'text-[#08D9FF]'
+                      : 'text-[#A8B8CA] hover:text-[#F7FAFF]'
+                  }`}
+                >
+                  {item.label}
+                  <span
+                    className={`absolute left-3 right-3 bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-[#00C8F5] to-[#58DDF5] transition-all duration-300 ${
+                      isActive
+                        ? 'opacity-100 scale-x-100 shadow-[0_0_10px_rgba(0,200,245,0.7)]'
+                        : 'opacity-0 scale-x-50'
+                    }`}
+                  />
+                </a>
+              );
+            })}
           </nav>
 
           {/* Desktop Actions */}
           <div className="hidden sm:flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="p-2.5 rounded-full border border-[#E2E8F0] dark:border-[#1E3254] bg-[#F1F5F9] hover:bg-[#EAF3FA] dark:bg-[#132038] dark:hover:bg-[#1E3254] text-[#122347] dark:text-[#38BDF8] transition-colors shadow-sm"
-              aria-label={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-              title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-            >
-              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            </button>
-
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Chat with BSA Packaging on WhatsApp"
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-sm font-semibold text-white bg-[#059669] hover:bg-[#047857] shadow-sm transition-all"
+              className="btn-glass inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-sm text-[#F7FAFF]"
             >
-              <MessageSquare className="w-4 h-4" />
+              <MessageSquare className="w-4 h-4 text-[#00C8F5]" />
               <span className="hidden xl:inline">WhatsApp</span>
             </a>
 
             <a
               href="#quote"
               onClick={(e) => handleNavClick(e, '#quote')}
-              className="btn-primary inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold"
+              className="btn-cyan inline-flex items-center gap-2 px-4.5 px-5 py-2.5 rounded-full text-sm"
             >
-              <span>Get Quote</span>
+              <span>Request a Quote</span>
               <ArrowRight className="w-4 h-4" />
             </a>
           </div>
 
           {/* Mobile Actions */}
           <div className="flex sm:hidden items-center gap-2">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="p-2 rounded-lg border border-[#E2E8F0] dark:border-[#1E3254] bg-[#F1F5F9] dark:bg-[#132038] text-[#122347] dark:text-[#38BDF8]"
-              aria-label={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-            >
-              {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
-            </button>
-
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-lg bg-[#059669] hover:bg-[#047857] text-white"
+              className="p-2.5 rounded-xl bg-[rgba(12,32,52,0.78)] border border-[rgba(0,200,245,0.3)] text-[#00C8F5] shadow-[0_0_16px_rgba(0,200,245,0.16)]"
               aria-label="WhatsApp"
             >
               <MessageSquare className="w-5 h-5" />
@@ -130,10 +145,10 @@ export default function Header() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-[#122347] dark:text-[#F8FAFC] hover:bg-[#F1F5F9] dark:hover:bg-[#132038] focus:outline-none focus:ring-2 focus:ring-[#1870B0]"
+              className="p-2.5 rounded-xl bg-[rgba(12,32,52,0.78)] border border-[rgba(93,180,218,0.25)] text-[#F7FAFF] hover:border-[rgba(0,200,245,0.5)] focus:outline-none focus:ring-2 focus:ring-[#00C8F5]"
               aria-label="Toggle navigation menu"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? <X className="w-5 h-5 text-[#00C8F5]" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
 
@@ -142,33 +157,41 @@ export default function Header() {
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white dark:bg-[#0F1A2E] border-b border-[#E2E8F0] dark:border-[#1E3254] px-4 pt-3 pb-6 shadow-xl">
+        <div className="lg:hidden bg-[#071426]/95 backdrop-blur-xl border-b border-[rgba(0,200,245,0.25)] px-4 pt-3 pb-6 shadow-2xl">
           <div className="flex flex-col space-y-1">
-            {siteData.navigation.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                onClick={(e) => handleNavClick(e, item.href)}
-                className="px-3 py-2.5 rounded-lg text-base font-medium text-[#122347] dark:text-[#F8FAFC] hover:bg-[#EAF3FA] dark:hover:bg-[#132038] hover:text-[#1870B0] dark:hover:text-[#38BDF8] transition-colors"
-              >
-                {item.label}
-              </a>
-            ))}
+            {siteData.navigation.map((item) => {
+              const isActive = activeHref === item.href;
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  onClick={(e) => handleNavClick(e, item.href)}
+                  className={`px-3.5 py-2.5 rounded-xl text-base font-medium border transition-colors ${
+                    isActive
+                      ? 'bg-[rgba(0,200,245,0.12)] border-[rgba(0,200,245,0.35)] text-[#08D9FF]'
+                      : 'border-transparent text-[#A8B8CA] hover:bg-[#0D2035] hover:text-[#F7FAFF]'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
           </div>
 
-          <div className="mt-4 pt-4 border-t border-[#E2E8F0] dark:border-[#1E3254] flex flex-col gap-2.5">
+          <div className="mt-4 pt-4 border-t border-[rgba(93,180,218,0.15)] flex flex-col gap-2.5">
             <a
               href="#quote"
               onClick={(e) => handleNavClick(e, '#quote')}
-              className="btn-primary w-full text-center py-3 rounded-lg text-sm font-semibold"
+              className="btn-cyan w-full text-center py-3 rounded-xl text-sm inline-flex items-center justify-center gap-2"
             >
-              Request Bulk Quote &amp; Samples
+              <span>Request Bulk Quote &amp; Samples</span>
+              <ArrowRight className="w-4 h-4" />
             </a>
             <a
               href={`tel:${siteData.company.contact.phoneRaw}`}
-              className="flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-medium text-[#122347] dark:text-[#F8FAFC] bg-[#F1F5F9] dark:bg-[#132038] border border-[#E2E8F0] dark:border-[#1E3254]"
+              className="btn-glass flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm"
             >
-              <Phone className="w-4 h-4 text-[#1870B0] dark:text-[#38BDF8]" />
+              <Phone className="w-4 h-4 text-[#00C8F5]" />
               <span>{siteData.company.contact.phone}</span>
             </a>
           </div>

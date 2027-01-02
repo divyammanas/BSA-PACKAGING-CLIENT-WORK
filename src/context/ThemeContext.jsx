@@ -3,34 +3,33 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 const ThemeContext = createContext();
 
 export function ThemeProvider({ children }) {
+  // Always default to the new dark midnight-navy industrial engineering identity
   const [theme, setTheme] = useState(() => {
-    // Check localStorage or default to light
-    const saved = localStorage.getItem('bsa-theme');
-    if (saved === 'dark' || saved === 'light') {
+    const saved = localStorage.getItem('bsa-industrial-theme');
+    if (saved === 'dark' || saved === 'steel') {
       return saved;
     }
-    // Default to light so user sees the clean, high-contrast white theme right away
-    return 'light';
+    return 'dark';
   });
 
   useEffect(() => {
     const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-      root.classList.remove('light');
+    root.classList.add('dark');
+    root.classList.remove('light');
+    if (theme === 'steel') {
+      root.dataset.surface = 'steel';
     } else {
-      root.classList.remove('dark');
-      root.classList.add('light');
+      root.dataset.surface = 'midnight';
     }
-    localStorage.setItem('bsa-theme', theme);
+    localStorage.setItem('bsa-industrial-theme', theme);
   }, [theme]);
 
   const toggleTheme = () => {
-    setTheme(prev => (prev === 'dark' ? 'light' : 'dark'));
+    setTheme((prev) => (prev === 'dark' ? 'steel' : 'dark'));
   };
 
   return (
-    <ThemeContext.Provider value={{ theme, setTheme, toggleTheme, isDark: theme === 'dark' }}>
+    <ThemeContext.Provider value={{ theme, setTheme, toggleTheme, isDark: true }}>
       {children}
     </ThemeContext.Provider>
   );

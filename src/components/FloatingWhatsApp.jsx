@@ -12,7 +12,7 @@ export default function FloatingWhatsApp() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp with BSA Packaging"
-        className="inline-flex items-center gap-2 px-4 py-3 sm:px-5 sm:py-3.5 rounded-full bg-[#059669] hover:bg-[#047857] text-white shadow-lg shadow-[#059669]/30 hover:shadow-xl hover:-translate-y-0.5 transition-all text-sm font-bold"
+        className="btn-cyan inline-flex items-center gap-2 px-4 py-3 sm:px-5 sm:py-3.5 rounded-full text-sm shadow-[0_0_30px_rgba(0,200,245,0.35)]"
       >
         <MessageSquare className="w-5 h-5" />
         <span className="hidden sm:inline">WhatsApp</span>

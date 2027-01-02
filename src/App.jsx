@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { ThemeProvider } from './context/ThemeContext';
 import { StoreProvider } from './context/StoreContext';
 import { AuthProvider } from './context/AuthContext';
@@ -69,13 +70,14 @@ export default function App() {
   };
 
   return (
+    <MotionConfig reducedMotion="user">
     <ThemeProvider>
       <AuthProvider>
         <StoreProvider>
           {isAdmin ? (
             <AdminPortal onBackToSite={handleBackToSite} />
           ) : (
-          <div className="min-h-screen bg-transparent text-slate-800 dark:text-slate-100 flex flex-col transition-colors duration-300 relative">
+          <div className="min-h-screen bg-transparent text-[#A8B8CA] flex flex-col relative">
             <InteractiveBackground />
             <Header onSelectService={handleSelectService} />
 
@@ -117,5 +119,6 @@ export default function App() {
         </StoreProvider>
       </AuthProvider>
     </ThemeProvider>
+    </MotionConfig>
   );
 }

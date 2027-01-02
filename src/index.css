@@ -2,194 +2,251 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Swiss Precision Industrial — Matched to BSA Packaging Logo (#1870B0 + #122347) */
+/* ==========================================================================
+   BSA PACKAGING — FUTURISTIC INDUSTRIAL ENGINEERING DESIGN SYSTEM
+   Unified Midnight Navy + Electric Cyan Visual Identity
+   ========================================================================== */
 :root {
-  --bsa-white: #ffffff;
-  --bsa-porcelain: #f1f5f9;
-  --bsa-border: #e2e8f0;
-  --bsa-navy: #122347;
-  --bsa-slate: #475569;
-  --bsa-blue: #1870b0;
-  --bsa-blue-hover: #125a8f;
-  --bsa-ice: #eaf3fa;
-  --bsa-midnight: #0a1120;
-  --bsa-steel: #0f1a2e;
-  --bsa-card-dark: #132038;
-  --bsa-border-dark: #1e3254;
-  --bsa-sky: #38bdf8;
+  --bg-main: #030b17;
+  --bg-secondary: #071426;
+  --bg-section: #091a2d;
+  --bg-elevated: #0d2035;
+  --bg-card: rgba(12, 32, 52, 0.72);
+  --bg-card-strong: rgba(9, 26, 45, 0.88);
+
+  --cyan-primary: #00c8f5;
+  --cyan-bright: #08d9ff;
+  --cyan-secondary: #078dbb;
+  --cyan-deep: #075b86;
+  --cyan-aqua: #58ddf5;
+
+  --text-heading: #f7faff;
+  --text-body: #a8b8ca;
+  --text-secondary: #71869c;
+  --text-muted: #526a82;
+
+  --border-default: rgba(93, 180, 218, 0.15);
+  --border-highlight: rgba(0, 200, 245, 0.4);
+
+  --glow-cyan: 0 0 25px rgba(0, 200, 245, 0.22);
+  --glow-strong: 0 0 40px rgba(0, 200, 245, 0.32);
+
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    background-color: var(--bg-main);
+    color: var(--text-body);
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    background-color: var(--bsa-white);
-    color: var(--bsa-slate);
-    @apply transition-colors duration-200;
+    background-color: var(--bg-main);
+    color: var(--text-body);
     overflow-x: hidden;
   }
 
-  .dark body {
-    background-color: var(--bsa-midnight);
-    color: #cbd5e1;
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--text-heading);
+  }
+
+  select option {
+    background-color: #071426;
+    color: #f7faff;
   }
 }
 
-/* Primary Brand CTA — Exact BSA Logo Blue */
-.btn-primary {
-  background-color: var(--bsa-blue);
-  color: #ffffff;
-  box-shadow: 0 1px 2px rgba(18, 35, 71, 0.1), 0 6px 16px -6px rgba(24, 112, 176, 0.5);
-  transition: transform 0.16s var(--ease), background-color 0.18s ease, box-shadow 0.18s ease;
+/* Primary Electric Cyan Gradient Button */
+.btn-cyan {
+  background: linear-gradient(135deg, #00c8f5 0%, #08d9ff 52%, #078dbb 100%);
+  color: #030b17;
+  font-weight: 700;
+  border: 1px solid rgba(88, 221, 245, 0.55);
+  box-shadow: var(--glow-cyan), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.2s var(--ease), box-shadow 0.25s ease, filter 0.2s ease;
 }
 
-.btn-primary:hover {
-  background-color: var(--bsa-blue-hover);
-  box-shadow: 0 2px 4px rgba(18, 35, 71, 0.14), 0 10px 22px -6px rgba(24, 112, 176, 0.6);
+.btn-cyan:hover {
+  filter: brightness(1.07);
+  box-shadow: var(--glow-strong), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transform: translateY(-1px);
 }
 
-.dark .btn-primary {
-  background-color: var(--bsa-blue);
-  color: #ffffff;
+.btn-cyan:active {
+  transform: translateY(0) scale(0.985);
 }
 
-.dark .btn-primary:hover {
-  background-color: #1f82ca;
+/* Secondary Translucent Glass Button */
+.btn-glass {
+  background: rgba(12, 32, 52, 0.58);
+  color: #f7faff;
+  font-weight: 600;
+  border: 1px solid rgba(93, 180, 218, 0.28);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.2s var(--ease), background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
-.btn-primary:active {
-  transform: scale(0.98);
+.btn-glass:hover {
+  background: rgba(0, 200, 245, 0.14);
+  border-color: rgba(0, 200, 245, 0.55);
+  box-shadow: 0 0 20px rgba(0, 200, 245, 0.18);
+  transform: translateY(-1px);
 }
 
-/* High-Contrast Secondary / Emphasis CTA — Deep Navy (Light) / Cerulean (Dark) */
+.btn-glass:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Tertiary Quiet Link Button */
+.btn-tertiary {
+  background: transparent;
+  color: #a8b8ca;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.btn-tertiary:hover {
+  color: #08d9ff;
+}
+
+/* Back-compat aliases pointing strictly to the new Cyan button system */
+.btn-primary,
 .btn-vibrant {
-  background-color: var(--bsa-navy);
-  color: #ffffff;
-  box-shadow: 0 1px 2px rgba(18, 35, 71, 0.12), 0 6px 16px -6px rgba(18, 35, 71, 0.45);
-  transition: transform 0.16s var(--ease), background-color 0.18s ease, box-shadow 0.18s ease;
+  background: linear-gradient(135deg, #00c8f5 0%, #08d9ff 52%, #078dbb 100%);
+  color: #030b17;
+  font-weight: 700;
+  border: 1px solid rgba(88, 221, 245, 0.55);
+  box-shadow: var(--glow-cyan), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.2s var(--ease), box-shadow 0.25s ease, filter 0.2s ease;
 }
 
+.btn-primary:hover,
 .btn-vibrant:hover {
-  background-color: var(--bsa-blue);
+  filter: brightness(1.07);
+  box-shadow: var(--glow-strong), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transform: translateY(-1px);
 }
 
-.dark .btn-vibrant {
-  background-color: var(--bsa-sky);
-  color: var(--bsa-midnight);
-  box-shadow: 0 6px 18px -6px rgba(56, 189, 248, 0.45);
+/* Glass Surface Cards */
+.glass-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-default);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s var(--ease);
 }
 
-.dark .btn-vibrant:hover {
-  background-color: #7dd3fc;
+.glass-card:hover {
+  border-color: var(--border-highlight);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.48), 0 0 26px rgba(0, 200, 245, 0.16);
 }
 
-.btn-vibrant:active {
-  transform: scale(0.98);
+.glass-card-static {
+  background: var(--bg-card);
+  border: 1px solid var(--border-default);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
 }
 
-/* Crisp Headline Accent */
-.text-gradient-vibrant,
-.text-gradient-warm {
-  color: var(--bsa-blue);
+/* Alternating Industrial Navy Section Surfaces */
+.section-midnight {
+  background: linear-gradient(180deg, rgba(3, 11, 23, 0.94) 0%, rgba(7, 20, 38, 0.94) 100%);
 }
 
-.dark .text-gradient-vibrant,
-.dark .text-gradient-warm {
-  color: var(--bsa-sky);
+.section-secondary {
+  background: linear-gradient(180deg, rgba(7, 20, 38, 0.95) 0%, rgba(9, 26, 45, 0.95) 100%);
 }
 
-/* Crisp Alternating Architectural Surfaces */
-.section-light-primary {
-  background-color: rgba(255, 255, 255, 0.96);
+.section-elevated {
+  background: linear-gradient(180deg, rgba(9, 26, 45, 0.95) 0%, rgba(7, 20, 38, 0.95) 100%);
 }
 
-.dark .section-light-primary {
-  background-color: rgba(10, 17, 32, 0.96);
+/* Electric Cyan Headline Accent */
+.text-cyan-gradient {
+  background: linear-gradient(135deg, #58ddf5 0%, #08d9ff 45%, #00c8f5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-.section-light-tinted {
-  background-color: rgba(241, 245, 249, 0.96);
-  color: var(--bsa-navy);
-}
-
-.dark .section-light-tinted {
-  background-color: rgba(15, 26, 46, 0.96);
-  color: #f8fafc;
-}
-
-/* Clean Technical Eyebrow Pills */
+/* Technical Eyebrow Badge */
 .section-pill {
-  @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider;
-  background-color: var(--bsa-ice);
-  color: var(--bsa-blue);
-  border: 1px solid rgba(24, 112, 176, 0.22);
+  @apply inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-[0.12em];
+  background: rgba(0, 200, 245, 0.1);
+  color: #58ddf5;
+  border: 1px solid rgba(0, 200, 245, 0.32);
+  box-shadow: 0 0 16px rgba(0, 200, 245, 0.12);
 }
 
-.dark .section-pill {
-  background-color: rgba(56, 189, 248, 0.12);
-  color: var(--bsa-sky);
-  border: 1px solid rgba(56, 189, 248, 0.3);
+/* Dark Industrial Filter for Embedded Street Maps */
+.map-dark-filter {
+  filter: invert(0.92) hue-rotate(190deg) saturate(0.85) brightness(0.86) contrast(1.06);
 }
 
-.section-pill-warm {
-  @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider;
-  background-color: var(--bsa-navy);
-  color: #ffffff;
-  border: 1px solid var(--bsa-navy);
-}
-
-.dark .section-pill-warm {
-  background-color: rgba(56, 189, 248, 0.14);
-  color: #e0f2fe;
-  border: 1px solid rgba(56, 189, 248, 0.35);
-}
-
-/* Refined Scrollbar */
+/* Custom Dark Navy & Cyan Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bsa-porcelain);
-}
-
-.dark ::-webkit-scrollbar-track {
-  background: var(--bsa-midnight);
+  background: #030b17;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #0d2035;
+  border: 1px solid rgba(93, 180, 218, 0.25);
   border-radius: 999px;
 }
 
-.dark ::-webkit-scrollbar-thumb {
-  background: #1e3254;
-}
-
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--bsa-blue);
+  background: #078dbb;
 }
 
-/* Subtle keyframes kept for Admin Studio */
+/* Subtle Atmospheric Drift Keyframes */
+@keyframes cyanPulseSlow {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 0.72; transform: scale(1.06); }
+}
+
 @keyframes auroraDriftA {
   0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(4vw, 3vh, 0) scale(1.06); }
+  50% { transform: translate3d(3vw, 2vh, 0) scale(1.05); }
 }
+
 @keyframes auroraDriftB {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1.04); }
-  50% { transform: translate3d(-4vw, -3vh, 0) scale(0.96); }
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.03); }
+  50% { transform: translate3d(-3vw, -2vh, 0) scale(0.96); }
 }
+
 @keyframes auroraDriftC {
   0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(3vw, -4vh, 0) scale(1.08); }
+  50% { transform: translate3d(2vw, -3vh, 0) scale(1.06); }
 }
+
 .aurora-blob-a { animation: auroraDriftA 22s ease-in-out infinite; }
 .aurora-blob-b { animation: auroraDriftB 26s ease-in-out infinite; }
 .aurora-blob-c { animation: auroraDriftC 24s ease-in-out infinite; }
+
+.cyan-pulse-slow {
+  animation: cyanPulseSlow 7s ease-in-out infinite;
+}
+
+/* Respect Reduced Motion Preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
