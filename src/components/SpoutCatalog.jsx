@@ -51,7 +51,6 @@ export default function SpoutCatalog({ onSelectSpout }) {
       : [])
   ];
 
-  // Keep layout perfectly balanced with 2 cards side by side (or 3 columns when 3+ cards exist)
   const gridColsClass =
     primaryCards.length >= 3 ? 'md:grid-cols-2 lg:grid-cols-3' : 'md:grid-cols-2';
 
