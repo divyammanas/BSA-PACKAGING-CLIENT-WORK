@@ -163,7 +163,7 @@ export const siteData = {
         subtitle: "Our Crew at Your Factory",
         badge: "Zero Transit Damage",
         image: "/assets/products/new-funfoods-veeba-mayo.jpg",
-        imageAlt: "High-volume FunFoods and Veeba mayonnaise spouted pouches sealed via contract job work",
+        imageAlt: "High-volume mayonnaise and pasta sauce spouted pouches sealed via contract job work",
         desc: "For high-volume runs, our trained technicians operate directly inside your plant anywhere in India.",
         workflow: [
           { step: "1", title: "Share Schedule", desc: "Confirm volume & location." },
@@ -185,7 +185,7 @@ export const siteData = {
         subtitle: "Liquid Valves & Bag Carry Handles",
         badge: "Supply & Fitting",
         image: "/assets/products/new-presto-5l-handle.jpg",
-        imageAlt: "5L Mega Saver Presto hand wash pouch with die-cut carry handle and corner spout",
+        imageAlt: "5L bulk liquid handwash refill pouch with die-cut carry handle and corner spout",
         desc: "NRV valves for liquid leakage protection and heavy-duty handles for rice bags, powder bags, and bulk refills.",
         workflow: [
           { step: "1", title: "NRV Valves", desc: "Liquid leakage protection." },
@@ -328,7 +328,7 @@ export const siteData = {
       {
         id: "flip-top",
         name: "Flip-Top Spouts (Anti-Loss)",
-        tag: "Chaayos-Style Convenience",
+        tag: "Tethered One-Hand Convenience",
         image: "/assets/products/cap-fliptop-studio-centered.jpg",
         imageAlt: "Centered close-up of white living-hinge flip-top spout shown open, highlighting tethered snap lid and sealing plug",
         highlight: "No Lost Caps",
@@ -414,14 +414,14 @@ export const siteData = {
       {
         name: "Stand-Up Pouches (Doypack)",
         image: "/assets/products/new-bakers-kissan-epigamia.jpg",
-        imageAlt: "Bakers sauces, Kissan chutneys, and Epigamia kids yogurt pouches with screw and anti-choke caps",
+        imageAlt: "Ketchup, soy sauce, chutney, and kids yogurt pouches with screw and anti-choke flower caps",
         desc: "Corner, top-center, and anti-choke spouts on retail stand-up pouches.",
         badge: "Corner & Top"
       },
       {
         name: "Mini Sachets & Snap Closures",
         image: "/assets/products/new-sachet-shampoo-cap.jpg",
-        imageAlt: "Karmic Beauty 20ml single-serve shampoo pouch with top snap spout closure",
+        imageAlt: "20ml single-serve shampoo sachet pouch with top snap spout closure",
         desc: "Compact single-serve and travel-size spouted pouches from 20ml upward.",
         badge: "20ml+ Mini Packs"
       },
@@ -435,7 +435,7 @@ export const siteData = {
       {
         name: "Carry-Handle Bulk Refills",
         image: "/assets/products/new-presto-5l-handle.jpg",
-        imageAlt: "5L Presto Mega Saver Pack hand wash pouch with die-cut carry handle and corner spout",
+        imageAlt: "5L bulk handwash refill pouch with die-cut carry handle and corner spout",
         desc: "Heavy-duty 1L to 5L refill packs with corner spouts & carry handles.",
         badge: "1L – 5L Handles"
       }
@@ -457,25 +457,25 @@ export const siteData = {
       {
         id: "gal-funfoods-veeba",
         category: "Food & Beverages",
-        title: "FunFoods & Veeba Mayonnaise Range",
+        title: "Mayonnaise & Pasta Sauce Pouches",
         placement: "Corner & Top-Center Spouts",
-        desc: "Full size range of Veg Mayonnaise (50g to bulk) and Pasta & Pizza Red Sauce.",
+        desc: "Full size range of mayonnaise (50g to bulk) and pasta & pizza sauce stand-up pouches.",
         src: "/assets/products/new-funfoods-veeba-mayo.jpg"
       },
       {
         id: "gal-bakers-kissan-epi",
         category: "Food & Beverages",
-        title: "Bakers Sauces, Kissan & Epigamia Kids",
+        title: "Sauces, Chutneys & Kids Yogurt Pouches",
         placement: "Screw & Anti-Choke Flower Caps",
-        desc: "Soy, chilli & tomato sauces, Kissan chutneys, and Epigamia yogurt with safety flower caps.",
+        desc: "Soy, chilli & tomato sauces, chutneys, and kids yogurt pouches with safety flower caps.",
         src: "/assets/products/new-bakers-kissan-epigamia.jpg"
       },
       {
         id: "gal-juices-sipking",
         category: "Food & Beverages",
-        title: "Sip King Juices, Flake & Ketchups",
+        title: "Fruit Juices, Beverages & Ketchup Pouches",
         placement: "Top-Center Beverage Spouts",
-        desc: "Mix fruit, guava, litchi & jeera drinks plus Schezwan, ketchup & ginger-garlic paste.",
+        desc: "Mixed fruit, guava, litchi & jeera beverages plus Schezwan sauce, ketchup & cooking pastes.",
         src: "/assets/products/new-juices-sipking-ketchup.jpg"
       },
       {
@@ -483,7 +483,7 @@ export const siteData = {
         category: "Food & Beverages",
         title: "Sauces, Cooking Oil & Dry Seeds",
         placement: "Top & Corner Pouring Spouts",
-        desc: "Kasundi mustard, Fric Bergen mayo, KidZola cooking oil, Granos flax & healthy seed mix.",
+        desc: "Mustard sauce, mayonnaise, cooking oil, flax seeds & healthy dry seed mix pouches.",
         src: "/assets/products/new-sauces-oil-seeds.jpg"
       },
       {
@@ -491,39 +491,39 @@ export const siteData = {
         category: "Food & Beverages",
         title: "Coffee Decoctions & Spice Pastes",
         placement: "Corner & Top-Center Spouts",
-        desc: "Sharma's, Kofi Olik & Avni filter coffee decoctions plus organic turmeric & ginger pastes.",
+        desc: "Filter coffee decoctions along with organic turmeric, ginger & culinary spice pastes.",
         src: "/assets/products/new-coffee-pastes.jpg"
       },
       {
         id: "gal-mayo-pharma",
         category: "Food & Beverages",
-        title: "Mayo, Cheesy Melt & Pharma Pouch",
+        title: "Mayonnaise, Cheese Spread & Pharma Pouches",
         placement: "Custom Neck & Corner Welds",
-        desc: "Bakers mayo, Veeba cheesy melt, Hellmann's, Cremica, CityMall & K-RAP 60ml oral suspension.",
+        desc: "Eggless mayonnaise, cheese melt spreads, culinary dressings & oral liquid pharma pouches.",
         src: "/assets/products/new-mayo-pharma-cheese.jpg"
       },
       {
         id: "gal-handwash-rin",
         category: "Homecare & Personal Care",
-        title: "Handwash, Rin Matic & Conditioner",
+        title: "Handwash, Liquid Detergent & Conditioner",
         placement: "Diagonal Corner Spout Welds",
-        desc: "Nysa orange, Dorron Matic, Lifebuoy, Grace rose handwash, Rin Matic & For & Against.",
+        desc: "Citrus & rose liquid handwash refills, laundry liquid detergents & fabric conditioners.",
         src: "/assets/products/new-handwash-detergent-rin.jpg"
       },
       {
         id: "gal-dettol-vim",
         category: "Homecare & Personal Care",
-        title: "Dettol Kitchen Gel, Vim & Lifebuoy",
+        title: "Kitchen Gel, Dishwash & Handwash Refills",
         placement: "Corner Refill Spouts",
-        desc: "Dettol Kitchen & Skincare Mega Saver, Vim dishwash gels, H2OLD gel & Lifebuoy refill.",
+        desc: "Kitchen & skincare refill packs, lemon dishwash gels, liquid cleansers & antiseptic washes.",
         src: "/assets/products/new-kitchen-dettol-vim.jpg"
       },
       {
         id: "gal-nathabit-vivel",
         category: "Homecare & Personal Care",
-        title: "Nat Habit, Bodyethick & Vivel Care",
+        title: "Personal Care, Face Wash & Body Wash",
         placement: "Shaped Top & Corner Spouts",
-        desc: "Nat Habit fresh ayurveda pouches, Japanese Keana rice pack, Woven & Vivel body wash.",
+        desc: "Herbal skincare pouches, face packs, hair care liquids & shower/body wash refills.",
         src: "/assets/products/new-personalcare-nathabit-vivel.jpg"
       },
       {
@@ -531,23 +531,23 @@ export const siteData = {
         category: "Homecare & Personal Care",
         title: "20ml Mini Shampoo Sachet",
         placement: "Top Snap-Closure Spout",
-        desc: "Karmic Beauty compact single-serve liquid pouch sealed cleanly for travel & trial packs.",
+        desc: "Compact single-serve liquid shampoo pouch sealed cleanly for travel & trial packs.",
         src: "/assets/products/new-sachet-shampoo-cap.jpg"
       },
       {
         id: "gal-presto-handle",
         category: "Industrial, Plain & Handles",
-        title: "5L Mega Saver Pack With Carry Handle",
+        title: "5L Bulk Refill Pack With Carry Handle",
         placement: "Corner Spout + Die-Cut Handle",
-        desc: "Presto! 5L lavender hand wash demonstrating heavy-duty bulk refill sealing with carry handle.",
+        desc: "5L lavender handwash demonstrating heavy-duty bulk refill sealing with integrated carry handle.",
         src: "/assets/products/new-presto-5l-handle.jpg"
       },
       {
         id: "gal-jcb-tyre",
         category: "Industrial, Plain & Handles",
-        title: "JCB Grease 500g & Auto Sealants",
+        title: "Industrial Grease & Automotive Sealants",
         placement: "Heavy-Duty Top & Corner Welds",
-        desc: "JCB general purpose grease, Seal-O-Tyre 150ml puncture formula & red barrier pouch.",
+        desc: "500g general-purpose grease, 150ml tyre puncture sealant & heavy-duty barrier pouches.",
         src: "/assets/products/new-industrial-jcb-tyre.jpg"
       },
       {
@@ -675,7 +675,7 @@ export const siteData = {
     ],
     spoutPreferences: [
       "Standard Screw-Cap Spouts (Multiple mm sizes)",
-      "Flip-Top Spouts (Anti-Loss / Chaayos-Style)",
+      "Flip-Top Spouts (Anti-Loss / Tethered)",
       "Anti-Choke / Custom Color Spout",
       "NRV Valves / Carry Handles",
       "Require Technical Recommendation"

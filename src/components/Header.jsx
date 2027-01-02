@@ -62,11 +62,11 @@ export default function Header() {
             className="flex items-center gap-3 shrink-0 focus:outline-none focus:ring-2 focus:ring-[#00C8F5] rounded-xl group"
             aria-label="BSA Packaging Home"
           >
-            <div className="bg-[#F7FAFF] px-2.5 py-1.5 rounded-xl border border-[rgba(0,200,245,0.35)] shadow-[0_0_20px_rgba(0,200,245,0.16)] group-hover:shadow-[0_0_26px_rgba(0,200,245,0.3)] transition-shadow">
+            <div className="bg-[#F7FAFF] p-0.5 rounded-full border border-[rgba(0,200,245,0.45)] shadow-[0_0_22px_rgba(0,200,245,0.22)] group-hover:shadow-[0_0_30px_rgba(0,200,245,0.4)] transition-shadow overflow-hidden">
               <img
                 src="/assets/bsa-logo.png"
                 alt="BSA Packaging"
-                className="h-10 sm:h-11 w-auto object-contain"
+                className="h-11 w-11 sm:h-12 sm:w-12 object-contain rounded-full"
               />
             </div>
             <div className="hidden sm:flex flex-col leading-tight">

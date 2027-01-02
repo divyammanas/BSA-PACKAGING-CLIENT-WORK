@@ -62,14 +62,14 @@ const AVAILABLE_IMAGES = [
   { label: 'Flip-Top Spout', src: '/assets/products/cap-fliptop-studio-centered.jpg' },
   { label: 'Red Weld Boat', src: '/assets/products/cap-red-boat-centered.jpg' },
   { label: 'Anti-Choke Flower Cap', src: '/assets/products/cap-antichoke-centered.jpg' },
-  { label: 'Stand-Up Pouches', src: '/assets/products/new-bakers-kissan-epigamia.jpg' },
-  { label: 'FunFoods & Veeba Mayo', src: '/assets/products/new-funfoods-veeba-mayo.jpg' },
-  { label: 'Sip King Juices', src: '/assets/products/new-juices-sipking-ketchup.jpg' },
-  { label: 'Handwash & Rin Matic', src: '/assets/products/new-handwash-detergent-rin.jpg' },
-  { label: '5L Presto Handle Pack', src: '/assets/products/new-presto-5l-handle.jpg' },
-  { label: 'Plain Silver & White', src: '/assets/products/new-plain-silver-white.jpg' },
-  { label: 'Mini 20ml Sachet', src: '/assets/products/new-sachet-shampoo-cap.jpg' },
-  { label: 'JCB Industrial & Tyre', src: '/assets/products/new-industrial-jcb-tyre.jpg' }
+  { label: 'Sauces & Kids Yogurt Pouches', src: '/assets/products/new-bakers-kissan-epigamia.jpg' },
+  { label: 'Mayonnaise & Pasta Sauce', src: '/assets/products/new-funfoods-veeba-mayo.jpg' },
+  { label: 'Fruit Juice & Beverage Pouches', src: '/assets/products/new-juices-sipking-ketchup.jpg' },
+  { label: 'Handwash & Liquid Detergent', src: '/assets/products/new-handwash-detergent-rin.jpg' },
+  { label: '5L Bulk Handle Refill Pack', src: '/assets/products/new-presto-5l-handle.jpg' },
+  { label: 'Plain Silver & Matte White', src: '/assets/products/new-plain-silver-white.jpg' },
+  { label: 'Mini 20ml Shampoo Sachet', src: '/assets/products/new-sachet-shampoo-cap.jpg' },
+  { label: 'Industrial Grease & Sealants', src: '/assets/products/new-industrial-jcb-tyre.jpg' }
 ];
 
 const ICON_OPTIONS = [
@@ -597,9 +597,9 @@ export default function AdminPortal({ onBackToSite }) {
             >
               <motion.div
                 whileHover={{ scale: 1.05, rotate: -1 }}
-                className="bg-[#F7FAFF] p-3 rounded-2xl border border-[rgba(0,200,245,0.4)] shadow-[0_0_24px_rgba(0,200,245,0.2)] mb-4"
+                className="bg-[#F7FAFF] p-1 rounded-full border border-[rgba(0,200,245,0.45)] shadow-[0_0_24px_rgba(0,200,245,0.28)] mb-4 overflow-hidden"
               >
-                <img src="/assets/bsa-logo.png" alt="BSA Packaging" className="h-12 w-auto object-contain" />
+                <img src="/assets/bsa-logo.png" alt="BSA Packaging" className="h-16 w-16 object-contain rounded-full" />
               </motion.div>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#00C8F5]/20 text-[#A8B8CA] border border-[#00C8F5]/30 mb-2.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#00C8F5] animate-pulse" />
@@ -783,8 +783,8 @@ export default function AdminPortal({ onBackToSite }) {
           <div className="h-1.5 bg-gradient-to-r from-[#00C8F5] to-[#08D9FF]" />
           <div className="p-5 border-b border-white/10 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <motion.div whileHover={{ scale: 1.06, rotate: -2 }} className="bg-white p-1.5 rounded-xl shadow-md">
-                <img src="/assets/bsa-logo.png" alt="BSA Packaging" className="h-8 w-auto object-contain" />
+              <motion.div whileHover={{ scale: 1.06, rotate: -2 }} className="bg-[#F7FAFF] p-0.5 rounded-full border border-[rgba(0,200,245,0.45)] shadow-[0_0_16px_rgba(0,200,245,0.25)] overflow-hidden shrink-0">
+                <img src="/assets/bsa-logo.png" alt="BSA Packaging" className="h-10 w-10 object-contain rounded-full" />
               </motion.div>
               <div>
                 <div className="font-display text-sm font-extrabold text-white leading-tight flex items-center gap-1">

@@ -25,12 +25,20 @@ export default function Footer() {
           {/* Col 1: Brand Identity + Summary + Social Buttons */}
           <div className="space-y-4">
             <div className="inline-flex items-center gap-3">
-              <div className="bg-[#F7FAFF] px-3 py-2 rounded-xl border border-[rgba(0,200,245,0.35)] shadow-[0_0_22px_rgba(0,200,245,0.15)]">
+              <div className="bg-[#F7FAFF] p-0.5 rounded-full border border-[rgba(0,200,245,0.45)] shadow-[0_0_24px_rgba(0,200,245,0.24)] overflow-hidden">
                 <img
                   src="/assets/bsa-logo.png"
                   alt="BSA Packaging"
-                  className="h-11 w-auto object-contain"
+                  className="h-14 w-14 object-contain rounded-full"
                 />
+              </div>
+              <div>
+                <div className="font-display text-lg font-extrabold text-[#F7FAFF] leading-tight">
+                  BSA <span className="text-[#00C8F5]">Packaging</span>
+                </div>
+                <div className="text-[11px] uppercase tracking-[0.12em] text-[#71869C]">
+                  Precision Spout Systems
+                </div>
               </div>
             </div>
 
